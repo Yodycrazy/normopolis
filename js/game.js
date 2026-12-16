@@ -32,6 +32,7 @@ const B = {
   turbine: c => `<rect x="22" y="-96" width="5" height="90" fill="#fff"/><g transform="translate(24 -96)"><path d="M0 0 L-4 -40 L4 -40Z" fill="#fff"/><path d="M0 0 L36 18 L32 24Z" fill="#fff"/><path d="M0 0 L-34 22 L-30 16Z" fill="#fff"/><circle r="5" fill="${c}"/></g><rect x="-34" y="-34" width="6" height="28" fill="#7a5230"/><circle cx="-31" cy="-46" r="22" fill="${c}"/><circle cx="-14" cy="-30" r="14" fill="${c}" opacity=".8"/>`,
   helmet: c => `<rect x="-30" y="-70" width="60" height="66" fill="#fff"/><path d="M-30 -58 L30 -58" stroke="${c}" stroke-width="6"/><path d="M-30 -40 L30 -40" stroke="${c}" stroke-width="6" stroke-dasharray="10 8"/><path d="M-40 -70 a40 34 0 0 1 80 0Z" fill="${c}"/><rect x="-46" y="-74" width="92" height="8" rx="4" fill="${c}"/><rect x="-6" y="-104" width="12" height="18" rx="4" fill="${c}"/>`,
   lens: c => `<rect x="-14" y="-60" width="28" height="56" fill="#fff"/><circle cx="0" cy="-78" r="26" fill="#cfe8ff" stroke="${c}" stroke-width="9"/><path d="M-8 -86 a12 12 0 0 1 12 -6" stroke="#fff" stroke-width="4" fill="none"/><rect x="16" y="-60" width="10" height="34" rx="4" fill="${c}" transform="rotate(-40 16 -60)"/>`,
+  toolbox: c => `<rect x="-42" y="-42" width="84" height="48" rx="8" fill="${c}"/><path d="M-18 -42v-12h36v12" fill="none" stroke="#fff" stroke-width="6"/><path d="M-42 -24h84M-8 -27v6h16v-6" fill="none" stroke="#fff" stroke-width="4"/><circle cx="26" cy="-2" r="4" fill="#ffd84a"/>`,
   soon: () => `<rect x="-24" y="-46" width="48" height="40" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="6 5"/><path d="M-24 -46 L24 -6 M24 -46 L-24 -6" stroke="#fff" stroke-width="3" opacity=".6"/>`
 };
 
@@ -52,14 +53,18 @@ function islandSvg(i) {
 }
 
 function viewMap() {
-  const route = playable.map(i => `${i.x},${i.y}`).join(' ');
+  const rows = [...new Set(playable.map(i => Math.round(i.y / 200)))].sort((a, b) => a - b);
+  const route = rows.flatMap((row, n) => playable
+    .filter(i => Math.round(i.y / 200) === row)
+    .sort((a, b) => n % 2 ? b.x - a.x : a.x - b.x))
+    .map(i => `${i.x},${i.y}`).join(' ');
   const waves = Array.from({ length: 18 }, (_, k) => {
     const x = (k * 157) % 980 + 10, y = (k * 97) % 600 + 30;
     return `<path d="M${x} ${y} q8 -8 16 0 q8 8 16 0" stroke="#fff" stroke-width="3" fill="none" opacity=".35"/>`;
   }).join('');
   app.innerHTML = `<section class="map">
     <div class="intro"><div><h1>Aprende las normas ISO jugando</h1>
-      <p>Cada isla es una norma. Clasifica, ordena y audita casos reales en vez de leer manuales. Empieza por el Puerto Estructura: lo que aprendas ahí sirve para todas.</p></div></div>
+      <p>Explora las islas de normas y el Taller de Calidad. Clasifica, ordena, audita y practica herramientas como la tortuga, los 5 porqués, Ishikawa, Pareto y 5W2H.</p></div></div>
     <svg class="mapsvg" viewBox="0 0 1000 660" role="img" aria-label="Mapa del archipiélago de normas">
       ${waves}
       <polyline points="${route}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" opacity=".8"/>
@@ -313,14 +318,21 @@ function playSort(L, u) {
   const cards = shuffle(L.cards.map((c, i) => ({ ...c, i })));
   const place = {}, mark = {};
   let sel = null, first = true;
-  const card = (c, n) => `<button class="card ${sel === c.i ? 'sel' : ''} ${mark[c.i] || ''} ${first ? 'deal' : ''}" style="--d:${n * 45}ms" data-i="${c.i}">${c.t}</button>`;
   const cycle = L.layout === 'cycle';
+  const turtle = L.layout === 'turtle';
+  const fishbone = L.layout === 'fishbone';
+  const layout = cycle ? ' cycle' : turtle ? ' turtle' : fishbone ? ' fishbone' : '';
+  const card = (c, n) => {
+    const meter = L.layout === 'pareto' ? `<span class="pareto-meter" aria-hidden="true"><i style="width:${c.value / L.total * 100}%"></i></span>` : '';
+    return `<button class="card ${sel === c.i ? 'sel' : ''} ${mark[c.i] || ''} ${first ? 'deal' : ''}" style="--d:${n * 45}ms" data-i="${c.i}">${c.t}${meter}</button>`;
+  };
   const draw = () => {
     const left = cards.filter(c => place[c.i] == null);
-    u.board.innerHTML = `<div class="pool" data-drop data-bin="">${left.map(card).join('') || '<p class="empty">Todo colocado. Pulsa Comprobar.</p>'}</div>
-      <div class="bins${cycle ? ' cycle' : ''}">${L.bins.map(b => `<div class="bin ${sel != null ? 'hot' : ''}" data-drop data-bin="${b.id}"${cycle ? ` style="grid-area:${b.id}"` : ''}><h3${b.tooltip ? ` title="${b.tooltip}"` : ''}>${b.label}</h3><small>${b.hint || ''}</small>
+    const focus = L.focus && !turtle ? `<div class="tool-focus"><strong>${L.focusTitle || 'Escenario'}</strong><span>${L.focus}</span></div>` : '';
+    u.board.innerHTML = `${focus}<div class="pool" data-drop data-bin="">${left.map(card).join('') || '<p class="empty">Todo colocado. Pulsa Comprobar.</p>'}</div>
+      <div class="bins${layout}">${L.bins.map(b => `<div class="bin ${sel != null ? 'hot' : ''}" data-drop data-bin="${b.id}"${cycle || turtle ? ` style="grid-area:${b.id}"` : ''}><h3${b.tooltip ? ` title="${b.tooltip}"` : ''}>${b.label}</h3><small>${b.hint || ''}</small>
       <div class="drop">${cards.filter(c => place[c.i] === b.id).map(card).join('')}</div></div>`).join('')}
-      ${cycle ? `<div class="hub" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><path d="M50 10 l8 -6 M50 10 l8 6 M90 50 l6 8 M90 50 l-6 8 M50 90 l-8 6 M50 90 l-8 -6 M10 50 l-6 -8 M10 50 l6 -8"/></svg><span>Mejora<br>continua</span></div>` : ''}</div>`;
+      ${cycle ? `<div class="hub" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><path d="M50 10 l8 -6 M50 10 l8 6 M90 50 l6 8 M90 50 l-6 8 M50 90 l-8 6 M50 90 l-8 -6 M10 50 l-6 -8 M10 50 l6 -8"/></svg><span>Mejora<br>continua</span></div>` : turtle ? `<div class="hub turtle-hub" style="grid-area:process"><span>${L.focus}</span></div>` : ''}</div>`;
     first = false;
   };
   const put = (i, bin, from) => {

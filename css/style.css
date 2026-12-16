@@ -113,13 +113,36 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 /* Las tarjetas ya colocadas dejan desplazar la página con el dedo; se devuelven tocándolas */
 .drop .card,.hole .card{touch-action:pan-y;font-size:15px;padding:7px 10px;min-height:40px}
 
+.tool-focus{background:var(--panel);border-radius:16px;padding:14px 18px;display:grid;gap:4px}
+.tool-focus strong{color:var(--c);font:700 16px Fredoka,sans-serif}
+.tool-focus span{font-weight:800}
+.pareto-meter{display:block;height:8px;margin-top:8px;background:var(--panel2);border-radius:99px;overflow:hidden}
+.pareto-meter i{display:block;height:100%;background:var(--c);border-radius:inherit}
+
 /* Ciclo PHVA */
 .bins.cycle{position:relative;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"P H" "V A";gap:56px}
 .hub{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;display:grid;place-items:center;pointer-events:none}
 .hub svg{position:absolute;inset:0;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;animation:spin 14s linear infinite}
 .hub span{background:var(--c);color:#fff;border-radius:50%;width:66px;height:66px;display:grid;place-items:center;text-align:center;font:600 12px/1.1 Fredoka,sans-serif}
+.bins.turtle{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"people method measure" "inputs process outputs" "resources resources resources";gap:12px}
+.bins.turtle .hub{position:static;grid-area:process;margin:0;width:auto;height:auto}
+.bins.turtle .turtle-hub span{width:100%;height:100%;min-height:140px;padding:14px;border-radius:22px;font:700 18px/1.15 Fredoka,sans-serif;box-shadow:0 5px 0 var(--deep)}
+.bins.fishbone{position:relative;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:28px 12px}
+.bins.fishbone::before{content:"";position:absolute;z-index:0;left:3%;right:3%;top:50%;height:4px;border-radius:4px;background:rgba(255,255,255,.75)}
+.bins.fishbone .bin{position:relative;z-index:1}
+.bins.fishbone .bin::after{content:"";position:absolute;left:50%;height:28px;border-left:3px solid rgba(255,255,255,.75)}
+.bins.fishbone .bin:nth-child(-n+3)::after{bottom:-28px}
+.bins.fishbone .bin:nth-child(n+4)::after{top:-28px}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:560px){.bins.cycle{grid-template-columns:minmax(0,1fr);grid-template-areas:"P" "H" "V" "A";gap:12px}.hub{display:none}}
+@media(max-width:560px){
+  .bins.cycle{grid-template-columns:minmax(0,1fr);grid-template-areas:"P" "H" "V" "A";gap:12px}
+  .hub{display:none}
+  .bins.turtle{grid-template-columns:minmax(0,1fr);grid-template-areas:"process" "inputs" "outputs" "people" "resources" "method" "measure"}
+  .bins.turtle .bin{grid-area:auto!important}
+  .bins.turtle .hub{display:grid;grid-area:process}
+  .bins.fishbone{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:12px}
+  .bins.fishbone::before,.bins.fishbone .bin::after{display:none}
+}
 
 /* Efectos */
 .hudr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:end}

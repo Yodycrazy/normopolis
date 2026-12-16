@@ -17,7 +17,7 @@ const auditCase = (place, finding, clause, requirement, why, goodEvidence, distr
 window.WORLD = {
   islands: [
     {
-      id: 'base', code: 'Annex SL', name: 'Puerto Estructura', color: '#ff6b4a', kind: 'lighthouse', x: 170, y: 470,
+      id: 'base', code: 'Annex SL', name: 'Puerto Estructura', color: '#ff6b4a', kind: 'lighthouse', x: 130, y: 560,
       what: 'Muchas normas de sistemas de gestión (9001, 14001, 27001, 45001, 22301, 42001, 50001 y 37001) comparten el mismo esqueleto de capítulos. Si aprendes uno, ya conoces la mitad de todas.',
       facts: ['Se llama Estructura Armonizada (antes Annex SL).', 'Los capítulos 1 a 3 son alcance, referencias y términos; los requisitos empiezan en el 4.', '“Debe” es un requisito auditable; “debería” es una recomendación.'],
       levels: [
@@ -63,7 +63,7 @@ window.WORLD = {
       ]
     },
     {
-      id: '9001', code: 'ISO 9001:2026', name: 'Isla Calidad', color: '#7b5cff', kind: 'factory', x: 400, y: 330,
+      id: '9001', code: 'ISO 9001:2026', name: 'Isla Calidad', color: '#7b5cff', kind: 'factory', x: 200, y: 355,
       what: 'Sistema de gestión de la calidad: que la organización entregue de forma consistente lo que el cliente espera y mejore con el tiempo.',
       facts: ['Versión vigente: ISO 9001:2026, sexta edición, publicada el 16 de septiembre de 2026.', 'Conserva el ciclo PHVA y el enfoque a procesos.', 'El nivel nuevo resume, con paráfrasis educativas, cambios seleccionados frente a la edición 2015.'],
       levels: [
@@ -401,7 +401,7 @@ window.WORLD = {
       ]
     },
     {
-      id: '27001', code: 'ISO 27001', name: 'Fortaleza Segura', color: '#2c3a55', kind: 'castle', x: 650, y: 200,
+      id: '27001', code: 'ISO 27001', name: 'Fortaleza Segura', color: '#2c3a55', kind: 'castle', x: 500, y: 355,
       what: 'Sistema de gestión de seguridad de la información (SGSI): proteger confidencialidad, integridad y disponibilidad gestionando riesgos.',
       facts: ['Edición vigente: ISO/IEC 27001:2022, con la enmienda climática de 2024.', 'El Anexo A agrupa 93 controles en cuatro temas; la edición 2022 los reorganizó y añadió controles.', 'La Declaración de Aplicabilidad justifica qué controles aplican y cuáles no.'],
       levels: [
@@ -545,7 +545,7 @@ window.WORLD = {
       ]
     },
     {
-      id: '14001', code: 'ISO 14001', name: 'Bosque Verde', color: '#2e9e5b', kind: 'turbine', x: 820, y: 430,
+      id: '14001', code: 'ISO 14001', name: 'Bosque Verde', color: '#2e9e5b', kind: 'turbine', x: 800, y: 355,
       what: 'Sistema de gestión ambiental: controlar cómo tus actividades afectan al ambiente y cumplir las obligaciones legales.',
       facts: ['Edición vigente: ISO 14001:2026, publicada en abril de 2026; sustituye a la edición 2015.', 'Entre los temas destacados de la revisión están el enfoque de ciclo de vida, el contexto ambiental y la gestión de cambios.', 'Las obligaciones de cumplimiento incluyen leyes y compromisos voluntarios.'],
       levels: [
@@ -659,7 +659,7 @@ window.WORLD = {
       ]
     },
     {
-      id: '45001', code: 'ISO 45001', name: 'Torre Segura', color: '#f2a900', kind: 'helmet', x: 560, y: 520,
+      id: '45001', code: 'ISO 45001', name: 'Torre Segura', color: '#f2a900', kind: 'helmet', x: 380, y: 560,
       what: 'Sistema de gestión de seguridad y salud en el trabajo: prevenir lesiones y deterioro de la salud y dar lugares de trabajo seguros.',
       facts: ['Edición publicada vigente: ISO 45001:2018, con la enmienda climática de 2024; sustituyó a OHSAS 18001.', 'El proyecto ISO/DIS 45001 de 2026 sigue siendo un borrador y no reemplaza los requisitos publicados.', 'Exige consulta y participación de los trabajadores y aplica una jerarquía de controles.'],
       levels: [
@@ -772,7 +772,7 @@ window.WORLD = {
       ]
     },
     {
-      id: '19011', code: 'ISO 19011', name: 'Faro del Auditor', color: '#e2457a', kind: 'lens', x: 300, y: 150,
+      id: '19011', code: 'ISO 19011', name: 'Faro del Auditor', color: '#e2457a', kind: 'lens', x: 380, y: 150,
       what: 'Directrices para auditar cualquier sistema de gestión. Es la “norma de cómo auditar las otras normas”.',
       facts: ['Edición vigente: ISO 19011:2026, cuarta edición, publicada en mayo de 2026.', 'No es certificable: ofrece directrices para auditar sistemas de gestión.', 'La revisión amplía la guía sobre auditorías remotas e híbridas, análisis de riesgos, competencia y desarrollo profesional continuo.'],
       levels: [
@@ -880,7 +880,7 @@ window.WORLD = {
       ]
     },
     {
-      id: '22301', code: 'ISO 22301', name: 'Isla Continuidad', color: '#3478c8', kind: 'lighthouse', x: 880, y: 140,
+      id: '22301', code: 'ISO 22301', name: 'Isla Continuidad', color: '#3478c8', kind: 'lighthouse', x: 880, y: 150,
       what: 'Sistema de gestión de continuidad del negocio: prepararse para interrupciones y mantener o recuperar actividades prioritarias.',
       facts: ['Edición publicada vigente: ISO 22301:2019, con la enmienda climática de 2024.', 'La tercera edición está en desarrollo; un borrador no reemplaza la edición publicada.', 'La organización determina prioridades mediante análisis de impacto y riesgos.'],
       levels: [
@@ -967,7 +967,7 @@ window.WORLD = {
       ]
     },
     {
-      id: '42001', code: 'ISO/IEC 42001', name: 'Isla IA Responsable', color: '#5366d8', kind: 'castle', x: 120, y: 260,
+      id: '42001', code: 'ISO/IEC 42001', name: 'Isla IA Responsable', color: '#5366d8', kind: 'castle', x: 130, y: 150,
       what: 'Sistema de gestión de inteligencia artificial: gobernar el desarrollo y uso de sistemas de IA considerando riesgos e impactos.',
       facts: ['ISO/IEC 42001:2023 es la primera edición del estándar para sistemas de gestión de IA.', 'La ficha consultada no registra una edición posterior publicada a la fecha de esta revisión.', 'La norma puede aplicarse a organizaciones que desarrollan o usan IA.'],
       levels: [
@@ -1055,7 +1055,7 @@ window.WORLD = {
       ]
     },
     {
-      id: '50001', code: 'ISO 50001', name: 'Isla Energía', color: '#ddaa24', kind: 'turbine', x: 860, y: 590,
+      id: '50001', code: 'ISO 50001', name: 'Isla Energía', color: '#ddaa24', kind: 'turbine', x: 880, y: 560,
       what: 'Sistema de gestión de energía: mejorar de forma sistemática el desempeño energético, la eficiencia y el consumo de la organización.',
       facts: ['Edición vigente: ISO 50001:2018, con la enmienda climática de 2024.', 'La edición 2018 alineó la estructura con otras normas de sistemas de gestión y aclaró indicadores, líneas base y datos energéticos.', 'La mejora del desempeño energético se apoya en información y medición.'],
       levels: [
@@ -1143,7 +1143,7 @@ window.WORLD = {
       ]
     },
     {
-      id: '37001', code: 'ISO 37001', name: 'Isla Integridad', color: '#b84b65', kind: 'lighthouse', x: 330, y: 590,
+      id: '37001', code: 'ISO 37001', name: 'Isla Integridad', color: '#b84b65', kind: 'lighthouse', x: 630, y: 560,
       what: 'Sistema de gestión antisoborno: prevenir, detectar y responder a riesgos de soborno en las actividades y relaciones de la organización.',
       facts: ['Edición vigente: ISO 37001:2025, segunda edición; sustituyó a la edición 2016.', 'La revisión hace explícitos temas como cambio climático, cultura de cumplimiento y conflictos de interés, y adopta la estructura armonizada actual.', 'Es una norma de requisitos certificable; no sustituye las leyes aplicables.'],
       levels: [
@@ -1229,6 +1229,133 @@ window.WORLD = {
             { t: 'Corregir causas de soborno confirmado y mejorar controles del sistema', bin: 'c10', why: 'La edición mantiene acción correctiva y mejora continua.' }
           ],
           lesson: 'ISO 37001:2025 es la segunda edición y reemplaza la edición 2016. Estas tarjetas sintetizan áreas de revisión; confirma requisitos y transición con la edición oficial y tu organismo certificador.'
+        }
+      ]
+    },
+    {
+      id: 'tools', code: 'Herramientas', name: 'Taller de Calidad', color: '#d56835', kind: 'toolbox', x: 630, y: 150,
+      what: 'Un espacio para practicar herramientas que ayudan a comprender procesos, investigar causas y priorizar mejoras.',
+      facts: ['Las herramientas apoyan el análisis; no sustituyen los requisitos de una norma ni la evidencia.', 'Empieza por describir el proceso, luego explora causas y prioriza acciones.', 'Adapta cada herramienta al contexto: no todo problema necesita la misma técnica.'],
+      levels: [
+        {
+          type: 'sort', title: 'Construye un diagrama de tortuga',
+          layout: 'turtle',
+          focus: 'Preparación y despacho de pedidos',
+          brief: 'Un diagrama de tortuga muestra qué entra y sale de un proceso, quién lo hace, cómo, con qué recursos y cómo se mide.',
+          goal: 'Coloca cada elemento en la parte correcta del proceso.',
+          bins: [
+            { id: 'people', label: '¿Con quién?', hint: 'Personas y competencias' },
+            { id: 'method', label: '¿Cómo?', hint: 'Métodos e instrucciones' },
+            { id: 'measure', label: '¿Cómo se mide?', hint: 'Indicadores y seguimiento' },
+            { id: 'inputs', label: '¿Qué entra?', hint: 'Información y materiales' },
+            { id: 'outputs', label: '¿Qué sale?', hint: 'Resultados del proceso' },
+            { id: 'resources', label: '¿Con qué?', hint: 'Equipos e infraestructura' }
+          ],
+          cards: [
+            { t: 'Pedido aprobado con dirección y fecha de entrega', bin: 'inputs', why: 'Es información de entrada que activa el proceso.' },
+            { t: 'Material de empaque identificado y disponible', bin: 'inputs', why: 'Los materiales necesarios ingresan al proceso.' },
+            { t: 'Pedido completo y entregado al cliente', bin: 'outputs', why: 'Es el resultado esperado del proceso.' },
+            { t: 'Registro de despacho con lote y transportista', bin: 'outputs', why: 'El registro es una salida que deja trazabilidad.' },
+            { t: 'Auxiliar de bodega capacitado para preparar pedidos', bin: 'people', why: 'Describe quién realiza el trabajo y la competencia necesaria.' },
+            { t: 'Coordinador que verifica pedidos antes del despacho', bin: 'people', why: 'Es una persona que participa en el proceso.' },
+            { t: 'Instrucción para alistar, revisar y cerrar cada pedido', bin: 'method', why: 'Explica cómo se ejecuta el proceso.' },
+            { t: 'Método para gestionar pedidos incompletos', bin: 'method', why: 'Define cómo actuar ante una condición del proceso.' },
+            { t: 'Sistema de inventario y lector de códigos', bin: 'resources', why: 'Son herramientas necesarias para realizar el trabajo.' },
+            { t: 'Estanterías y equipos de manipulación', bin: 'resources', why: 'Son infraestructura y equipos que apoyan el proceso.' },
+            { t: 'Porcentaje de pedidos despachados a tiempo', bin: 'measure', why: 'Es un indicador para evaluar el desempeño.' },
+            { t: 'Tasa de pedidos completos y sin errores', bin: 'measure', why: 'Permite medir si el proceso entrega el resultado previsto.' }
+          ],
+          lesson: 'La tortuga ayuda a describir el proceso de punta a punta. Sus preguntas pueden variar según el método usado; lo importante es relacionar entradas, salidas, personas, recursos, método y medición.'
+        },
+        {
+          type: 'order', title: 'Investiga con los 5 porqués',
+          brief: 'Un lote de pedidos salió tarde. Ordena la cadena desde el problema observado hasta una causa del sistema que pueda comprobarse.',
+          goal: 'Sigue cada respuesta para llegar desde el efecto hacia una causa raíz posible.',
+          items: [
+            { t: '¿Por qué salió tarde el pedido? La revisión final retuvo el lote.', why: 'Comienza con el efecto visible y concreto.' },
+            { t: '¿Por qué lo retuvo la revisión? Faltaba la etiqueta aprobada.', why: 'La falta de etiqueta explica la retención inmediata.' },
+            { t: '¿Por qué faltaba la etiqueta? La aprobación del arte llegó después del cierre de producción.', why: 'La aprobación tardía explica por qué no estaba disponible.' },
+            { t: '¿Por qué llegó tarde la aprobación? La solicitud se envió después del plazo y nadie hizo seguimiento.', why: 'La aprobación tardía se relaciona con una solicitud fuera de tiempo y sin seguimiento.' },
+            { t: '¿Por qué nadie hizo seguimiento? El proceso no definía una persona responsable ni alertas para solicitudes pendientes.', why: 'La causa apunta a una brecha del proceso, no a culpar a una persona.' }
+          ],
+          lesson: 'Los 5 porqués son una guía, no una regla de que siempre existan exactamente cinco causas. Verifica cada respuesta con evidencia, considera causas múltiples y evita detenerte en culpar a alguien.'
+        },
+        {
+          type: 'sort', title: 'Arma una espina de pescado',
+          layout: 'fishbone',
+          focusTitle: 'Efecto que analizamos',
+          focus: 'Los sellos de los envases presentan fugas en la inspección final.',
+          brief: 'El diagrama de Ishikawa organiza causas posibles por familias para investigar un efecto.',
+          goal: 'Clasifica cada causa posible en la rama adecuada de las 6M.',
+          bins: [
+            { id: 'people', label: 'Personas', hint: 'Habilidades y comunicación' },
+            { id: 'machine', label: 'Máquina', hint: 'Equipos y herramientas' },
+            { id: 'method', label: 'Método', hint: 'Instrucciones y proceso' },
+            { id: 'material', label: 'Materiales', hint: 'Insumos y componentes' },
+            { id: 'measurement', label: 'Medición', hint: 'Datos y verificación' },
+            { id: 'environment', label: 'Entorno', hint: 'Condiciones del lugar' }
+          ],
+          cards: [
+            { t: 'Operadores nuevos ajustan la selladora sin práctica evaluada', bin: 'people', why: 'Es una posible causa relacionada con competencia.' },
+            { t: 'El cambio de turno no comunica el último ajuste aplicado', bin: 'people', why: 'La comunicación entre personas podría afectar la continuidad del ajuste.' },
+            { t: 'La mordaza de sellado está desgastada y presiona de forma irregular', bin: 'machine', why: 'Es una condición del equipo.' },
+            { t: 'El sensor de temperatura presenta desviaciones intermitentes', bin: 'machine', why: 'El instrumento instalado puede estar fallando.' },
+            { t: 'La instrucción no define parámetros para cada calibre de película', bin: 'method', why: 'La causa posible está en el método documentado.' },
+            { t: 'Después de un cambio de formato no se exige aprobar la primera pieza', bin: 'method', why: 'El procedimiento puede no detectar el problema a tiempo.' },
+            { t: 'Los rollos de película llegan con variación de espesor', bin: 'material', why: 'La variación puede originarse en el material de entrada.' },
+            { t: 'Se mezclan lotes de película con propiedades de sellado distintas', bin: 'material', why: 'Es una posible diferencia entre materiales.' },
+            { t: 'El manómetro no tiene verificación vigente', bin: 'measurement', why: 'La confiabilidad del dato de presión no está asegurada.' },
+            { t: 'La prueba de fugas se realiza solo una vez por turno', bin: 'measurement', why: 'La frecuencia de medición podría no detectar variaciones.' },
+            { t: 'La vibración de una línea cercana afecta la presión de sellado', bin: 'environment', why: 'Es una condición física del entorno de trabajo.' },
+            { t: 'Corrientes de aire enfrían el área durante el sellado', bin: 'environment', why: 'Las condiciones ambientales podrían influir en el resultado.' }
+          ],
+          lesson: 'La espina de pescado organiza hipótesis de causa y efecto; no demuestra que una causa sea verdadera. Contrasta las causas más probables con observaciones, datos y pruebas antes de decidir acciones.'
+        },
+        {
+          type: 'sort', title: 'Prioriza con Pareto',
+          layout: 'pareto',
+          total: 100,
+          focusTitle: 'Defectos detectados en 100 lotes',
+          focus: 'Cada barra representa cuántas veces apareció un tipo de defecto.',
+          brief: 'Pareto ayuda a enfocar el análisis en las categorías que más contribuyen al problema.',
+          goal: 'Separa las causas que, acumuladas, representan aproximadamente el 80% de los defectos.',
+          bins: [
+            { id: 'priority', label: 'Priorizar primero', hint: 'Las causas acumuladas que concentran la mayoría de defectos' },
+            { id: 'rest', label: 'Resto de causas', hint: 'Mantener bajo seguimiento' }
+          ],
+          cards: [
+            { t: 'Etiqueta ilegible · 45', value: 45, bin: 'priority', why: 'Es una de las causas más frecuentes y pertenece al grupo prioritario.' },
+            { t: 'Fuga en el sello · 25', value: 25, bin: 'priority', why: 'Junto con las dos primeras categorías, el grupo prioritario suma 85 de 100 defectos.' },
+            { t: 'Peso fuera de especificación · 15', value: 15, bin: 'priority', why: 'Las tres categorías más frecuentes acumulan el 85% de los defectos.' },
+            { t: 'Envase rayado · 8', value: 8, bin: 'rest', why: 'Aporta menos al total observado; se mantiene en seguimiento.' },
+            { t: 'Referencia incorrecta · 5', value: 5, bin: 'rest', why: 'Es menos frecuente en estos datos, aunque se evalúa su impacto.' },
+            { t: 'Otros defectos · 2', value: 2, bin: 'rest', why: 'El grupo restante aporta el 15%; baja frecuencia no significa riesgo nulo.' }
+          ],
+          lesson: 'Con estos datos, etiqueta ilegible, fuga y peso fuera de especificación suman 85 de 100 casos. Pareto orienta dónde empezar; no reemplaza el análisis de gravedad ni justifica ignorar defectos poco frecuentes.'
+        },
+        {
+          type: 'sort', title: 'Completa un plan 5W2H',
+          brief: 'Una acción correctiva necesita claridad para ejecutarse y verificarse. 5W2H transforma una idea general en un plan concreto.',
+          goal: 'Relaciona cada parte del plan con su pregunta.',
+          bins: [
+            { id: 'what', label: 'Qué', hint: '¿Qué se hará?' },
+            { id: 'why', label: 'Por qué', hint: '¿Por qué se hará?' },
+            { id: 'who', label: 'Quién', hint: '¿Quién responde?' },
+            { id: 'when', label: 'Cuándo', hint: '¿Para cuándo?' },
+            { id: 'where', label: 'Dónde', hint: '¿Dónde aplica?' },
+            { id: 'how', label: 'Cómo', hint: '¿Cómo se hará?' },
+            { id: 'howmuch', label: 'Cuánto', hint: '¿Qué recursos requiere?' }
+          ],
+          cards: [
+            { t: 'Calibrar y validar las mordazas de sellado', bin: 'what', why: 'Describe la acción concreta: qué se hará.' },
+            { t: 'Evitar que vuelvan a escaparse envases con fugas', bin: 'why', why: 'Explica el propósito de la acción.' },
+            { t: 'Líder de mantenimiento, con verificación de Calidad', bin: 'who', why: 'Identifica quién responde por ejecutar y verificar.' },
+            { t: 'Antes del siguiente turno de producción', bin: 'when', why: 'Define cuándo debe completarse la acción.' },
+            { t: 'Línea 2, puesto de termosellado', bin: 'where', why: 'Delimita dónde se aplica la acción.' },
+            { t: 'Usar patrón de prueba, registrar el ajuste y liberar la primera pieza', bin: 'how', why: 'Explica el método y cómo se comprobará la ejecución.' },
+            { t: 'Dos horas de técnico y un sensor de repuesto', bin: 'howmuch', why: 'Indica recursos y costo estimado para realizarla.' }
+          ],
+          lesson: '5W2H pregunta qué, por qué, quién, cuándo, dónde, cómo y cuánto. Un plan completo facilita la ejecución, pero aún debes comprobar si la acción eliminó la causa y fue eficaz.'
         }
       ]
     }
