@@ -82,51 +82,273 @@ window.WORLD = {
         },
         {
           type: 'audit', title: 'Primera auditoría: Envases del Norte',
-          brief: 'Eres auditor interno. En cada caso, encuentra la evidencia que incumple ISO 9001 y luego indica qué requisito incumple.',
-          goal: 'Toca la evidencia problemática y elige el requisito.',
+          progressKey: '9001-audit-2026',
+          lives: 5,
+          brief: 'Eres auditor interno de Envases del Norte. Resuelve 20 casos basados en ISO 9001:2026; cada error te cuesta una vida.',
+          goal: 'Encuentra la evidencia del incumplimiento y elige el requisito. Si pierdes las 5 vidas, tendrás que empezar de nuevo.',
           cases: [
             {
-              place: 'Laboratorio de control de calidad',
+              place: 'Contexto climático',
               evidence: [
-                { t: 'El operador del turno B tiene registro de formación firmado y vigente.', why: 'La competencia está evidenciada: es conforme.' },
-                { t: 'El calibrador V-07 tiene la etiqueta de calibración vencida hace 4 meses y se usa para liberar lotes.', nc: true },
-                { t: 'Los objetivos de calidad están publicados con indicador, meta y responsable.', why: 'Objetivos medibles y comunicados: conforme.' }
+                { t: 'La organización analiza si las olas de calor pueden afectar sus materias primas y la continuidad del proceso.', why: 'El tema climático se considera dentro del contexto.' },
+                { t: 'El equipo identifica que el calor extremo puede afectar la resina, pero declara que el clima no es pertinente sin analizar ni justificar esa conclusión.', nc: true },
+                { t: 'El registro de contexto se revisa cuando cambian las condiciones del entorno.', why: 'Revisar el contexto ayuda a detectar cambios que pueden afectar los resultados del sistema.' }
               ],
               options: [
-                { c: '7.1.5', t: 'Recursos de seguimiento y medición', ok: true, why: 'Los equipos usados para verificar producto deben estar calibrados o verificados y protegidos de ajustes que invaliden el resultado.' },
-                { c: '7.2', t: 'Competencia', why: 'El problema no es la persona: es el instrumento.' },
-                { c: '8.4', t: 'Control de procesos externos', why: 'No hay ningún proveedor involucrado en esta evidencia.' },
-                { c: '10.1', t: 'Mejora continua', why: 'La mejora continua no es el requisito concreto que se incumple aquí.' }
+                { c: '4.1', t: 'Comprensión de la organización y su contexto', ok: true, why: 'El contexto debe determinar si el cambio climático es un asunto pertinente. La enmienda de 2024 ya había incorporado esta consideración.' },
+                { c: '4.2', t: 'Necesidades y expectativas de las partes interesadas', why: 'Aquí el problema es cómo se evaluó un asunto del contexto, no la selección de requisitos de partes interesadas.' },
+                { c: '6.1.2', t: 'Acciones para abordar riesgos', why: 'La brecha ocurre antes de planificar acciones: la pertinencia del clima se descartó sin análisis del contexto.' }
               ]
             },
             {
-              place: 'Atención al cliente',
+              place: 'Requisitos de clientes y reguladores',
               evidence: [
-                { t: 'Se mide la satisfacción del cliente con una encuesta semestral y se analizan resultados.', why: 'Seguimiento de satisfacción documentado: conforme.' },
-                { t: 'Una queja por cajas deformadas se resolvió reponiendo el producto, pero nadie analizó la causa y el problema se repitió dos veces.', nc: true },
-                { t: 'Las quejas se registran en un sistema con fecha y responsable.', why: 'Registro trazable: conforme.' }
+                { t: 'La matriz registra necesidades de clientes, autoridades y distribuidores relevantes.', why: 'La organización identificó partes interesadas y sus necesidades.' },
+                { t: 'La matriz lista requisitos de etiquetado de un cliente, pero no define si el sistema de calidad los abordará ni quién lo hará.', nc: true },
+                { t: 'Los responsables revisan los requisitos registrados cuando hay cambios en contratos o reglamentos.', why: 'La revisión permite mantener vigentes las necesidades y expectativas pertinentes.' }
               ],
               options: [
-                { c: '8.7', t: 'Control de salidas no conformes', why: 'Trampa: el producto sí se trató (se repuso). Lo que faltó fue ir a la causa.' },
-                { c: '10.2', t: 'No conformidad y acción correctiva', ok: true, why: 'Ante una no conformidad hay que determinar sus causas y actuar para que no vuelva a ocurrir. Reponer el producto es corrección, no acción correctiva.' },
-                { c: '9.1.2', t: 'Satisfacción del cliente', why: 'La satisfacción sí se mide; el hallazgo es otro.' }
+                { c: '4.2', t: 'Necesidades y expectativas de las partes interesadas', ok: true, why: 'La edición 2026 explicita que la organización determine cuáles requisitos pertinentes serán abordados por el sistema de calidad.' },
+                { c: '8.2.2', t: 'Determinación de los requisitos para los productos y servicios', why: 'Este caso trata de decidir qué requisitos de partes interesadas aborda el sistema, no de revisar un pedido específico.' },
+                { c: '9.3.2', t: 'Entradas de la revisión por la dirección', why: 'La revisión considera cambios en estas necesidades, pero no sustituye su determinación dentro del contexto.' }
               ]
             },
             {
-              place: 'Compras',
+              place: 'Alcance del sistema',
               evidence: [
-                { t: 'Un proveedor nuevo de resina entrega desde hace 3 meses sin ninguna evaluación ni criterio de selección.', nc: true },
-                { t: 'Las órdenes de compra especifican grado de la resina y certificado de análisis.', why: 'Información clara al proveedor: conforme.' },
-                { t: 'Existe una lista de proveedores aprobados revisada este año.', why: 'Conforme, aunque el proveedor nuevo no pasó por ella.' }
+                { t: 'El alcance indica que se fabrican y distribuyen empaques para alimentos en la planta del Norte.', why: 'El alcance describe los productos y las ubicaciones incluidos.' },
+                { t: 'La empresa también instala líneas de empaque para clientes, pero ese servicio no aparece en el alcance ni se justifica su exclusión.', nc: true },
+                { t: 'El alcance está disponible como información documentada para clientes y auditores.', why: 'El alcance debe mantenerse disponible como información documentada.' }
               ],
               options: [
-                { c: '7.5', t: 'Información documentada', why: 'No es un problema de documentos sino de controlar al proveedor.' },
-                { c: '8.4', t: 'Control de procesos, productos y servicios externos', ok: true, why: 'La organización debe definir y aplicar criterios para evaluar, seleccionar y hacer seguimiento a sus proveedores externos.' },
-                { c: '6.2', t: 'Objetivos de calidad', why: 'Los objetivos no tienen relación con este hallazgo.' }
+                { c: '4.3', t: 'Determinación del alcance del sistema de gestión de calidad', ok: true, why: 'El alcance debe reflejar los tipos de productos y servicios cubiertos y justificar los requisitos que se consideren no aplicables.' },
+                { c: '4.4', t: 'Sistema de gestión de calidad y sus procesos', why: 'Los procesos del sistema se describen en 4.4; el hallazgo es que el alcance omite un servicio prestado.' },
+                { c: '8.3', t: 'Diseño y desarrollo', why: 'El diseño puede aplicar al servicio, pero el alcance incompleto se trata en 4.3.' }
+              ]
+            },
+            {
+              place: 'Comportamiento de la dirección',
+              evidence: [
+                { t: 'La dirección revisa tendencias de defectos con los equipos y reconoce a quienes detienen una línea para evitar entregar producto dudoso.', why: 'Las acciones de liderazgo refuerzan la cultura de calidad.' },
+                { t: 'Los supervisores reciben premios por volumen y se les pide ocultar defectos para no afectar la meta mensual.', nc: true },
+                { t: 'La gerencia analiza resultados y asigna responsables para corregir problemas repetidos.', why: 'La dirección demuestra seguimiento a los resultados del sistema.' }
+              ],
+              options: [
+                { c: '5.1.1', t: 'Liderazgo y compromiso', ok: true, why: 'La edición 2026 hace explícita la responsabilidad de la alta dirección de promover una cultura de calidad y un comportamiento ético.' },
+                { c: '6.2', t: 'Objetivos de calidad y planificación para lograrlos', why: 'Las metas pueden influir, pero el hallazgo es el comportamiento que la dirección fomenta.' },
+                { c: '7.3', t: 'Toma de conciencia', why: 'La toma de conciencia es para las personas; aquí la dirección está promoviendo prácticas contrarias a la calidad y la ética.' }
+              ]
+            },
+            {
+              place: 'Política de calidad',
+              evidence: [
+                { t: 'La política está disponible en los tableros y en el portal interno.', why: 'La política se encuentra comunicada y disponible.' },
+                { t: 'Los operarios conocen la política, pero los supervisores indican que no hace falta seguirla durante los turnos con retrasos.', nc: true },
+                { t: 'La dirección revisa la política cuando cambia la estrategia del negocio.', why: 'La política se revisa para confirmar que sigue siendo apropiada.' }
+              ],
+              options: [
+                { c: '5.2.2', t: 'Comunicación de la política de calidad', ok: true, why: 'Además de comunicarse, la política debe ponerse en práctica, entenderse y seguirse dentro de la organización.' },
+                { c: '5.1.1', t: 'Liderazgo y compromiso', why: 'El liderazgo es relevante, pero la brecha concreta es que la política comunicada no se sigue en el trabajo.' },
+                { c: '7.5.3', t: 'Control de la información documentada', why: 'El documento está disponible; el problema es su aplicación, no su control.' }
+              ]
+            },
+            {
+              place: 'Cambio del sistema de planificación',
+              evidence: [
+                { t: 'Antes de migrar al nuevo sistema, se revisan riesgos, responsabilidades y controles para conservar la trazabilidad.', why: 'La organización considera los efectos del cambio en el sistema de calidad.' },
+                { t: 'La migración se programó sin acordar quién mantendrá los controles de liberación ni cómo evitar interrupciones en los procesos.', nc: true },
+                { t: 'Los responsables del proceso participan en la planificación y validación del cambio.', why: 'Involucrar a los responsables ayuda a mantener la integridad del sistema durante los cambios.' }
+              ],
+              options: [
+                { c: '5.3', t: 'Roles, responsabilidades y autoridades', ok: true, why: 'La dirección debe asignar responsabilidades para asegurar que el sistema se mantenga íntegro cuando se planifican e implementan cambios.' },
+                { c: '6.3', t: 'Planificación de los cambios', why: 'La planificación del cambio también aplica, pero el hallazgo es que no se asignó quién mantendrá la integridad del sistema.' },
+                { c: '7.1.3', t: 'Infraestructura', why: 'El software es parte de la infraestructura, pero el caso señala responsabilidades y continuidad del sistema.' }
+              ]
+            },
+            {
+              place: 'Riesgo de interrupción de resina',
+              evidence: [
+                { t: 'El equipo identifica proveedores únicos y analiza el efecto de una interrupción prolongada.', why: 'El riesgo está determinado y analizado.' },
+                { t: 'El registro solo enumera “falta de resina”; no estima su impacto ni evalúa si las acciones previstas reducirían el riesgo.', nc: true },
+                { t: 'Las acciones para riesgos se integran en compras y se revisa si son eficaces.', why: 'Las acciones se integran en los procesos y se evalúa su eficacia.' }
+              ],
+              options: [
+                { c: '6.1.2', t: 'Acciones para abordar riesgos', ok: true, why: 'Los riesgos se determinan, analizan y evalúan por separado; se planifican acciones y se comprueba su eficacia.' },
+                { c: '6.1.3', t: 'Acciones para abordar oportunidades', why: 'La evidencia trata de una amenaza a los resultados, no de una oportunidad.' },
+                { c: '8.4', t: 'Control de los proveedores externos', why: 'El proveedor puede ser parte de la respuesta, pero el registro incompleto de riesgos corresponde a planificación.' }
+              ]
+            },
+            {
+              place: 'Oportunidad de reducir desperdicio',
+              evidence: [
+                { t: 'Se prueba un ajuste de corte que podría reducir sobrantes y se miden los resultados del piloto.', why: 'La oportunidad se prueba y sus resultados se evalúan.' },
+                { t: 'La propuesta de automatizar el corte está anotada como oportunidad, pero no se analiza, no se asignan acciones ni se revisa su eficacia.', nc: true },
+                { t: 'El equipo prioriza oportunidades según el contexto y los resultados que busca el sistema.', why: 'Las oportunidades se evalúan de acuerdo con el contexto y los resultados previstos.' }
+              ],
+              options: [
+                { c: '6.1.3', t: 'Acciones para abordar oportunidades', ok: true, why: 'La edición 2026 separa las oportunidades de los riesgos y pide determinarlas, analizarlas, evaluarlas, planificar acciones y revisar su eficacia.' },
+                { c: '6.1.2', t: 'Acciones para abordar riesgos', why: 'La propuesta busca un resultado favorable; es una oportunidad, no un riesgo.' },
+                { c: '10.1', t: 'Mejora continua', why: 'La mejora puede ser el resultado, pero el incumplimiento descrito es no evaluar ni planificar la oportunidad.' }
+              ]
+            },
+            {
+              place: 'Reubicación de la línea de empaque',
+              evidence: [
+                { t: 'El plan incluye recursos, comunicación a los turnos, criterios para medir resultados y una revisión posterior.', why: 'El cambio se comunica, se evalúa y se revisan sus resultados.' },
+                { t: 'La línea se reubica de noche y nadie define cómo informar a los turnos afectados ni cómo verificar que el cambio logró lo esperado.', nc: true },
+                { t: 'La organización conserva los registros de validación y las acciones acordadas.', why: 'La información de los resultados y acciones del cambio se mantiene disponible.' }
+              ],
+              options: [
+                { c: '6.3', t: 'Planificación de los cambios', ok: true, why: 'La planificación reforzada incluye cómo comunicar el cambio, cómo evaluar si funcionó y cómo revisar sus resultados.' },
+                { c: '8.5.6', t: 'Control de los cambios en la producción', why: 'Ese requisito aplica a cambios de producción; aquí falta planificar la reubicación antes de implementarla.' },
+                { c: '7.1.3', t: 'Infraestructura', why: 'La instalación es infraestructura, pero la brecha es cómo se planificó el cambio.' }
+              ]
+            },
+            {
+              place: 'Ambiente del área de inspección',
+              evidence: [
+                { t: 'Se revisan iluminación, ruido y ergonomía en el área donde se inspeccionan los empaques.', why: 'Los factores físicos del ambiente de trabajo se consideran.' },
+                { t: 'El equipo no reporta defectos porque su supervisor ridiculiza a quien detiene la línea, y la organización no evalúa ese factor del ambiente de trabajo.', nc: true },
+                { t: 'Los trabajadores pueden detener el proceso y comunicar dudas de calidad sin represalias.', why: 'Un entorno que permite reportar problemas apoya la calidad y el comportamiento ético.' }
+              ],
+              options: [
+                { c: '7.1.4', t: 'Ambiente para la operación de los procesos', ok: true, why: 'El ambiente incluye factores sociales y psicológicos; la edición 2026 aclara que la cultura de calidad y la conducta ética pueden influir en ellos.' },
+                { c: '7.1.3', t: 'Infraestructura', why: 'El hallazgo no se refiere a equipos o instalaciones, sino al entorno social que afecta el trabajo.' },
+                { c: '5.1.1', t: 'Liderazgo y compromiso', why: 'El liderazgo influye, pero la evidencia señala que no se evaluó un factor del ambiente de trabajo.' }
+              ]
+            },
+            {
+              place: 'Conocimiento del proceso de impresión',
+              evidence: [
+                { t: 'Los ajustes críticos se documentan y se comparten durante el relevo de turno.', why: 'El conocimiento se conserva y se comparte.' },
+                { t: 'Solo una persona conoce la mezcla correcta de tintas; su ausencia dejó al equipo sin poder cumplir los resultados previstos.', nc: true },
+                { t: 'La capacitación y las lecciones de reclamos se incorporan a las instrucciones vigentes.', why: 'El conocimiento útil se aplica y se mantiene disponible.' }
+              ],
+              options: [
+                { c: '7.1.6', t: 'Conocimientos de la organización', ok: true, why: 'El conocimiento necesario debe conservarse, aplicarse y compartirse para apoyar los resultados previstos del sistema.' },
+                { c: '7.2', t: 'Competencia', why: 'La competencia individual puede ser relevante, pero falta gestionar el conocimiento de la organización.' },
+                { c: '7.5.3', t: 'Control de la información documentada', why: 'El problema no es un documento mal controlado, sino que el saber depende de una sola persona.' }
+              ]
+            },
+            {
+              place: 'Inducción de personal nuevo',
+              evidence: [
+                { t: 'La inducción cubre cómo reportar un defecto y cuándo detener una operación.', why: 'El personal conoce acciones que contribuyen a la calidad.' },
+                { t: 'Los nuevos inspectores no saben qué conducta ética se espera cuando un gerente pide liberar un lote dudoso.', nc: true },
+                { t: 'La organización verifica que las personas entiendan cómo contribuye su trabajo a los resultados de calidad.', why: 'La toma de conciencia se comprueba en el trabajo.' }
+              ],
+              options: [
+                { c: '7.3', t: 'Toma de conciencia', ok: true, why: 'La edición 2026 incorpora la conciencia sobre la cultura de calidad y el comportamiento ético que la organización espera.' },
+                { c: '7.2', t: 'Competencia', why: 'El caso no trata de la habilidad para inspeccionar, sino de conocer la conducta esperada.' },
+                { c: '5.2.2', t: 'Comunicación de la política de calidad', why: 'La política se comunica, pero falta crear conciencia sobre la cultura y la conducta esperadas.' }
+              ]
+            },
+            {
+              place: 'Comunicación ante falta de suministro',
+              evidence: [
+                { t: 'El plan define quién avisa a los clientes, qué alternativas ofrece y por qué canal informa ante una interrupción.', why: 'La comunicación de contingencia con clientes está preparada.' },
+                { t: 'Un proveedor anunció retrasos y Envases del Norte no tenía un método para informar a los clientes de los pedidos afectados.', nc: true },
+                { t: 'Las consultas de clientes se registran y se escalan al responsable correspondiente.', why: 'Las comunicaciones habituales tienen un responsable y seguimiento.' }
+              ],
+              options: [
+                { c: '8.2.1', t: 'Comunicación con el cliente', ok: true, why: 'La comunicación de contingencia considera qué hacer con los clientes si se interrumpe el suministro.' },
+                { c: '8.4.1', t: 'Control de los procesos, productos y servicios suministrados externamente', why: 'El proveedor puede causar la interrupción; la brecha observada es la comunicación con el cliente.' },
+                { c: '9.1.2', t: 'Satisfacción del cliente', why: 'La satisfacción se evalúa, pero aquí falta un plan de comunicación ante una contingencia.' }
+              ]
+            },
+            {
+              place: 'Evaluación de proveedor de transporte',
+              evidence: [
+                { t: 'El contrato describe cómo el transportista avisará a los clientes y cómo Envases del Norte revisará su desempeño.', why: 'Las expectativas y el seguimiento del proveedor están definidos.' },
+                { t: 'El proveedor entrega tarde de forma repetida, pero no hay criterios para vigilar su desempeño ni se verifica el servicio cuando hace falta.', nc: true },
+                { t: 'Los requisitos de compra se comunican al proveedor antes de confirmar el servicio.', why: 'Los requisitos externos se comunican antes de la contratación.' }
+              ],
+              options: [
+                { c: '8.4.3', t: 'Información para los proveedores externos', ok: true, why: 'Los requisitos al proveedor incluyen cómo se controlará y supervisará su desempeño y cómo se verificará el servicio.' },
+                { c: '8.2.1', t: 'Comunicación con el cliente', why: 'El cliente puede verse afectado, pero la evidencia es sobre requisitos y control del proveedor.' },
+                { c: '7.5.3', t: 'Control de la información documentada', why: 'El hallazgo es que no se controla el desempeño externo, no que falte archivar un documento.' }
+              ]
+            },
+            {
+              place: 'Diseño de un nuevo empaque',
+              evidence: [
+                { t: 'El equipo revisa los datos de uso del cliente y los requisitos regulatorios antes de cerrar las entradas de diseño.', why: 'Las entradas se revisan para que sean adecuadas.' },
+                { t: 'El diseño comenzó con requisitos contradictorios y sin datos de desempeño, y nadie comprobó que las entradas fueran completas y claras.', nc: true },
+                { t: 'Los cambios de diseño se revisan y validan antes de aprobar el empaque final.', why: 'Los cambios de diseño se controlan antes de su aprobación.' }
+              ],
+              options: [
+                { c: '8.3.3', t: 'Entradas para el diseño y desarrollo', ok: true, why: 'Las entradas deben ser completas, claras y adecuadas; la edición 2026 reconoce que pueden precisarse durante un diseño iterativo.' },
+                { c: '8.3.4', t: 'Controles del diseño y desarrollo', why: 'Los controles son importantes, pero la brecha está en la calidad de las entradas iniciales.' },
+                { c: '8.5.6', t: 'Control de los cambios en la producción', why: 'El hallazgo aparece antes de la producción, durante la definición de entradas de diseño.' }
+              ]
+            },
+            {
+              place: 'Cambio de parámetros en producción',
+              evidence: [
+                { t: 'El cambio de temperatura de sellado se revisó, aprobó y dejó con acciones de seguimiento registradas.', why: 'La autorización y el seguimiento del cambio están documentados.' },
+                { t: 'Un operador modificó la velocidad de sellado; el registro no indica quién autorizó el cambio ni qué seguimiento se realizó.', nc: true },
+                { t: 'Los parámetros aprobados están disponibles en la instrucción del puesto.', why: 'La información de trabajo vigente está disponible.' }
+              ],
+              options: [
+                { c: '8.5.6', t: 'Control de los cambios en la producción', ok: true, why: 'El registro de cambios debe mostrar quién los autorizó y las acciones de seguimiento, además de los resultados de revisión.' },
+                { c: '6.3', t: 'Planificación de los cambios', why: 'La planificación ocurre antes del cambio; la evidencia aquí es el registro de un cambio ya realizado en producción.' },
+                { c: '7.5.3', t: 'Control de la información documentada', why: 'El registro existe, pero no contiene los datos de autorización y seguimiento requeridos.' }
+              ]
+            },
+            {
+              place: 'Programa de auditoría interna',
+              evidence: [
+                { t: 'Para cada auditoría se definen objetivos, criterios, alcance y responsable.', why: 'El programa define qué busca cada auditoría y cómo se realizará.' },
+                { t: 'El calendario enumera fechas, áreas y criterios, pero no define los objetivos de las auditorías individuales.', nc: true },
+                { t: 'Los resultados se informan a los responsables de las áreas auditadas.', why: 'Los resultados llegan a quienes pueden actuar sobre ellos.' }
+              ],
+              options: [
+                { c: '9.2.2', t: 'Programa de auditoría interna', ok: true, why: 'La edición 2026 separa el programa de auditoría y pide establecer objetivos para cada auditoría, junto con criterios y alcance.' },
+                { c: '9.1.3', t: 'Análisis y evaluación', why: 'El análisis usa resultados; el hallazgo es que faltan objetivos en la planificación de auditorías.' },
+                { c: '5.3', t: 'Roles, responsabilidades y autoridades', why: 'Hay responsables asignados; falta definir qué pretende lograr cada auditoría.' }
+              ]
+            },
+            {
+              place: 'Revisión por la dirección',
+              evidence: [
+                { t: 'La dirección revisa cambios recientes en expectativas de clientes y autoridades relevantes.', why: 'Los cambios en las partes interesadas se consideran en la revisión.' },
+                { t: 'El acta de revisión no incluye cambios en las necesidades y expectativas de partes interesadas relevantes para el sistema.', nc: true },
+                { t: 'La gerencia revisa el avance de acciones acordadas en reuniones anteriores.', why: 'El seguimiento de acuerdos es una entrada útil para la revisión.' }
+              ],
+              options: [
+                { c: '9.3.2', t: 'Entradas de la revisión por la dirección', ok: true, why: 'La edición 2026 añade como entrada los cambios en las necesidades y expectativas de las partes interesadas relevantes.' },
+                { c: '4.2', t: 'Necesidades y expectativas de las partes interesadas', why: 'El contexto debe determinar esas necesidades; este hallazgo específico es que no se revisaron los cambios durante la revisión por la dirección.' },
+                { c: '9.3.3', t: 'Salidas de la revisión por la dirección', why: 'Las salidas son decisiones y acciones; el dato omitido debía analizarse como entrada.' }
+              ]
+            },
+            {
+              place: 'Evaluación de acciones',
+              evidence: [
+                { t: 'El informe compara resultados antes y después de las acciones para reducir errores de etiquetado.', why: 'La eficacia de las acciones se evalúa con resultados.' },
+                { t: 'El informe registra acciones sobre riesgos y oportunidades, pero no revisa si fueron eficaces.', nc: true },
+                { t: 'Los resultados del seguimiento alimentan el análisis periódico del sistema.', why: 'El seguimiento y el análisis se usan para evaluar el desempeño.' }
+              ],
+              options: [
+                { c: '9.1.3', t: 'Análisis y evaluación', ok: true, why: 'La evaluación del desempeño ahora distingue la eficacia de las acciones tomadas para abordar riesgos y oportunidades.' },
+                { c: '6.1.2', t: 'Acciones para abordar riesgos', why: 'Este capítulo trata de planificar acciones; el hallazgo es que no se evaluó su eficacia.' },
+                { c: '6.1.3', t: 'Acciones para abordar oportunidades', why: 'El problema alcanza tanto riesgos como oportunidades y está en la evaluación de resultados.' }
+              ]
+            },
+            {
+              place: 'Plan de mejora del sistema',
+              evidence: [
+                { t: 'La revisión de quejas y datos de proceso identifica oportunidades y asigna acciones para mejorar el servicio y prevenir efectos no deseados.', why: 'Los datos y la revisión impulsan oportunidades de mejora.' },
+                { t: 'Las reuniones muestran errores repetidos, pero el equipo no usa esos resultados para identificar ni poner en práctica mejoras.', nc: true },
+                { t: 'Las acciones correctivas eliminan causas de no conformidades detectadas.', why: 'Las no conformidades se atienden mediante acciones correctivas.' }
+              ],
+              options: [
+                { c: '10.1', t: 'Mejora continua', ok: true, why: 'La mejora continua se ubica en 10.1 y debe usar resultados de seguimiento, análisis y revisión por la dirección para identificar y aplicar mejoras.' },
+                { c: '10.2', t: 'No conformidad y acción correctiva', why: 'La acción correctiva responde a una no conformidad; el hallazgo es que no se impulsa la mejora continua a partir de los datos.' },
+                { c: '9.1.3', t: 'Análisis y evaluación', why: 'El análisis debe aportar información, pero la brecha es no convertirla en oportunidades de mejora.' }
               ]
             }
           ],
-          lesson: 'Un buen hallazgo tiene tres partes: la evidencia (lo que viste), el requisito (qué cláusula) y por qué no se cumple. Y recuerda: corrección = apagar el fuego; acción correctiva = que no vuelva a encenderse.'
+          lesson: 'Un hallazgo sólido une evidencia y requisito. En ISO 9001:2026 pon atención a la cultura de calidad y el comportamiento ético, a la separación entre riesgos y oportunidades, a la comunicación y eficacia de los cambios, y a la nueva ubicación de la mejora continua en 10.1. La consideración del cambio climático ya se había incorporado en la enmienda de 2024. Este juego resume los requisitos con paráfrasis educativas; no sustituye la norma oficial.'
         },
         {
           type: 'sort', title: 'Cambios clave de ISO 9001:2026',

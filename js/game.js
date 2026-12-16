@@ -10,12 +10,13 @@ const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); if (
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
 const isl = id => W.islands.find(i => i.id === id);
+const levelKey = (i, k) => i.levels[k].progressKey || `${i.id}-${k}`;
 const playable = W.islands.filter(i => !i.soon);
 const typeName = { sort: 'Clasificar', order: 'Ordenar', audit: 'Auditar' };
 
 function score() {
   let got = 0, max = 0;
-  playable.forEach(i => i.levels.forEach((l, k) => { max += 3; got += S.done[i.id + '-' + k] || 0; }));
+  playable.forEach(i => i.levels.forEach((l, k) => { max += 3; got += S.done[levelKey(i, k)] || 0; }));
   document.getElementById('score').textContent = `${got} / ${max} estrellas`;
 }
 function toast(t) {
@@ -36,7 +37,7 @@ const B = {
 
 function islandSvg(i) {
   const s = i.soon ? .7 : 1;
-  const done = i.soon ? 0 : i.levels.reduce((a, l, k) => a + (S.done[i.id + '-' + k] ? 1 : 0), 0);
+  const done = i.soon ? 0 : i.levels.reduce((a, l, k) => a + (S.done[levelKey(i, k)] ? 1 : 0), 0);
   const label = i.soon ? 'Próximamente' : `${done}/${i.levels.length} niveles`;
   return `<g class="isl${i.soon ? ' soon' : ''}" data-id="${i.id}" tabindex="0" role="button" aria-label="${i.code} ${i.name}" transform="translate(${i.x} ${i.y}) scale(${s})">
     <ellipse cx="6" cy="12" rx="118" ry="44" fill="var(--deep)" opacity=".55"/>
@@ -80,7 +81,7 @@ function viewIsland(i) {
       <ul>${i.facts.map(f => `<li>${f}</li>`).join('')}</ul></div></div>
     <div class="lvls" style="padding-top:30px">${i.levels.map((l, k) => `<button class="lvbtn" data-k="${k}">
       <span class="n">${k + 1}</span><span><b>${l.title}</b><small>${typeName[l.type]}</small></span>
-      <span class="st">${starStr(S.done[i.id + '-' + k] || 0)}</span></button>`).join('')}</div>
+      <span class="st">${starStr(S.done[levelKey(i, k)] || 0)}</span></button>`).join('')}</div>
   </section>`;
   app.querySelectorAll('.lvbtn').forEach(b => b.addEventListener('click', () => location.hash = `nivel-${i.id}-${b.dataset.k}`));
 }
@@ -123,7 +124,7 @@ function viewLevel(i, k) {
   const miss = () => { g.errors++; document.getElementById('errs').textContent = 'Errores: ' + g.errors; };
   const win = () => {
     const st = g.errors === 0 ? 3 : g.errors <= 2 ? 2 : 1;
-    const id = i.id + '-' + k;
+    const id = levelKey(i, k);
     S.done[id] = Math.max(S.done[id] || 0, st); save(); score();
     const next = k + 1 < i.levels.length;
     const cols = ['#ff6b4a', '#ffd84a', '#7b5cff', '#2e9e5b', '#2f7de1'];
@@ -144,7 +145,7 @@ function viewLevel(i, k) {
     document.getElementById('mNext').onclick = () => { modal.hidden = true; location.hash = next ? `nivel-${i.id}-${k + 1}` : 'mapa'; };
   };
   say(L.brief);
-  ({ sort: playSort, order: playOrder, audit: playAudit })[L.type](L, { board, acts, say, miss, win });
+  ({ sort: playSort, order: playOrder, audit: playAudit })[L.type](L, { board, acts, say, miss, win, restart: () => viewLevel(i, k) });
 }
 
 /* ---------- Efectos: sonido, partículas, movimiento ---------- */
@@ -409,14 +410,33 @@ function playOrder(L, u) {
 
 function playAudit(L, u) {
   let n = 0;
+  const maxLives = L.lives || 0;
+  let lives = maxLives, gameOver = false;
+  const fail = () => {
+    gameOver = true;
+    u.board.innerHTML = `<div class="case audit-over"><h3>Se agotaron las vidas</h3>
+      <p>La auditoría vuelve al inicio. Repasa los hallazgos y prueba otra vez desde el primer caso.</p></div>`;
+    u.acts.innerHTML = '<button class="btn" id="restartAudit">Reiniciar auditoría</button>';
+    document.getElementById('restartAudit').onclick = u.restart;
+  };
+  const loseLife = () => {
+    u.miss();
+    if (!maxLives) return false;
+    lives--;
+    if (lives <= 0) { fail(); return true; }
+    return false;
+  };
   const run = () => {
     const C = L.cases[n];
     const ev = C.evidence.map((e, i) => ({ ...e, i }));
     const state = {}; let phase = 'find', dealE = true, dealO = true;
     const draw = () => {
-      u.board.innerHTML = `<div class="case ${dealE ? 'deal' : ''}"><h3>Caso ${n + 1} de ${L.cases.length}: ${C.place}</h3>
+      u.board.innerHTML = `${maxLives ? `<div class="audit-hud" role="status" aria-live="polite">
+        <div class="audit-hud-line"><strong>Caso ${n + 1} de ${L.cases.length}</strong><span class="audit-hearts" role="img" aria-label="${lives} vidas restantes de ${maxLives}">${'♥'.repeat(lives)}<span class="lost">${'♡'.repeat(maxLives - lives)}</span></span></div>
+        <progress max="${L.cases.length}" value="${n + 1}" aria-label="Progreso de la auditoría"></progress></div>` : ''}
+        <div class="case ${dealE ? 'deal' : ''}"><h3>Caso ${n + 1} de ${L.cases.length}: ${C.place}</h3>
         <p class="meta">${phase === 'find' ? 'Toca la evidencia que muestra un incumplimiento.' : 'Bien visto. Ahora elige el requisito incumplido.'}</p></div>
-        <div class="evs">${ev.map((e, i) => `<button class="ev ${state['e' + i] || ''} ${dealE ? 'deal' : ''}" style="--d:${120 + i * 110}ms" data-e="${i}" ${phase !== 'find' ? 'disabled' : ''}><b>Evidencia ${'ABCD'[i]}</b>${e.t}</button>`).join('')}</div>
+        <div class="evs">${ev.map((e, i) => `<button class="ev ${state['e' + i] || ''} ${dealE ? 'deal' : ''}" style="--d:${120 + i * 110}ms" data-e="${i}" ${phase !== 'find' || (maxLives && state['e' + i] === 'bad') ? 'disabled' : ''}><b>Evidencia ${'ABCD'[i]}</b>${e.t}</button>`).join('')}</div>
         ${phase !== 'find' ? `<p class="q">¿Qué requisito se incumple?</p><div class="opts">${C.options.map((o, j) => `<button class="opt ${state['o' + j] || ''} ${dealO ? 'deal' : ''}" style="--d:${j * 90}ms" data-o="${j}" ${state['o' + j] || phase === 'done' ? 'disabled' : ''}><code>${o.c}</code><span>${o.t}</span></button>`).join('')}</div>` : ''}`;
       dealE = false;
       if (phase !== 'find') dealO = false;
@@ -427,11 +447,17 @@ function playAudit(L, u) {
       if (ok) { burst(el, 'var(--accent)', 16); floatText(el, ok, 'var(--ok)'); }
     };
     u.board.onclick = e => {
+      if (gameOver) return;
       const b = e.target.closest('button'); if (!b || b.disabled) return;
       if (b.dataset.e != null) {
         const x = ev[+b.dataset.e];
         if (x.nc) { state['e' + x.i] = 'hit'; phase = 'clause'; sfx('good'); u.say('¡Ahí está! Un hallazgo siempre debe apoyarse en un requisito concreto: ¿cuál?', 'ok'); }
-        else { state['e' + x.i] = 'good'; u.miss(); sfx('bad'); u.say(`No es un hallazgo. ${x.why}`, 'bad'); }
+        else {
+          state['e' + x.i] = maxLives ? 'bad' : 'good';
+          const ended = loseLife();
+          sfx('bad'); u.say(`No es un hallazgo. ${x.why}`, 'bad');
+          if (ended) return;
+        }
         draw();
         fx(`[data-e="${x.i}"]`, x.nc ? 'stamp' : 'wobble', x.nc ? '¡Hallazgo!' : '');
       } else if (b.dataset.o != null) {
@@ -442,7 +468,12 @@ function playAudit(L, u) {
           u.say(`<b>${o.c} ${o.t}.</b> ${o.why}`, 'ok');
           u.acts.innerHTML = `<button class="btn" id="nx">${last ? 'Terminar auditoría' : 'Siguiente caso'}</button>`;
           document.getElementById('nx').onclick = () => { if (last) u.win(); else { n++; run(); } };
-        } else { state['o' + j] = 'bad'; u.miss(); sfx('bad'); u.say(`<b>${o.c}</b> no encaja. ${o.why}`, 'bad'); }
+        } else {
+          state['o' + j] = 'bad';
+          const ended = loseLife();
+          sfx('bad'); u.say(`<b>${o.c}</b> no encaja. ${o.why}`, 'bad');
+          if (ended) return;
+        }
         draw();
         fx(`[data-o="${j}"]`, o.ok ? 'hop' : 'wobble', o.ok ? '¡Correcto!' : '');
       }
