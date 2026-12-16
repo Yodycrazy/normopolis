@@ -328,11 +328,42 @@ function playSort(L, u) {
   };
   const draw = () => {
     const left = cards.filter(c => place[c.i] == null);
-    const focus = L.focus && !turtle ? `<div class="tool-focus"><strong>${L.focusTitle || 'Escenario'}</strong><span>${L.focus}</span></div>` : '';
+    const focus = L.focus && !turtle && !fishbone ? `<div class="tool-focus"><strong>${L.focusTitle || 'Escenario'}</strong><span>${L.focus}</span></div>` : '';
     u.board.innerHTML = `${focus}<div class="pool" data-drop data-bin="">${left.map(card).join('') || '<p class="empty">Todo colocado. Pulsa Comprobar.</p>'}</div>
       <div class="bins${layout}">${L.bins.map(b => `<div class="bin ${sel != null ? 'hot' : ''}" data-drop data-bin="${b.id}"${cycle || turtle ? ` style="grid-area:${b.id}"` : ''}><h3${b.tooltip ? ` title="${b.tooltip}"` : ''}>${b.label}</h3><small>${b.hint || ''}</small>
       <div class="drop">${cards.filter(c => place[c.i] === b.id).map(card).join('')}</div></div>`).join('')}
-      ${cycle ? `<div class="hub" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><path d="M50 10 l8 -6 M50 10 l8 6 M90 50 l6 8 M90 50 l-6 8 M50 90 l-8 6 M50 90 l-8 -6 M10 50 l-6 -8 M10 50 l6 -8"/></svg><span>Mejora<br>continua</span></div>` : turtle ? `<div class="hub turtle-hub" style="grid-area:process"><span>${L.focus}</span></div>` : ''}</div>`;
+      ${fishbone ? `<svg class="fishbone-flow" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+        <path class="fish-tail" d="M75 250 28 208l13 42-13 42Z"/>
+        <path class="fish-spine" d="M62 250H790"/>
+        <path class="fish-rib" d="M190 250 125 155M405 250 375 155M620 250 625 155"/>
+        <path class="fish-rib" d="M190 250 125 345M405 250 375 345M620 250 625 345"/>
+      </svg>
+      ${L.focus ? `<div class="tool-focus fishbone-effect"><svg class="fish-mascot" viewBox="0 0 180 120" aria-hidden="true">
+        <path d="M30 60 6 36l8 24-8 24Z" fill="#ffb15e" stroke="#a94e31" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M25 60c16-28 53-39 91-25 16 6 27 16 37 25-10 9-21 19-37 25-38 14-75 3-91-25Z" fill="#ffcc68" stroke="#a94e31" stroke-width="4"/>
+        <path d="M75 38 88 20l15 19M75 82l13 18 15-19" fill="#ff9b50" stroke="#a94e31" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="132" cy="50" r="4" fill="#49345f"/><path d="M138 70q7 4 12 0M51 47q-7 13 0 26" fill="none" stroke="#a94e31" stroke-width="3" stroke-linecap="round"/>
+      </svg><strong>${L.focusTitle || 'Efecto que analizamos'}</strong><span>${L.focus}</span></div>` : ''}` : ''}
+      ${turtle ? `<svg class="turtle-flow" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+        <defs><marker id="turtle-arrow" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" refX="12" refY="7" orient="auto"><path d="M0 0 14 7 0 14Z" fill="#fff"/></marker></defs>
+        <path class="flow-arrow" d="M260 275 C330 260 360 270 400 285"/>
+        <path class="flow-arrow" d="M600 285 C640 270 670 260 740 275"/>
+        <path class="flow-arrow" d="M500 145 C500 165 500 180 500 198"/>
+        <path d="M260 445 C335 400 380 370 425 340"/>
+        <path d="M740 445 C665 400 620 370 575 340"/>
+        <path d="M500 350 C500 390 500 415 500 445"/>
+      </svg>` : ''}
+      ${cycle ? `<div class="hub" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><path d="M50 10 l8 -6 M50 10 l8 6 M90 50 l6 8 M90 50 l-6 8 M50 90 l-8 6 M50 90 l-8 -6 M10 50 l-6 -8 M10 50 l6 -8"/></svg><span>Mejora<br>continua</span></div>` : turtle ? `<div class="hub turtle-hub" style="grid-area:process"><span>
+        <svg class="turtle-art" viewBox="0 0 160 110" aria-hidden="true">
+          <g class="turtle-body">
+            <path d="M34 59 20 68l17 5M48 76l-7 17 20-9m35-8 9 17 12-18m-6-25 16 11-19 4" fill="#80d68b" stroke="#286b52" stroke-width="4" stroke-linejoin="round"/>
+            <ellipse cx="76" cy="59" rx="43" ry="30" fill="#397fdb" stroke="#2054a3" stroke-width="5"/>
+            <path d="M76 30v58M34 59h84M48 39l28 20 28-20M48 79l28-20 28 20" fill="none" stroke="#b8d7ff" stroke-width="3" opacity=".9"/>
+            <g class="turtle-head"><path d="M113 52c10-9 22-10 30-3 8 7 6 18-3 22-8 4-17 1-24-4" fill="#80d68b" stroke="#286b52" stroke-width="4"/><circle cx="135" cy="54" r="2.5" fill="#173e39"/><path d="M132 64q6 4 11 0" fill="none" stroke="#286b52" stroke-width="2" stroke-linecap="round"/></g>
+            <path d="M24 64 14 60l4 10" fill="#80d68b" stroke="#286b52" stroke-width="4" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        <strong>Proceso</strong><small>${L.focus}</small></span></div>` : ''}</div>`;
     first = false;
   };
   const put = (i, bin, from) => {

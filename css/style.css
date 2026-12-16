@@ -124,24 +124,78 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .hub{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;display:grid;place-items:center;pointer-events:none}
 .hub svg{position:absolute;inset:0;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;animation:spin 14s linear infinite}
 .hub span{background:var(--c);color:#fff;border-radius:50%;width:66px;height:66px;display:grid;place-items:center;text-align:center;font:600 12px/1.1 Fredoka,sans-serif}
-.bins.turtle{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"people method measure" "inputs process outputs" "resources resources resources";gap:12px}
-.bins.turtle .hub{position:static;grid-area:process;margin:0;width:auto;height:auto}
-.bins.turtle .turtle-hub span{width:100%;height:100%;min-height:140px;padding:14px;border-radius:22px;font:700 18px/1.15 Fredoka,sans-serif;box-shadow:0 5px 0 var(--deep)}
-.bins.fishbone{position:relative;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:28px 12px}
-.bins.fishbone::before{content:"";position:absolute;z-index:0;left:3%;right:3%;top:50%;height:4px;border-radius:4px;background:rgba(255,255,255,.75)}
-.bins.fishbone .bin{position:relative;z-index:1}
-.bins.fishbone .bin::after{content:"";position:absolute;left:50%;height:28px;border-left:3px solid rgba(255,255,255,.75)}
-.bins.fishbone .bin:nth-child(-n+3)::after{bottom:-28px}
-.bins.fishbone .bin:nth-child(n+4)::after{top:-28px}
+.bins.turtle{position:relative;isolation:isolate;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-areas:". . resources resources resources . ." "inputs inputs process process process outputs outputs" "people people measure measure measure method method";gap:16px 8px}
+.bins.turtle .bin{position:relative;z-index:1;min-height:150px;padding:14px;border:2px solid rgba(255,255,255,.82);border-radius:26px 18px 28px 20px;box-shadow:0 6px 0 rgba(5,25,55,.24);transition:transform .18s,box-shadow .18s,border-color .18s}
+.bins.turtle .bin:hover{transform:translateY(-4px) rotate(0);box-shadow:0 10px 0 rgba(5,25,55,.2)}
+.bins.turtle .bin.hot{border-color:var(--accent)}
+.bins.turtle .bin h3{display:flex;align-items:center;gap:8px;font-size:18px;color:var(--zone-ink)}
+.bins.turtle .bin h3::before{content:var(--zone-icon);flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.86);box-shadow:0 3px 0 rgba(5,25,55,.12);font-size:21px}
+.bins.turtle .bin>small{color:var(--soft);margin-top:0;font-weight:700}
+.bins.turtle .drop{min-height:44px;margin-top:4px}
+.bins.turtle [data-bin=inputs]{--zone-icon:"\1F4E5";--zone-ink:light-dark(#a74b1d,#ffd0a6);background:light-dark(#fff0e3,#513523);transform:rotate(-.5deg);border-radius:22px 30px 18px 26px}
+.bins.turtle [data-bin=outputs]{--zone-icon:"\1F4E6";--zone-ink:light-dark(#247445,#a9edbd);background:light-dark(#e7f7e7,#244a35);transform:rotate(.5deg);border-radius:30px 20px 28px 18px}
+.bins.turtle [data-bin=people]{--zone-icon:"\1F9D1\200D\1F91D\200D\1F9D1";--zone-ink:light-dark(#315da1,#b7d3ff);background:light-dark(#eaf2ff,#203c62);transform:rotate(-.4deg);border-radius:28px 20px 30px 18px}
+.bins.turtle [data-bin=method]{--zone-icon:"\1F9ED";--zone-ink:light-dark(#6849ac,#d4bdff);background:light-dark(#f2ebff,#3c2f59);transform:rotate(.4deg);border-radius:20px 30px 18px 28px}
+.bins.turtle [data-bin=measure]{--zone-icon:"\1F4CA";--zone-ink:light-dark(#936917,#ffe39a);background:light-dark(#fff4d8,#514323);border-radius:30px 22px 28px 20px}
+.bins.turtle [data-bin=resources]{--zone-icon:"\1F9F0";--zone-ink:light-dark(#247f78,#a7f0e5);background:light-dark(#e1f7f1,#174b49);transform:rotate(-.2deg);border-radius:24px 34px 22px 32px}
+.bins.turtle [data-drop].over{transform:scale(1.02);border-color:var(--accent)!important;background:light-dark(#fff8e9,#3a2a35)}
+.bins.turtle .hub{position:relative;z-index:2;left:auto;top:auto;grid-area:process;margin:0;width:auto;height:auto}
+.bins.turtle .turtle-hub span{width:100%;height:auto;min-height:190px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:transparent;box-shadow:none;border-radius:0;color:var(--ink)}
+.bins.turtle .turtle-art{position:static;inset:auto;width:min(100%,280px);height:auto;overflow:visible;filter:drop-shadow(0 7px 0 rgba(5,25,55,.2));animation:turtle-swim 2.8s ease-in-out infinite}
+.turtle-head{transform-origin:118px 60px;animation:turtle-look 4s ease-in-out infinite}
+.turtle-hub strong{padding:4px 16px;border-radius:99px;background:var(--accent);color:#fff;font:700 15px Fredoka,sans-serif;letter-spacing:1px;text-transform:uppercase;box-shadow:0 4px 0 #c64a2f;transform:rotate(-2deg)}
+.turtle-hub small{max-width:30ch;padding:5px 12px;border:2px solid var(--line);border-radius:99px;background:var(--panel);color:var(--ink);font:800 13px/1.2 Nunito,sans-serif;text-align:center;box-shadow:0 4px 0 var(--line);transform:rotate(1deg)}
+.turtle-flow{position:absolute;z-index:0;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.turtle-flow path{fill:none;stroke:rgba(255,255,255,.88);stroke-width:7;stroke-linecap:round;stroke-dasharray:13 15;animation:turtle-path 2.5s linear infinite}
+.turtle-flow .flow-arrow{marker-end:url(#turtle-arrow)}
+.turtle-flow path:nth-of-type(even){animation-delay:-1.25s}
+.bins.fishbone{position:relative;isolation:isolate;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(180px,1fr) minmax(180px,1fr);grid-template-areas:"people machine method effect" "material measurement environment effect";gap:30px 12px;min-height:390px}
+.fishbone-flow{position:absolute;z-index:0;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.fishbone-flow .fish-spine{fill:none;stroke:rgba(255,255,255,.9);stroke-width:9;stroke-linecap:round;stroke-dasharray:18 12;animation:fish-ripple 2.4s linear infinite}
+.fishbone-flow .fish-rib{fill:none;stroke:rgba(255,255,255,.82);stroke-width:6;stroke-linecap:round}
+.fishbone-flow .fish-tail{fill:#ffb15e;stroke:#fff;stroke-width:5;stroke-linejoin:round}
+.bins.fishbone .bin{position:relative;z-index:1;min-height:160px;padding:14px;border:2px solid rgba(255,255,255,.82);border-radius:24px 18px 28px 20px;box-shadow:0 6px 0 rgba(5,25,55,.24);transition:transform .18s,box-shadow .18s,border-color .18s}
+.bins.fishbone .bin:hover{transform:translateY(-4px) rotate(0);box-shadow:0 10px 0 rgba(5,25,55,.2)}
+.bins.fishbone .bin.hot{border-color:var(--accent)}
+.bins.fishbone .bin h3{display:flex;align-items:center;gap:8px;font-size:18px;color:var(--zone-ink)}
+.bins.fishbone .bin h3::before{content:var(--zone-icon);flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.86);box-shadow:0 3px 0 rgba(5,25,55,.12);font-size:21px}
+.bins.fishbone .bin>small{color:var(--soft);margin-top:0;font-weight:700}
+.bins.fishbone .drop{min-height:44px;margin-top:4px}
+.bins.fishbone [data-bin=people]{grid-area:people;--zone-icon:"\1F9D1\200D\1F91D\200D\1F9D1";--zone-ink:light-dark(#315da1,#b7d3ff);background:light-dark(#eaf2ff,#203c62);transform:rotate(-.4deg);border-radius:28px 20px 30px 18px}
+.bins.fishbone [data-bin=machine]{grid-area:machine;--zone-icon:"\2699";--zone-ink:light-dark(#a74b1d,#ffd0a6);background:light-dark(#fff0e3,#513523);transform:rotate(.4deg);border-radius:22px 30px 18px 26px}
+.bins.fishbone [data-bin=method]{grid-area:method;--zone-icon:"\1F9ED";--zone-ink:light-dark(#6849ac,#d4bdff);background:light-dark(#f2ebff,#3c2f59);transform:rotate(-.3deg);border-radius:20px 30px 18px 28px}
+.bins.fishbone [data-bin=material]{grid-area:material;--zone-icon:"\1F4E6";--zone-ink:light-dark(#247445,#a9edbd);background:light-dark(#e7f7e7,#244a35);transform:rotate(.3deg);border-radius:30px 20px 28px 18px}
+.bins.fishbone [data-bin=measurement]{grid-area:measurement;--zone-icon:"\1F4CA";--zone-ink:light-dark(#936917,#ffe39a);background:light-dark(#fff4d8,#514323);border-radius:30px 22px 28px 20px}
+.bins.fishbone [data-bin=environment]{grid-area:environment;--zone-icon:"\1F324";--zone-ink:light-dark(#247f78,#a7f0e5);background:light-dark(#e1f7f1,#174b49);transform:rotate(-.3deg);border-radius:24px 34px 22px 32px}
+.bins.fishbone [data-drop].over{transform:scale(1.02);border-color:var(--accent)!important;background:light-dark(#fff8e9,#3a2a35)}
+.bins.fishbone .fishbone-effect{grid-area:effect;position:relative;z-index:2;align-content:center;justify-items:center;gap:10px;padding:18px;border:3px solid rgba(255,255,255,.85);border-radius:34px 46px 38px 28px;background:linear-gradient(145deg,#ff9b50,#e76e47);color:#fff;text-align:center;box-shadow:0 7px 0 rgba(5,25,55,.24)}
+.fishbone-effect strong{color:#fff;font:700 16px Fredoka,sans-serif}
+.fishbone-effect span{font-weight:800;line-height:1.35}
+.fish-mascot{width:min(100%,160px);height:auto;overflow:visible;filter:drop-shadow(0 5px 0 rgba(5,25,55,.2));animation:fish-bob 2.6s ease-in-out infinite}
+@keyframes turtle-swim{0%,100%{transform:translateY(2px) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes turtle-look{0%,65%,100%{transform:rotate(0)}75%{transform:rotate(-5deg)}85%{transform:rotate(4deg)}}
+@keyframes turtle-path{to{stroke-dashoffset:-56}}
+@keyframes fish-ripple{to{stroke-dashoffset:-60}}
+@keyframes fish-bob{0%,100%{transform:translateY(2px) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
+@keyframes fish-flow{to{background-position:100% 0}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:560px){
   .bins.cycle{grid-template-columns:minmax(0,1fr);grid-template-areas:"P" "H" "V" "A";gap:12px}
   .hub{display:none}
   .bins.turtle{grid-template-columns:minmax(0,1fr);grid-template-areas:"process" "inputs" "outputs" "people" "resources" "method" "measure"}
   .bins.turtle .bin{grid-area:auto!important}
+  .bins.turtle .bin[data-bin=inputs]{grid-area:inputs!important}
+  .bins.turtle .bin[data-bin=outputs]{grid-area:outputs!important}
+  .bins.turtle .bin[data-bin=people]{grid-area:people!important}
+  .bins.turtle .bin[data-bin=resources]{grid-area:resources!important}
+  .bins.turtle .bin[data-bin=method]{grid-area:method!important}
+  .bins.turtle .bin[data-bin=measure]{grid-area:measure!important}
   .bins.turtle .hub{display:grid;grid-area:process}
-  .bins.fishbone{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:12px}
-  .bins.fishbone::before,.bins.fishbone .bin::after{display:none}
+  .turtle-flow{display:none}
+  .bins.fishbone{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:none;gap:12px}
+  .bins.fishbone .bin{grid-area:auto!important}
+  .bins.fishbone .fishbone-effect{grid-area:auto;order:-1}
+  .fishbone-flow{display:none}
 }
 
 /* Efectos */
