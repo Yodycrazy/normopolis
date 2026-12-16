@@ -86,7 +86,7 @@ function viewIsland(i) {
 }
 
 /* ---------- Nivel ---------- */
-const mentorSvg = `<svg viewBox="0 0 72 90" width="72" height="90" aria-hidden="true">
+const mentorSvg = `<svg class="ines" viewBox="0 0 72 90" width="72" height="90" aria-hidden="true">
   <ellipse cx="36" cy="86" rx="24" ry="4" fill="rgba(0,0,0,.15)"/>
   <path d="M12 86 q0 -30 24 -30 q24 0 24 30Z" fill="#ff6b4a"/>
   <rect x="40" y="60" width="22" height="26" rx="3" fill="#c9a66b"/><rect x="43" y="64" width="16" height="20" fill="#fff"/>
@@ -114,7 +114,12 @@ function viewLevel(i, k) {
   </section>`;
   const board = document.getElementById('board');
   const acts = document.getElementById('acts');
-  const say = (h, mood) => { const s = document.getElementById('say'); s.innerHTML = h; s.className = 'say ' + (mood || ''); };
+  // La mentora salta cuando aciertas y niega con la cabeza cuando fallas.
+  const say = (h, mood) => {
+    const s = document.getElementById('say'); s.innerHTML = h; s.className = 'say ' + (mood || '');
+    anim(s, 'popin');
+    if (mood) anim(app.querySelector('.ines'), mood === 'ok' ? 'jump' : 'nope');
+  };
   const miss = () => { g.errors++; document.getElementById('errs').textContent = 'Errores: ' + g.errors; };
   const win = () => {
     const st = g.errors === 0 ? 3 : g.errors <= 2 ? 2 : 1;
@@ -125,12 +130,15 @@ function viewLevel(i, k) {
     modal.innerHTML = `<div class="confetti" aria-hidden="true">${Array.from({ length: 48 }, (_, n) =>
       `<i style="left:${Math.random() * 100}%;animation-delay:${(Math.random() * .8).toFixed(2)}s;background:${cols[n % 5]};--r:${(Math.random() * 720 - 360) | 0}deg"></i>`).join('')}</div>
       <div class="win" role="dialog" aria-modal="true" aria-labelledby="wint">
-      <h2 id="wint">¡Nivel superado!</h2><div class="big" aria-label="${st} de 3 estrellas">${starStr(st)}</div>
+      <h2 id="wint">¡Nivel superado!</h2><div class="big" aria-label="${st} de 3 estrellas">${[0, 1, 2].map(n =>
+        `<span class="${n < st ? 'on' : ''}" style="animation-delay:${.35 + n * .35}s">${n < st ? '★' : '☆'}</span>`).join('')}</div>
       <p class="meta">${g.errors === 0 ? 'Sin errores. Auditoría impecable.' : `Terminaste con ${g.errors} error${g.errors > 1 ? 'es' : ''}.`}</p>
       <div class="take"><h3>Lo que te llevas</h3><p style="margin:0">${L.lesson}</p></div>
       <div class="actions"><button class="btn ghost" id="mRetry">Repetir</button>
       <button class="btn" id="mNext">${next ? 'Siguiente nivel' : 'Volver al mapa'}</button></div></div>`;
     modal.hidden = false;
+    sfx('win');
+    for (let n = 0; n < st; n++) setTimeout(() => sfx('star', 1 + n * .15), 350 + n * 350 + 150);
     document.getElementById('mNext').focus();
     document.getElementById('mRetry').onclick = () => { modal.hidden = true; viewLevel(i, k); };
     document.getElementById('mNext').onclick = () => { modal.hidden = true; location.hash = next ? `nivel-${i.id}-${k + 1}` : 'mapa'; };
@@ -139,14 +147,93 @@ function viewLevel(i, k) {
   ({ sort: playSort, order: playOrder, audit: playAudit })[L.type](L, { board, acts, say, miss, win });
 }
 
+/* ---------- Efectos: sonido, partículas, movimiento ---------- */
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let ac = null;
+// Sonidos sintetizados (sin archivos). p = multiplicador de tono.
+function sfx(kind, p = 1) {
+  if (S.mute) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    const seq = {
+      pick: [[520, .05]], drop: [[392, .06], [784, .09]], tick: [[660, .07]],
+      good: [[660, .08], [990, .14]], bad: [[180, .2, 'sawtooth']],
+      win: [[523, .1], [659, .1], [784, .1], [1047, .3]], star: [[880, .12], [1320, .16]]
+    }[kind];
+    let t = ac.currentTime;
+    for (const [f, d, w] of seq) {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = w || 'triangle'; o.frequency.value = f * p;
+      g.gain.setValueAtTime(.0001, t);
+      g.gain.exponentialRampToValueAtTime(w ? .06 : .16, t + .01);
+      g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + .02);
+      t += d * .8;
+    }
+  } catch (e) {}
+}
+// Chispas que salen del centro de un elemento.
+function burst(el, color, n = 12) {
+  if (still.matches || !el) return;
+  const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  for (let k = 0; k < n; k++) {
+    const d = document.createElement('i');
+    d.className = 'spark'; d.style.background = color; d.style.left = x + 'px'; d.style.top = y + 'px';
+    document.body.appendChild(d);
+    const a = Math.PI * 2 * k / n + Math.random() * .5, v = 40 + Math.random() * 50;
+    d.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
+      { transform: `translate(calc(-50% + ${Math.cos(a) * v}px),calc(-50% + ${Math.sin(a) * v}px)) scale(0)`, opacity: 0 }],
+      { duration: 550 + Math.random() * 200, easing: 'cubic-bezier(.1,.8,.3,1)' }).onfinish = () => d.remove();
+  }
+}
+// Texto flotante (+1, ¡Bien!, etc.)
+function floatText(el, txt, color) {
+  if (!el) return;
+  const r = el.getBoundingClientRect(), d = document.createElement('b');
+  d.className = 'floaty'; d.textContent = txt; d.style.color = color;
+  d.style.left = r.left + r.width / 2 + 'px'; d.style.top = r.top + 'px';
+  document.body.appendChild(d);
+  d.animate([{ transform: 'translate(-50%,0) scale(.6)', opacity: 0 }, { transform: 'translate(-50%,-26px) scale(1.15)', opacity: 1, offset: .3 },
+    { transform: 'translate(-50%,-60px) scale(1)', opacity: 0 }], { duration: 900, easing: 'ease-out' }).onfinish = () => d.remove();
+}
+const anim = (el, name) => { if (!el || still.matches) return; el.classList.remove(name); void el.offsetWidth; el.classList.add(name); };
+// FLIP: redibuja y hace que cada tarjeta viaje desde donde estaba hasta su nuevo lugar.
+function flip(root, fn, from = {}) {
+  const before = {};
+  root.querySelectorAll('.card[data-i]').forEach(c => before[c.dataset.i] = c.getBoundingClientRect());
+  Object.assign(before, from);
+  fn();
+  if (still.matches) return;
+  root.querySelectorAll('.card[data-i]').forEach(c => {
+    const a = before[c.dataset.i]; if (!a) return;
+    const b = c.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+    if (Math.abs(dx) + Math.abs(dy) < 2) return;
+    const big = c.dataset.i in from;
+    c.animate([{ transform: `translate(${dx}px,${dy}px) ${big ? 'rotate(4deg) scale(1.05)' : ''}` }, { transform: 'none' }],
+      { duration: big ? 380 : 450, easing: 'cubic-bezier(.2,.9,.3,1.25)' });
+  });
+}
+// Revela resultados uno por uno con tono ascendente.
+function reveal(root, els, isGood, done) {
+  root.style.pointerEvents = 'none';
+  let k = 0;
+  els.forEach((el, n) => setTimeout(() => {
+    const ok = isGood(el);
+    el.classList.add(ok ? 'good' : 'bad'); anim(el, ok ? 'hop' : 'wobble');
+    if (ok) { sfx('tick', 1 + k++ * .07); burst(el, 'var(--ok)', 6); } else sfx('bad');
+  }, n * 120));
+  setTimeout(() => { root.style.pointerEvents = ''; done(); }, els.length * 120 + 350);
+}
+
 /* ---------- Arrastrar tarjetas (ratón y táctil) ---------- */
 // Una tarjeta se arrastra si el puntero se mueve más de 6 px; si no, cuenta como toque (seleccionar).
 let drag = null, eatClick = false;
 function dragify(root, onDrop) {
   root.addEventListener('pointerdown', e => {
     const c = e.target.closest('.card');
-    if (!c || e.button > 0 || c.closest('.ghost')) return;
-    drag = { c, i: +c.dataset.i, x: e.clientX, y: e.clientY, ghost: null, over: null, onDrop };
+    if (!c || e.button > 0) return;
+    drag = { c, i: +c.dataset.i, x: e.clientX, y: e.clientY, lx: e.clientX, rot: 0, ghost: null, over: null, onDrop };
   });
   root.addEventListener('click', e => { if (eatClick) { e.stopPropagation(); eatClick = false; } }, true);
 }
@@ -163,9 +250,13 @@ window.addEventListener('pointermove', e => {
     document.body.appendChild(drag.ghost);
     drag.c.classList.add('lift');
     document.body.classList.add('dragging');
+    sfx('pick');
   }
   e.preventDefault();
-  drag.ghost.style.transform = `translate(${e.clientX - drag.ox}px,${e.clientY - drag.oy}px) rotate(3deg) scale(1.05)`;
+  // La tarjeta se inclina según la velocidad horizontal, como si colgara del dedo.
+  const tilt = Math.max(-18, Math.min(18, (e.clientX - drag.lx) * 1.4));
+  drag.rot = drag.rot * .75 + tilt * .25; drag.lx = e.clientX;
+  drag.ghost.style.transform = `translate(${e.clientX - drag.ox}px,${e.clientY - drag.oy}px) rotate(${drag.rot.toFixed(1)}deg) scale(1.08)`;
   const t = targetAt(e.clientX, e.clientY);
   if (t !== drag.over) { drag.over?.classList.remove('over'); t?.classList.add('over'); drag.over = t; }
 }, { passive: false });
@@ -174,20 +265,28 @@ const endDrag = e => {
   const d = drag; drag = null;
   if (!d.ghost) return;
   const t = e.type === 'pointerup' ? targetAt(e.clientX, e.clientY) : null;
+  const rect = d.ghost.getBoundingClientRect();
   d.over?.classList.remove('over');
   d.ghost.remove(); d.c.classList.remove('lift');
   document.body.classList.remove('dragging');
   eatClick = true; setTimeout(() => eatClick = false, 0);
-  d.onDrop(d.i, t);
+  d.onDrop(d.i, t, rect);
 };
 window.addEventListener('pointerup', endDrag);
 window.addEventListener('pointercancel', endDrag);
 
+// Efecto al aterrizar una tarjeta en su caja o hueco.
+function land(root, i, sel) {
+  const c = root.querySelector(`.card[data-i="${i}"]`), box = c?.closest(sel);
+  if (!c || !box) return;
+  setTimeout(() => { anim(box, 'gulp'); burst(c, 'var(--accent)', 8); }, still.matches ? 0 : 300);
+}
+
 function playSort(L, u) {
   const cards = shuffle(L.cards.map((c, i) => ({ ...c, i })));
   const place = {}, mark = {};
-  let sel = null, fresh = null;
-  const card = c => `<button class="card ${sel === c.i ? 'sel' : ''} ${mark[c.i] || ''} ${fresh === c.i ? 'pop' : ''}" data-i="${c.i}">${c.t}</button>`;
+  let sel = null, first = true;
+  const card = (c, n) => `<button class="card ${sel === c.i ? 'sel' : ''} ${mark[c.i] || ''} ${first ? 'deal' : ''}" style="--d:${n * 45}ms" data-i="${c.i}">${c.t}</button>`;
   const cycle = L.layout === 'cycle';
   const draw = () => {
     const left = cards.filter(c => place[c.i] == null);
@@ -195,25 +294,33 @@ function playSort(L, u) {
       <div class="bins${cycle ? ' cycle' : ''}">${L.bins.map(b => `<div class="bin ${sel != null ? 'hot' : ''}" data-drop data-bin="${b.id}"${cycle ? ` style="grid-area:${b.id}"` : ''}><h3>${b.label}</h3><small>${b.hint || ''}</small>
       <div class="drop">${cards.filter(c => place[c.i] === b.id).map(card).join('')}</div></div>`).join('')}
       ${cycle ? `<div class="hub" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><path d="M50 10 l8 -6 M50 10 l8 6 M90 50 l6 8 M90 50 l-6 8 M50 90 l-8 6 M50 90 l-8 -6 M10 50 l-6 -8 M10 50 l6 -8"/></svg><span>Mejora<br>continua</span></div>` : ''}</div>`;
-    fresh = null;
+    first = false;
   };
-  const put = (i, bin) => { if (bin) place[i] = bin; else delete place[i]; delete mark[i]; sel = null; fresh = i; draw(); };
+  const put = (i, bin, from) => {
+    if (bin) place[i] = bin; else delete place[i];
+    delete mark[i]; sel = null;
+    flip(u.board, draw, from ? { [i]: from } : {});
+    sfx('drop', bin ? 1 : .8);
+    if (bin) land(u.board, i, '.bin');
+  };
   u.board.onclick = e => {
     const c = e.target.closest('.card'), b = e.target.closest('[data-bin]');
-    if (c) { const i = +c.dataset.i; if (place[i] != null) put(i, null); else { sel = sel === i ? null : i; draw(); } return; }
+    if (c) { const i = +c.dataset.i; if (place[i] != null) put(i, null); else { sel = sel === i ? null : i; sfx('pick'); draw(); } return; }
     if (b && sel != null) put(sel, b.dataset.bin || null);
   };
-  dragify(u.board, (i, t) => { if (t) put(i, t.dataset.bin || null); else { sel = null; draw(); } });
+  dragify(u.board, (i, t, r) => { if (t) put(i, t.dataset.bin || null, r); else { sel = null; flip(u.board, draw, { [i]: r }); } });
   u.acts.innerHTML = `<button class="btn" id="chk">Comprobar</button>`;
   document.getElementById('chk').onclick = () => {
     const left = cards.filter(c => place[c.i] == null).length;
-    if (left) { u.say(`Aún te quedan <b>${left}</b> tarjeta${left > 1 ? 's' : ''} por colocar.`); return; }
+    if (left) { u.say(`Aún te quedan <b>${left}</b> tarjeta${left > 1 ? 's' : ''} por colocar.`); anim(u.board.querySelector('.pool'), 'nudge'); return; }
     const wrong = cards.filter(c => place[c.i] !== c.bin);
     cards.forEach(c => mark[c.i] = place[c.i] === c.bin ? 'good' : 'bad');
-    draw();
-    if (!wrong.length) return u.win();
-    u.miss();
-    u.say(`${wrong.length === 1 ? 'Casi. Hay 1 tarjeta' : `Hay ${wrong.length} tarjetas`} en el lugar equivocado (en rojo). Pista: ${wrong[0].why}`, 'bad');
+    const byI = Object.fromEntries(cards.map(c => [c.i, c]));
+    reveal(u.board, [...u.board.querySelectorAll('.bin .card')], el => mark[el.dataset.i] === 'good', () => {
+      if (!wrong.length) return u.win();
+      u.miss();
+      u.say(`${wrong.length === 1 ? 'Casi. Hay 1 tarjeta' : `Hay ${wrong.length} tarjetas`} en el lugar equivocado (en rojo). Pista: ${byI[wrong[0].i].why}`, 'bad');
+    });
   };
   draw();
 }
@@ -222,44 +329,50 @@ function playOrder(L, u) {
   const items = L.items.map((t, i) => ({ ...t, i }));
   const pool = shuffle(items);
   const slots = items.map(() => null), mark = {};
-  let fresh = null;
-  const card = it => `<button class="card ${mark[it.i] || ''} ${fresh === it.i ? 'pop' : ''}" data-i="${it.i}">${it.t}</button>`;
+  let first = true;
+  const card = (it, n) => `<button class="card ${mark[it.i] || ''} ${first ? 'deal' : ''}" style="--d:${(n || 0) * 45}ms" data-i="${it.i}">${it.t}</button>`;
   const draw = () => {
     const used = new Set(slots.filter(s => s != null));
     u.board.innerHTML = `<div class="pool" data-drop data-slot="">${pool.filter(it => !used.has(it.i)).map(card).join('') || '<p class="empty">Secuencia completa. Pulsa Comprobar.</p>'}</div>
       <div class="slots">${slots.map((s, p) => `<div class="slot"><div class="hole" data-drop data-slot="${p}">${s != null ? card(items[s]) : ''}</div></div>`).join('')}</div>`;
-    fresh = null;
+    first = false;
+  };
+  const after = (i, from) => {
+    flip(u.board, draw, from ? { [i]: from } : {});
+    sfx('drop', slots.includes(i) ? 1 : .8);
+    if (slots.includes(i)) land(u.board, i, '.hole');
   };
   u.board.onclick = e => {
     const c = e.target.closest('.card'); if (!c) return;
     const i = +c.dataset.i, at = slots.indexOf(i);
     if (at >= 0) slots[at] = null; else { const f = slots.indexOf(null); if (f >= 0) slots[f] = i; }
-    delete mark[i]; fresh = i; draw();
+    delete mark[i]; after(i);
   };
   // Arrastrar a un hueco: si está ocupado, las tarjetas se intercambian.
-  dragify(u.board, (i, t) => {
-    if (!t) return draw();
+  dragify(u.board, (i, t, r) => {
+    if (!t) return flip(u.board, draw, { [i]: r });
     const from = slots.indexOf(i);
     if (t.dataset.slot === '') { if (from >= 0) slots[from] = null; }
     else {
       const to = +t.dataset.slot, prev = slots[to];
-      if (from >= 0) slots[from] = prev; else if (prev != null) delete mark[prev];
+      if (from >= 0) slots[from] = prev;
       slots[to] = i;
       if (prev != null) delete mark[prev];
     }
-    delete mark[i]; fresh = i; draw();
+    delete mark[i]; after(i, r);
   });
   u.acts.innerHTML = `<button class="btn" id="chk">Comprobar</button><button class="btn ghost" id="clr">Vaciar</button>`;
-  document.getElementById('clr').onclick = () => { slots.fill(null); for (const k in mark) delete mark[k]; draw(); };
+  document.getElementById('clr').onclick = () => { slots.fill(null); for (const k in mark) delete mark[k]; flip(u.board, draw); sfx('drop', .7); };
   document.getElementById('chk').onclick = () => {
-    if (slots.includes(null)) { u.say('Completa todos los pasos antes de comprobar.'); return; }
+    if (slots.includes(null)) { u.say('Completa todos los pasos antes de comprobar.'); anim(u.board.querySelector('.slots'), 'nudge'); return; }
     const bad = slots.map((s, p) => s !== p ? p : -1).filter(p => p >= 0);
     slots.forEach((s, p) => mark[s] = s === p ? 'good' : 'bad');
-    draw();
-    if (!bad.length) return u.win();
-    u.miss();
-    const first = items[slots[bad[0]]];
-    u.say(`${bad.length} paso${bad.length > 1 ? 's están' : ' está'} fuera de lugar. Toca los rojos para devolverlos. Pista sobre “${first.t}”: ${first.why}`, 'bad');
+    reveal(u.board, [...u.board.querySelectorAll('.hole .card')], el => mark[el.dataset.i] === 'good', () => {
+      if (!bad.length) return u.win();
+      u.miss();
+      const f = items[slots[bad[0]]];
+      u.say(`${bad.length} paso${bad.length > 1 ? 's están' : ' está'} fuera de lugar. Arrastra los rojos para corregirlos. Pista sobre “${f.t}”: ${f.why}`, 'bad');
+    });
   };
   draw();
 }
@@ -269,30 +382,39 @@ function playAudit(L, u) {
   const run = () => {
     const C = L.cases[n];
     const ev = C.evidence.map((e, i) => ({ ...e, i }));
-    const state = {}; let phase = 'find';
+    const state = {}; let phase = 'find', dealE = true, dealO = true;
     const draw = () => {
-      u.board.innerHTML = `<div class="case"><h3>Caso ${n + 1} de ${L.cases.length}: ${C.place}</h3>
+      u.board.innerHTML = `<div class="case ${dealE ? 'deal' : ''}"><h3>Caso ${n + 1} de ${L.cases.length}: ${C.place}</h3>
         <p class="meta">${phase === 'find' ? 'Toca la evidencia que muestra un incumplimiento.' : 'Bien visto. Ahora elige el requisito incumplido.'}</p></div>
-        <div class="evs">${ev.map((e, i) => `<button class="ev ${state['e' + i] || ''}" data-e="${i}" ${phase !== 'find' ? 'disabled' : ''}><b>Evidencia ${'ABCD'[i]}</b>${e.t}</button>`).join('')}</div>
-        ${phase !== 'find' ? `<p class="q">¿Qué requisito se incumple?</p><div class="opts">${C.options.map((o, j) => `<button class="opt ${state['o' + j] || ''}" data-o="${j}" ${state['o' + j] || phase === 'done' ? 'disabled' : ''}><code>${o.c}</code><span>${o.t}</span></button>`).join('')}</div>` : ''}`;
+        <div class="evs">${ev.map((e, i) => `<button class="ev ${state['e' + i] || ''} ${dealE ? 'deal' : ''}" style="--d:${120 + i * 110}ms" data-e="${i}" ${phase !== 'find' ? 'disabled' : ''}><b>Evidencia ${'ABCD'[i]}</b>${e.t}</button>`).join('')}</div>
+        ${phase !== 'find' ? `<p class="q">¿Qué requisito se incumple?</p><div class="opts">${C.options.map((o, j) => `<button class="opt ${state['o' + j] || ''} ${dealO ? 'deal' : ''}" style="--d:${j * 90}ms" data-o="${j}" ${state['o' + j] || phase === 'done' ? 'disabled' : ''}><code>${o.c}</code><span>${o.t}</span></button>`).join('')}</div>` : ''}`;
+      dealE = false;
+      if (phase !== 'find') dealO = false;
+    };
+    const fx = (sel, cls, ok) => {
+      const el = u.board.querySelector(sel);
+      anim(el, cls);
+      if (ok) { burst(el, 'var(--accent)', 16); floatText(el, ok, 'var(--ok)'); }
     };
     u.board.onclick = e => {
       const b = e.target.closest('button'); if (!b || b.disabled) return;
       if (b.dataset.e != null) {
         const x = ev[+b.dataset.e];
-        if (x.nc) { state['e' + x.i] = 'hit'; phase = 'clause'; u.say('Esa es. Un hallazgo siempre debe apoyarse en un requisito concreto: ¿cuál?', 'ok'); }
-        else { state['e' + x.i] = 'good'; u.miss(); u.say(`No es un hallazgo. ${x.why}`, 'bad'); }
+        if (x.nc) { state['e' + x.i] = 'hit'; phase = 'clause'; sfx('good'); u.say('¡Ahí está! Un hallazgo siempre debe apoyarse en un requisito concreto: ¿cuál?', 'ok'); }
+        else { state['e' + x.i] = 'good'; u.miss(); sfx('bad'); u.say(`No es un hallazgo. ${x.why}`, 'bad'); }
         draw();
+        fx(`[data-e="${x.i}"]`, x.nc ? 'stamp' : 'wobble', x.nc ? '¡Hallazgo!' : '');
       } else if (b.dataset.o != null) {
         const j = +b.dataset.o, o = C.options[j];
         if (o.ok) {
-          state['o' + j] = 'good'; phase = 'done';
+          state['o' + j] = 'good'; phase = 'done'; sfx('good', 1.2);
           const last = n + 1 >= L.cases.length;
           u.say(`<b>${o.c} ${o.t}.</b> ${o.why}`, 'ok');
           u.acts.innerHTML = `<button class="btn" id="nx">${last ? 'Terminar auditoría' : 'Siguiente caso'}</button>`;
           document.getElementById('nx').onclick = () => { if (last) u.win(); else { n++; run(); } };
-        } else { state['o' + j] = 'bad'; u.miss(); u.say(`<b>${o.c}</b> no encaja. ${o.why}`, 'bad'); }
+        } else { state['o' + j] = 'bad'; u.miss(); sfx('bad'); u.say(`<b>${o.c}</b> no encaja. ${o.why}`, 'bad'); }
         draw();
+        fx(`[data-o="${j}"]`, o.ok ? 'hop' : 'wobble', o.ok ? '¡Correcto!' : '');
       }
     };
     u.acts.innerHTML = '';
@@ -318,6 +440,10 @@ function start(data) {
   if (data && data.done) S = data;
   window.claude?.hot?.snapshot?.(() => S);
   score();
+  const snd = document.getElementById('snd');
+  const paintSnd = () => { snd.textContent = 'Sonido: ' + (S.mute ? 'no' : 'sí'); snd.setAttribute('aria-pressed', String(!S.mute)); };
+  snd.onclick = () => { S.mute = !S.mute; save(); paintSnd(); sfx('pick'); };
+  paintSnd();
   window.addEventListener('hashchange', route);
   route();
 }

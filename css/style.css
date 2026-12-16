@@ -89,8 +89,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .card:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 6px 0 var(--line)}
 .pool .card{max-width:260px}
 .card.sel{border-color:var(--accent);box-shadow:0 3px 0 var(--accent);animation:bob 1s ease-in-out infinite}
-.card.good{border-color:var(--ok);box-shadow:0 3px 0 var(--ok);animation:hop .45s}
-.card.bad{border-color:var(--bad);box-shadow:0 3px 0 var(--bad);animation:shake .4s}
+.card.good{border-color:var(--ok);box-shadow:0 3px 0 var(--ok)}
+.card.bad{border-color:var(--bad);box-shadow:0 3px 0 var(--bad)}
 .card.pop{animation:pop .3s ease-out}
 .card.lift{opacity:.3;transform:scale(.96)}
 .ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;margin:0;cursor:grabbing;border-color:var(--accent);box-shadow:0 14px 30px rgba(0,0,0,.3);transition:none}
@@ -110,6 +110,32 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .hub span{background:var(--c);color:#fff;border-radius:50%;width:66px;height:66px;display:grid;place-items:center;text-align:center;font:600 12px/1.1 Fredoka,sans-serif}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:560px){.bins.cycle{grid-template-columns:minmax(0,1fr);grid-template-areas:"P" "H" "V" "A";gap:12px}.hub{display:none}}
+
+/* Efectos */
+.hudr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:end}
+.snd{border:0;border-radius:99px;padding:6px 12px;min-height:36px;background:rgba(255,255,255,.14);color:#fff;font-weight:800}
+.spark{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:60}
+.floaty{position:fixed;pointer-events:none;z-index:60;font:700 22px Fredoka,sans-serif;text-shadow:0 2px 0 var(--panel),0 0 8px var(--panel);white-space:nowrap}
+.deal{animation:deal .5s cubic-bezier(.2,.9,.3,1.3) backwards;animation-delay:var(--d,0ms)}
+@keyframes deal{from{opacity:0;transform:translateY(-40px) rotate(-8deg) scale(.7)}}
+.gulp{animation:gulp .45s ease-out}
+@keyframes gulp{30%{transform:scale(1.06)}60%{transform:scale(.98)}}
+.nudge{animation:shake .45s}
+.wobble{animation:shake .45s}
+.hop{animation:hop .45s}
+.stamp{animation:stamp .5s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes stamp{0%{transform:scale(1.25) rotate(-6deg)}100%{transform:scale(1) rotate(-.6deg)}}
+.popin{animation:popin .35s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes popin{from{transform:scale(.85);opacity:.4}}
+.ines{transform-origin:50% 100%}
+.ines.jump{animation:jump .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes jump{30%{transform:translateY(-16px) scaleY(1.06)}60%{transform:translateY(0) scaleY(.92)}}
+.ines.nope{animation:nope .55s}
+@keyframes nope{20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(4deg)}}
+.win .big span{display:inline-block;animation:starin .55s cubic-bezier(.2,.9,.3,1.6) backwards}
+.win .big span:not(.on){color:var(--line)}
+@keyframes starin{from{transform:scale(0) rotate(-180deg);opacity:0}}
+.win{animation:popin .4s cubic-bezier(.2,.9,.3,1.3)}
 
 /* Confeti */
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
