@@ -52,23 +52,31 @@ window.WORLD = {
       levels: [
         {
           type: 'sort', title: 'El ciclo PHVA',
-          brief: 'ISO 9001 gira alrededor de Planificar, Hacer, Verificar y Actuar. Cada actividad del sistema cae en una fase.',
-          goal: 'Arrastra o toca cada actividad y luego la fase donde pertenece.',
+          brief: 'ISO 9001 gira alrededor de Planificar, Hacer, Verificar y Actuar. Todos los capítulos auditables, del 4 al 10, tienen su lugar en el ciclo.',
+          goal: 'Arrastra cada actividad a la fase del ciclo donde pertenece.',
+          layout: 'cycle',
           bins: [
-            { id: 'P', label: 'Planificar', hint: 'Cap. 6' }, { id: 'H', label: 'Hacer', hint: 'Cap. 7 y 8' },
+            { id: 'P', label: 'Planificar', hint: 'Cap. 4, 5 y 6' }, { id: 'H', label: 'Hacer', hint: 'Cap. 7 y 8' },
             { id: 'V', label: 'Verificar', hint: 'Cap. 9' }, { id: 'A', label: 'Actuar', hint: 'Cap. 10' }
           ],
           cards: [
+            { t: 'Analizar las cuestiones internas y externas de la empresa (4.1)', bin: 'P', why: 'Entender el contexto (cap. 4) es el punto de partida de la planificación.' },
+            { t: 'Identificar partes interesadas y sus requisitos (4.2)', bin: 'P', why: 'Saber qué esperan clientes, reguladores y otros es parte del contexto (cap. 4) y se hace al planificar.' },
+            { t: 'Definir el alcance del sistema de calidad (4.3)', bin: 'P', why: 'El alcance delimita qué se va a planificar y auditar (cap. 4).' },
+            { t: 'Establecer y comunicar la política de la calidad (5.2)', bin: 'P', why: 'La dirección fija la política al planificar el sistema (cap. 5).' },
+            { t: 'Asignar roles, responsabilidades y autoridades (5.3)', bin: 'P', why: 'El liderazgo (cap. 5) define quién hace qué antes de ejecutar.' },
             { t: 'Definir objetivos de calidad medibles', bin: 'P', why: 'Los objetivos de calidad se establecen al planificar (6.2).' },
             { t: 'Identificar riesgos y oportunidades', bin: 'P', why: 'Abordar riesgos y oportunidades es planificación (6.1).' },
             { t: 'Producir según instrucciones controladas', bin: 'H', why: 'Producción y provisión del servicio es operación (8.5).' },
             { t: 'Capacitar al personal', bin: 'H', why: 'La competencia es un recurso de apoyo para ejecutar (7.2).' },
+            { t: 'Controlar documentos y registros', bin: 'H', why: 'La información documentada es un recurso de apoyo para ejecutar (7.5).' },
+            { t: 'La dirección revisa el desempeño del sistema', bin: 'V', why: 'La revisión por la dirección es evaluación del desempeño (9.3).' },
             { t: 'Hacer una auditoría interna', bin: 'V', why: 'Auditar es verificar si el sistema funciona (9.2).' },
             { t: 'Medir la satisfacción del cliente', bin: 'V', why: 'Seguimiento y medición es verificación (9.1.2).' },
             { t: 'Eliminar la causa raíz de una no conformidad', bin: 'A', why: 'La acción correctiva pertenece a mejora (10.2).' },
             { t: 'Implementar mejoras a partir de los resultados', bin: 'A', why: 'Mejorar continuamente es actuar (10.3).' }
           ],
-          lesson: 'Planificar = cap. 6. Hacer = cap. 7 y 8. Verificar = cap. 9. Actuar = cap. 10. El liderazgo (cap. 5) está en el centro del ciclo y el contexto (cap. 4) lo alimenta.'
+          lesson: 'Planificar = cap. 4, 5 y 6. Hacer = cap. 7 y 8. Verificar = cap. 9. Actuar = cap. 10. Ojo de auditor: en la figura oficial de ISO 9001 el liderazgo (cap. 5) se dibuja en el centro porque impulsa todas las fases, y el contexto (cap. 4) es la entrada del ciclo. Los dos son tan auditables como el resto.'
         },
         {
           type: 'audit', title: 'Primera auditoría: Envases del Norte',

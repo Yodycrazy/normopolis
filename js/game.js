@@ -121,7 +121,10 @@ function viewLevel(i, k) {
     const id = i.id + '-' + k;
     S.done[id] = Math.max(S.done[id] || 0, st); save(); score();
     const next = k + 1 < i.levels.length;
-    modal.innerHTML = `<div class="win" role="dialog" aria-modal="true" aria-labelledby="wint">
+    const cols = ['#ff6b4a', '#ffd84a', '#7b5cff', '#2e9e5b', '#2f7de1'];
+    modal.innerHTML = `<div class="confetti" aria-hidden="true">${Array.from({ length: 48 }, (_, n) =>
+      `<i style="left:${Math.random() * 100}%;animation-delay:${(Math.random() * .8).toFixed(2)}s;background:${cols[n % 5]};--r:${(Math.random() * 720 - 360) | 0}deg"></i>`).join('')}</div>
+      <div class="win" role="dialog" aria-modal="true" aria-labelledby="wint">
       <h2 id="wint">¡Nivel superado!</h2><div class="big" aria-label="${st} de 3 estrellas">${starStr(st)}</div>
       <p class="meta">${g.errors === 0 ? 'Sin errores. Auditoría impecable.' : `Terminaste con ${g.errors} error${g.errors > 1 ? 'es' : ''}.`}</p>
       <div class="take"><h3>Lo que te llevas</h3><p style="margin:0">${L.lesson}</p></div>
@@ -136,26 +139,71 @@ function viewLevel(i, k) {
   ({ sort: playSort, order: playOrder, audit: playAudit })[L.type](L, { board, acts, say, miss, win });
 }
 
+/* ---------- Arrastrar tarjetas (ratón y táctil) ---------- */
+// Una tarjeta se arrastra si el puntero se mueve más de 6 px; si no, cuenta como toque (seleccionar).
+let drag = null, eatClick = false;
+function dragify(root, onDrop) {
+  root.addEventListener('pointerdown', e => {
+    const c = e.target.closest('.card');
+    if (!c || e.button > 0 || c.closest('.ghost')) return;
+    drag = { c, i: +c.dataset.i, x: e.clientX, y: e.clientY, ghost: null, over: null, onDrop };
+  });
+  root.addEventListener('click', e => { if (eatClick) { e.stopPropagation(); eatClick = false; } }, true);
+}
+const targetAt = (x, y) => document.elementFromPoint(x, y)?.closest('[data-drop]') || null;
+window.addEventListener('pointermove', e => {
+  if (!drag) return;
+  if (!drag.ghost) {
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+    const r = drag.c.getBoundingClientRect();
+    drag.ox = drag.x - r.left; drag.oy = drag.y - r.top;
+    drag.ghost = drag.c.cloneNode(true);
+    drag.ghost.className = 'card ghost';
+    drag.ghost.style.width = r.width + 'px';
+    document.body.appendChild(drag.ghost);
+    drag.c.classList.add('lift');
+    document.body.classList.add('dragging');
+  }
+  e.preventDefault();
+  drag.ghost.style.transform = `translate(${e.clientX - drag.ox}px,${e.clientY - drag.oy}px) rotate(3deg) scale(1.05)`;
+  const t = targetAt(e.clientX, e.clientY);
+  if (t !== drag.over) { drag.over?.classList.remove('over'); t?.classList.add('over'); drag.over = t; }
+}, { passive: false });
+const endDrag = e => {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (!d.ghost) return;
+  const t = e.type === 'pointerup' ? targetAt(e.clientX, e.clientY) : null;
+  d.over?.classList.remove('over');
+  d.ghost.remove(); d.c.classList.remove('lift');
+  document.body.classList.remove('dragging');
+  eatClick = true; setTimeout(() => eatClick = false, 0);
+  d.onDrop(d.i, t);
+};
+window.addEventListener('pointerup', endDrag);
+window.addEventListener('pointercancel', endDrag);
+
 function playSort(L, u) {
   const cards = shuffle(L.cards.map((c, i) => ({ ...c, i })));
   const place = {}, mark = {};
-  let sel = null;
-  const card = c => `<button class="card ${sel === c.i ? 'sel' : ''} ${mark[c.i] || ''}" draggable="true" data-i="${c.i}">${c.t}</button>`;
+  let sel = null, fresh = null;
+  const card = c => `<button class="card ${sel === c.i ? 'sel' : ''} ${mark[c.i] || ''} ${fresh === c.i ? 'pop' : ''}" data-i="${c.i}">${c.t}</button>`;
+  const cycle = L.layout === 'cycle';
   const draw = () => {
     const left = cards.filter(c => place[c.i] == null);
-    u.board.innerHTML = `<div class="pool" data-bin="">${left.map(card).join('') || '<p class="empty">Todo colocado. Pulsa Comprobar.</p>'}</div>
-      <div class="bins">${L.bins.map(b => `<div class="bin ${sel != null ? 'hot' : ''}" data-bin="${b.id}"><h3>${b.label}</h3><small>${b.hint || ''}</small>
-      <div class="drop">${cards.filter(c => place[c.i] === b.id).map(card).join('')}</div></div>`).join('')}</div>`;
+    u.board.innerHTML = `<div class="pool" data-drop data-bin="">${left.map(card).join('') || '<p class="empty">Todo colocado. Pulsa Comprobar.</p>'}</div>
+      <div class="bins${cycle ? ' cycle' : ''}">${L.bins.map(b => `<div class="bin ${sel != null ? 'hot' : ''}" data-drop data-bin="${b.id}"${cycle ? ` style="grid-area:${b.id}"` : ''}><h3>${b.label}</h3><small>${b.hint || ''}</small>
+      <div class="drop">${cards.filter(c => place[c.i] === b.id).map(card).join('')}</div></div>`).join('')}
+      ${cycle ? `<div class="hub" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><path d="M50 10 l8 -6 M50 10 l8 6 M90 50 l6 8 M90 50 l-6 8 M50 90 l-8 6 M50 90 l-8 -6 M10 50 l-6 -8 M10 50 l6 -8"/></svg><span>Mejora<br>continua</span></div>` : ''}</div>`;
+    fresh = null;
   };
-  const put = (i, bin) => { if (bin) place[i] = bin; else delete place[i]; delete mark[i]; sel = null; draw(); };
+  const put = (i, bin) => { if (bin) place[i] = bin; else delete place[i]; delete mark[i]; sel = null; fresh = i; draw(); };
   u.board.onclick = e => {
     const c = e.target.closest('.card'), b = e.target.closest('[data-bin]');
     if (c) { const i = +c.dataset.i; if (place[i] != null) put(i, null); else { sel = sel === i ? null : i; draw(); } return; }
     if (b && sel != null) put(sel, b.dataset.bin || null);
   };
-  u.board.ondragstart = e => { const c = e.target.closest('.card'); if (c) { sel = +c.dataset.i; e.dataTransfer.setData('text/plain', c.dataset.i); } };
-  u.board.ondragover = e => { if (e.target.closest('[data-bin]')) e.preventDefault(); };
-  u.board.ondrop = e => { const b = e.target.closest('[data-bin]'); if (b) { e.preventDefault(); put(+e.dataTransfer.getData('text/plain'), b.dataset.bin || null); } };
+  dragify(u.board, (i, t) => { if (t) put(i, t.dataset.bin || null); else { sel = null; draw(); } });
   u.acts.innerHTML = `<button class="btn" id="chk">Comprobar</button>`;
   document.getElementById('chk').onclick = () => {
     const left = cards.filter(c => place[c.i] == null).length;
@@ -174,18 +222,33 @@ function playOrder(L, u) {
   const items = L.items.map((t, i) => ({ ...t, i }));
   const pool = shuffle(items);
   const slots = items.map(() => null), mark = {};
-  const card = it => `<button class="card ${mark[it.i] || ''}" data-i="${it.i}">${it.t}</button>`;
+  let fresh = null;
+  const card = it => `<button class="card ${mark[it.i] || ''} ${fresh === it.i ? 'pop' : ''}" data-i="${it.i}">${it.t}</button>`;
   const draw = () => {
     const used = new Set(slots.filter(s => s != null));
-    u.board.innerHTML = `<div class="pool">${pool.filter(it => !used.has(it.i)).map(card).join('') || '<p class="empty">Secuencia completa. Pulsa Comprobar.</p>'}</div>
-      <div class="slots">${slots.map(s => `<div class="slot"><div class="hole">${s != null ? card(items[s]) : ''}</div></div>`).join('')}</div>`;
+    u.board.innerHTML = `<div class="pool" data-drop data-slot="">${pool.filter(it => !used.has(it.i)).map(card).join('') || '<p class="empty">Secuencia completa. Pulsa Comprobar.</p>'}</div>
+      <div class="slots">${slots.map((s, p) => `<div class="slot"><div class="hole" data-drop data-slot="${p}">${s != null ? card(items[s]) : ''}</div></div>`).join('')}</div>`;
+    fresh = null;
   };
   u.board.onclick = e => {
     const c = e.target.closest('.card'); if (!c) return;
     const i = +c.dataset.i, at = slots.indexOf(i);
     if (at >= 0) slots[at] = null; else { const f = slots.indexOf(null); if (f >= 0) slots[f] = i; }
-    delete mark[i]; draw();
+    delete mark[i]; fresh = i; draw();
   };
+  // Arrastrar a un hueco: si está ocupado, las tarjetas se intercambian.
+  dragify(u.board, (i, t) => {
+    if (!t) return draw();
+    const from = slots.indexOf(i);
+    if (t.dataset.slot === '') { if (from >= 0) slots[from] = null; }
+    else {
+      const to = +t.dataset.slot, prev = slots[to];
+      if (from >= 0) slots[from] = prev; else if (prev != null) delete mark[prev];
+      slots[to] = i;
+      if (prev != null) delete mark[prev];
+    }
+    delete mark[i]; fresh = i; draw();
+  });
   u.acts.innerHTML = `<button class="btn" id="chk">Comprobar</button><button class="btn ghost" id="clr">Vaciar</button>`;
   document.getElementById('clr').onclick = () => { slots.fill(null); for (const k in mark) delete mark[k]; draw(); };
   document.getElementById('chk').onclick = () => {
