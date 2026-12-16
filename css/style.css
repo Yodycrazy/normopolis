@@ -87,7 +87,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .drop{display:flex;flex-direction:column;gap:8px;flex:1}
 .card{border:2px solid var(--line);background:var(--panel);border-radius:12px;padding:9px 12px;text-align:left;font-weight:700;line-height:1.3;box-shadow:0 3px 0 var(--line);min-height:44px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .15s,box-shadow .15s,opacity .15s}
 .card:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 6px 0 var(--line)}
-.pool .card{max-width:260px}
+.pool .card{max-width:230px;font-size:15px;padding:8px 11px}
 .card.sel{border-color:var(--accent);box-shadow:0 3px 0 var(--accent);animation:bob 1s ease-in-out infinite}
 .card.good{border-color:var(--ok);box-shadow:0 3px 0 var(--ok)}
 .card.bad{border-color:var(--bad);box-shadow:0 3px 0 var(--bad)}

@@ -260,6 +260,21 @@ window.addEventListener('pointermove', e => {
   const t = targetAt(e.clientX, e.clientY);
   if (t !== drag.over) { drag.over?.classList.remove('over'); t?.classList.add('over'); drag.over = t; }
 }, { passive: false });
+// Si arrastras cerca del borde superior o inferior, la página se desplaza sola.
+let lastPt = null;
+window.addEventListener('pointermove', e => { lastPt = { x: e.clientX, y: e.clientY }; });
+(function autoScroll() {
+  if (drag?.ghost && lastPt) {
+    const m = 90, h = innerHeight, y = lastPt.y;
+    const v = y < m + 60 ? -(m + 60 - y) / 5 : y > h - m ? (y - (h - m)) / 5 : 0;
+    if (v) {
+      scrollBy(0, v);
+      const t = targetAt(lastPt.x, lastPt.y);
+      if (t !== drag.over) { drag.over?.classList.remove('over'); t?.classList.add('over'); drag.over = t; }
+    }
+  }
+  requestAnimationFrame(autoScroll);
+})();
 const endDrag = e => {
   if (!drag) return;
   const d = drag; drag = null;
