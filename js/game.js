@@ -409,6 +409,7 @@ function playOrder(L, u) {
 }
 
 function playAudit(L, u) {
+  const cases = shuffle(L.cases);
   let n = 0;
   const maxLives = L.lives || 0;
   let lives = maxLives, gameOver = false;
@@ -427,14 +428,14 @@ function playAudit(L, u) {
     return false;
   };
   const run = () => {
-    const C = L.cases[n];
+    const C = cases[n];
     const ev = C.evidence.map((e, i) => ({ ...e, i }));
     const state = {}; let phase = 'find', dealE = true, dealO = true;
     const draw = () => {
       u.board.innerHTML = `${maxLives ? `<div class="audit-hud" role="status" aria-live="polite">
-        <div class="audit-hud-line"><strong>Caso ${n + 1} de ${L.cases.length}</strong><span class="audit-hearts" role="img" aria-label="${lives} vidas restantes de ${maxLives}">${'♥'.repeat(lives)}<span class="lost">${'♡'.repeat(maxLives - lives)}</span></span></div>
-        <progress max="${L.cases.length}" value="${n + 1}" aria-label="Progreso de la auditoría"></progress></div>` : ''}
-        <div class="case ${dealE ? 'deal' : ''}"><h3>Caso ${n + 1} de ${L.cases.length}: ${C.place}</h3>
+        <div class="audit-hud-line"><strong>Caso ${n + 1} de ${cases.length}</strong><span class="audit-hearts" role="img" aria-label="${lives} vidas restantes de ${maxLives}">${'♥'.repeat(lives)}<span class="lost">${'♡'.repeat(maxLives - lives)}</span></span></div>
+        <progress max="${cases.length}" value="${n + 1}" aria-label="Progreso de la auditoría"></progress></div>` : ''}
+        <div class="case ${dealE ? 'deal' : ''}"><h3>Caso ${n + 1} de ${cases.length}: ${C.place}</h3>
         <p class="meta">${phase === 'find' ? 'Toca la evidencia que muestra un incumplimiento.' : 'Bien visto. Ahora elige el requisito incumplido.'}</p></div>
         <div class="evs">${ev.map((e, i) => `<button class="ev ${state['e' + i] || ''} ${dealE ? 'deal' : ''}" style="--d:${120 + i * 110}ms" data-e="${i}" ${phase !== 'find' || (maxLives && state['e' + i] === 'bad') ? 'disabled' : ''}><b>Evidencia ${'ABCD'[i]}</b>${e.t}</button>`).join('')}</div>
         ${phase !== 'find' ? `<p class="q">¿Qué requisito se incumple?</p><div class="opts">${C.options.map((o, j) => `<button class="opt ${state['o' + j] || ''} ${dealO ? 'deal' : ''}" style="--d:${j * 90}ms" data-o="${j}" ${state['o' + j] || phase === 'done' ? 'disabled' : ''}><code>${o.c}</code><span>${o.t}</span></button>`).join('')}</div>` : ''}`;
@@ -464,7 +465,7 @@ function playAudit(L, u) {
         const j = +b.dataset.o, o = C.options[j];
         if (o.ok) {
           state['o' + j] = 'good'; phase = 'done'; sfx('good', 1.2);
-          const last = n + 1 >= L.cases.length;
+          const last = n + 1 >= cases.length;
           u.say(`<b>${o.c} ${o.t}.</b> ${o.why}`, 'ok');
           u.acts.innerHTML = `<button class="btn" id="nx">${last ? 'Terminar auditoría' : 'Siguiente caso'}</button>`;
           document.getElementById('nx').onclick = () => { if (last) u.win(); else { n++; run(); } };
