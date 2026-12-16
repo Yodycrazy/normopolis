@@ -317,7 +317,7 @@ function playSort(L, u) {
   const draw = () => {
     const left = cards.filter(c => place[c.i] == null);
     u.board.innerHTML = `<div class="pool" data-drop data-bin="">${left.map(card).join('') || '<p class="empty">Todo colocado. Pulsa Comprobar.</p>'}</div>
-      <div class="bins${cycle ? ' cycle' : ''}">${L.bins.map(b => `<div class="bin ${sel != null ? 'hot' : ''}" data-drop data-bin="${b.id}"${cycle ? ` style="grid-area:${b.id}"` : ''}><h3>${b.label}</h3><small>${b.hint || ''}</small>
+      <div class="bins${cycle ? ' cycle' : ''}">${L.bins.map(b => `<div class="bin ${sel != null ? 'hot' : ''}" data-drop data-bin="${b.id}"${cycle ? ` style="grid-area:${b.id}"` : ''}><h3${b.tooltip ? ` title="${b.tooltip}"` : ''}>${b.label}</h3><small>${b.hint || ''}</small>
       <div class="drop">${cards.filter(c => place[c.i] === b.id).map(card).join('')}</div></div>`).join('')}
       ${cycle ? `<div class="hub" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><path d="M50 10 l8 -6 M50 10 l8 6 M90 50 l6 8 M90 50 l-6 8 M50 90 l-8 6 M50 90 l-8 -6 M10 50 l-6 -8 M10 50 l6 -8"/></svg><span>Mejora<br>continua</span></div>` : ''}</div>`;
     first = false;

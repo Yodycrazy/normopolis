@@ -56,15 +56,17 @@ window.WORLD = {
           goal: 'Arrastra cada actividad a la fase del ciclo donde pertenece.',
           layout: 'cycle',
           bins: [
-            { id: 'P', label: 'Planificar', hint: 'Cap. 4, 5 y 6' }, { id: 'H', label: 'Hacer', hint: 'Cap. 7 y 8' },
-            { id: 'V', label: 'Verificar', hint: 'Cap. 9' }, { id: 'A', label: 'Actuar', hint: 'Cap. 10' }
+            { id: 'P', label: 'Planificar', hint: 'Cap. 4, 5 y 6', tooltip: 'Capítulo 4: ¿Quiénes somos y para quién trabajamos?\nCapítulo 5: ¿Quién manda y se compromete?\nCapítulo 6: ¿Qué puede salir mal o bien, y qué queremos lograr?' },
+            { id: 'H', label: 'Hacer', hint: 'Cap. 7 y 8', tooltip: 'Capítulo 7: ¿Con qué y con quién contamos?\nCapítulo 8: ¿Cómo hacemos el trabajo?' },
+            { id: 'V', label: 'Verificar', hint: 'Cap. 9', tooltip: 'Capítulo 9: ¿Cómo sabemos cómo vamos?' },
+            { id: 'A', label: 'Actuar', hint: 'Cap. 10', tooltip: 'Capítulo 10: ¿Qué hacemos cuando algo falla?' }
           ],
           cards: [
-            { t: 'Analizar las cuestiones internas y externas de la empresa (4.1)', bin: 'P', why: 'Entender el contexto (cap. 4) es el punto de partida de la planificación.' },
-            { t: 'Identificar partes interesadas y sus requisitos (4.2)', bin: 'P', why: 'Saber qué esperan clientes, reguladores y otros es parte del contexto (cap. 4) y se hace al planificar.' },
-            { t: 'Definir el alcance del sistema de calidad (4.3)', bin: 'P', why: 'El alcance delimita qué se va a planificar y auditar (cap. 4).' },
-            { t: 'Establecer y comunicar la política de la calidad (5.2)', bin: 'P', why: 'La dirección fija la política al planificar el sistema (cap. 5).' },
-            { t: 'Asignar roles, responsabilidades y autoridades (5.3)', bin: 'P', why: 'El liderazgo (cap. 5) define quién hace qué antes de ejecutar.' },
+            { t: 'Analizar las cuestiones internas y externas de la empresa', bin: 'P', why: 'Entender el contexto (cap. 4) es el punto de partida de la planificación.' },
+            { t: 'Identificar partes interesadas y sus requisitos', bin: 'P', why: 'Saber qué esperan clientes, reguladores y otros es parte del contexto (cap. 4) y se hace al planificar.' },
+            { t: 'Definir el alcance del sistema de calidad', bin: 'P', why: 'El alcance delimita qué se va a planificar y auditar (cap. 4).' },
+            { t: 'Establecer y comunicar la política de la calidad', bin: 'P', why: 'La dirección fija la política al planificar el sistema (cap. 5).' },
+            { t: 'Asignar roles, responsabilidades y autoridades', bin: 'P', why: 'El liderazgo (cap. 5) define quién hace qué antes de ejecutar.' },
             { t: 'Definir objetivos de calidad medibles', bin: 'P', why: 'Los objetivos de calidad se establecen al planificar (6.2).' },
             { t: 'Identificar riesgos y oportunidades', bin: 'P', why: 'Abordar riesgos y oportunidades es planificación (6.1).' },
             { t: 'Producir según instrucciones controladas', bin: 'H', why: 'Producción y provisión del servicio es operación (8.5).' },
