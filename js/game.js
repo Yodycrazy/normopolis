@@ -240,6 +240,9 @@ function dragify(root, onDrop) {
 const targetAt = (x, y) => document.elementFromPoint(x, y)?.closest('[data-drop]') || null;
 window.addEventListener('pointermove', e => {
   if (!drag) return;
+  // Si el botón ya no está pulsado, el "soltar" se perdió (p. ej. fuera de la ventana): cancelar.
+  if (e.buttons === 0) return endDrag({ type: 'cancel' });
+  drag.t = performance.now();
   if (!drag.ghost) {
     if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
     const r = drag.c.getBoundingClientRect();
@@ -264,7 +267,10 @@ window.addEventListener('pointermove', e => {
 let lastPt = null;
 window.addEventListener('pointermove', e => { lastPt = { x: e.clientX, y: e.clientY }; });
 (function autoScroll() {
-  if (drag?.ghost && lastPt) {
+  // Solo con el puntero dentro de la ventana y moviéndose hace poco; así nunca deja la página clavada.
+  const live = drag?.ghost && lastPt && performance.now() - drag.t < 1200 &&
+    lastPt.y >= 0 && lastPt.y <= innerHeight && lastPt.x >= 0 && lastPt.x <= innerWidth;
+  if (live) {
     const m = 90, h = innerHeight, y = lastPt.y;
     const v = y < m + 60 ? -(m + 60 - y) / 5 : y > h - m ? (y - (h - m)) / 5 : 0;
     if (v) {
@@ -289,6 +295,11 @@ const endDrag = e => {
 };
 window.addEventListener('pointerup', endDrag);
 window.addEventListener('pointercancel', endDrag);
+const cancelDrag = () => endDrag({ type: 'cancel' });
+window.addEventListener('blur', cancelDrag);
+document.addEventListener('visibilitychange', cancelDrag);
+document.documentElement.addEventListener('mouseleave', cancelDrag);
+window.addEventListener('keydown', e => { if (e.key === 'Escape') cancelDrag(); });
 
 // Efecto al aterrizar una tarjeta en su caja o hueco.
 function land(root, i, sel) {
