@@ -19,7 +19,14 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html{overflow-y:scroll}
+body{min-height:100%}
+/* Barra de desplazamiento siempre visible (Windows 11 la oculta por defecto) */
+::-webkit-scrollbar{width:14px;height:14px}
+::-webkit-scrollbar-track{background:var(--deep)}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.65);border-radius:10px;border:3px solid var(--deep)}
+::-webkit-scrollbar-thumb:hover{background:#fff}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:rgba(255,255,255,.7) var(--deep)}}
 body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.logo{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -61,7 +68,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .back{color:#fff;text-decoration:none;font-weight:800;display:inline-block;margin-bottom:4px}
 
 /* Nivel */
-.lvl{max-width:1240px;margin:0 auto;padding:16px max(16px,3vw) 40px;display:grid;gap:18px;grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+.lvl{max-width:1600px;margin:0 auto;padding:16px max(16px,3vw) 40px;display:grid;gap:18px;grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
 .brief{background:var(--panel);border-radius:22px;padding:20px;position:sticky;top:70px}
 .brief h2{font-size:28px;margin:6px 0 12px}
 .mentor{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start}
@@ -102,6 +109,9 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 @keyframes hop{40%{transform:translateY(-8px)}}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1)}}
 @keyframes bob{50%{transform:translateY(-4px)}}
+
+/* Las tarjetas ya colocadas dejan desplazar la página con el dedo; se devuelven tocándolas */
+.drop .card,.hole .card{touch-action:pan-y;font-size:15px;padding:7px 10px;min-height:40px}
 
 /* Ciclo PHVA */
 .bins.cycle{position:relative;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"P H" "A V";gap:56px}

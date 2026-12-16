@@ -334,7 +334,9 @@ function playSort(L, u) {
     reveal(u.board, [...u.board.querySelectorAll('.bin .card')], el => mark[el.dataset.i] === 'good', () => {
       if (!wrong.length) return u.win();
       u.miss();
-      u.say(`${wrong.length === 1 ? 'Casi. Hay 1 tarjeta' : `Hay ${wrong.length} tarjetas`} en el lugar equivocado (en rojo). Pista: ${byI[wrong[0].i].why}`, 'bad');
+      const fb = u.board.querySelector('.card.bad');
+      fb?.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' });
+      u.say(`<b>${cards.length - wrong.length} bien, ${wrong.length} por corregir.</b> ${wrong.length === 1 ? 'La tarjeta roja va' : 'Las tarjetas rojas van'} en otra fase: tócalas para devolverlas o arrástralas. Pista: ${byI[wrong[0].i].why}`, 'bad');
     });
   };
   draw();
@@ -385,6 +387,8 @@ function playOrder(L, u) {
     reveal(u.board, [...u.board.querySelectorAll('.hole .card')], el => mark[el.dataset.i] === 'good', () => {
       if (!bad.length) return u.win();
       u.miss();
+      const fb = u.board.querySelector('.card.bad');
+      fb?.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' });
       const f = items[slots[bad[0]]];
       u.say(`${bad.length} paso${bad.length > 1 ? 's están' : ' está'} fuera de lugar. Arrastra los rojos para corregirlos. Pista sobre “${f.t}”: ${f.why}`, 'bad');
     });
