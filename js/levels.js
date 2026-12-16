@@ -46,9 +46,9 @@ window.WORLD = {
       ]
     },
     {
-      id: '9001', code: 'ISO 9001', name: 'Isla Calidad', color: '#7b5cff', kind: 'factory', x: 400, y: 330,
+      id: '9001', code: 'ISO 9001:2026', name: 'Isla Calidad', color: '#7b5cff', kind: 'factory', x: 400, y: 330,
       what: 'Sistema de gestión de la calidad: que la organización entregue de forma consistente lo que el cliente espera y mejore con el tiempo.',
-      facts: ['Versión vigente: ISO 9001:2015 (con enmienda de cambio climático de 2024).', 'Se basa en el ciclo PHVA y el enfoque a procesos.', 'Pensamiento basado en riesgos en lugar de “acciones preventivas”.'],
+      facts: ['Versión vigente: ISO 9001:2026, sexta edición, publicada el 16 de septiembre de 2026.', 'Conserva el ciclo PHVA y el enfoque a procesos.', 'El nivel nuevo resume, con paráfrasis educativas, cambios seleccionados frente a la edición 2015.'],
       levels: [
         {
           type: 'sort', title: 'El ciclo PHVA',
@@ -76,7 +76,7 @@ window.WORLD = {
             { t: 'Hacer una auditoría interna', bin: 'V', why: 'Auditar es verificar si el sistema funciona (9.2).' },
             { t: 'Medir la satisfacción del cliente', bin: 'V', why: 'Seguimiento y medición es verificación (9.1.2).' },
             { t: 'Eliminar la causa raíz de una no conformidad', bin: 'A', why: 'La acción correctiva pertenece a mejora (10.2).' },
-            { t: 'Implementar mejoras a partir de los resultados', bin: 'A', why: 'Mejorar continuamente es actuar (10.3).' }
+            { t: 'Implementar mejoras a partir de los resultados', bin: 'A', why: 'Mejorar continuamente es actuar (10.1 en la edición 2026).' }
           ],
           lesson: 'Planificar = cap. 4, 5 y 6. Hacer = cap. 7 y 8. Verificar = cap. 9. Actuar = cap. 10. Ojo de auditor: en la figura oficial de ISO 9001 el liderazgo (cap. 5) se dibuja en el centro porque impulsa todas las fases, y el contexto (cap. 4) es la entrada del ciclo. Los dos son tan auditables como el resto.'
         },
@@ -96,7 +96,7 @@ window.WORLD = {
                 { c: '7.1.5', t: 'Recursos de seguimiento y medición', ok: true, why: 'Los equipos usados para verificar producto deben estar calibrados o verificados y protegidos de ajustes que invaliden el resultado.' },
                 { c: '7.2', t: 'Competencia', why: 'El problema no es la persona: es el instrumento.' },
                 { c: '8.4', t: 'Control de procesos externos', why: 'No hay ningún proveedor involucrado en esta evidencia.' },
-                { c: '10.3', t: 'Mejora continua', why: 'La mejora continua no es el requisito concreto que se incumple aquí.' }
+                { c: '10.1', t: 'Mejora continua', why: 'La mejora continua no es el requisito concreto que se incumple aquí.' }
               ]
             },
             {
@@ -127,6 +127,37 @@ window.WORLD = {
             }
           ],
           lesson: 'Un buen hallazgo tiene tres partes: la evidencia (lo que viste), el requisito (qué cláusula) y por qué no se cumple. Y recuerda: corrección = apagar el fuego; acción correctiva = que no vuelva a encenderse.'
+        },
+        {
+          type: 'sort', title: 'Cambios clave de ISO 9001:2026',
+          brief: 'La sexta edición mantiene la estructura de capítulos, pero refuerza temas como cultura de calidad, riesgos y gestión del cambio. Identifica dónde se ubica cada novedad.',
+          goal: 'Clasifica cada cambio en el capítulo correspondiente. Las tarjetas no muestran el número para que puedas poner a prueba lo aprendido.',
+          bins: [
+            { id: 'c4', label: '4 · Contexto', hint: 'Entorno y partes interesadas' },
+            { id: 'c5', label: '5 · Liderazgo', hint: 'Dirección y política' },
+            { id: 'c6', label: '6 · Planificación', hint: 'Riesgos y cambios' },
+            { id: 'c7', label: '7 · Apoyo', hint: 'Personas y conocimiento' },
+            { id: 'c8', label: '8 · Operación', hint: 'Clientes y producción' },
+            { id: 'c9', label: '9 · Evaluación', hint: 'Seguimiento y auditorías' },
+            { id: 'c10', label: '10 · Mejora', hint: 'Mejora continua' }
+          ],
+          cards: [
+            { t: 'Valorar si el cambio climático es pertinente para el sistema de calidad', bin: 'c4', why: 'Capítulo 4.1: la edición 2026 integra el tema en el texto principal. La consideración ya se había incorporado mediante la enmienda climática de 2024.' },
+            { t: 'Determinar qué requisitos de las partes interesadas abordará el sistema', bin: 'c4', why: 'Capítulo 4.2: ahora se explicita cuáles requisitos pertinentes serán abordados por el sistema de gestión de calidad.' },
+            { t: 'La alta dirección promueve la cultura de calidad y el comportamiento ético', bin: 'c5', why: 'Capítulo 5.1.1: promover la cultura de calidad y el comportamiento ético pasa a ser una responsabilidad explícita de la alta dirección.' },
+            { t: 'La política debe ponerse en práctica y ser entendida y seguida internamente', bin: 'c5', why: 'Capítulo 5.2.2: además de comunicarse, la política debe aplicarse, entenderse y seguirse dentro de la organización.' },
+            { t: 'Separar la evaluación de riesgos y oportunidades y comprobar la eficacia de sus acciones', bin: 'c6', why: 'Capítulo 6.1: riesgos y oportunidades tienen apartados separados; se determinan, analizan y evalúan, y se comprueba la eficacia de las acciones.' },
+            { t: 'Planificar cómo comunicar un cambio, verificar si funcionó y revisar sus resultados', bin: 'c6', why: 'Capítulo 6.3: la planificación del cambio añade cómo comunicarlo, cómo evaluar si fue eficaz y cómo revisar los resultados.' },
+            { t: 'Incluir en la toma de conciencia la cultura de calidad y la conducta ética esperadas', bin: 'c7', why: 'Capítulo 7.3: las personas deben conocer la cultura de calidad y el comportamiento ético que la organización espera.' },
+            { t: 'Asegurar que el conocimiento relevante se conserve, aplique y comparta', bin: 'c7', why: 'Capítulo 7.1.6: se amplía el énfasis en conservar, aplicar y compartir el conocimiento necesario para los resultados previstos.' },
+            { t: 'Preparar la comunicación con clientes ante interrupciones en el suministro', bin: 'c8', why: 'Capítulo 8.2.1: la información de contingencia considera qué comunicar al cliente si se interrumpe el suministro.' },
+            { t: 'Registrar quién autorizó un cambio operativo y qué seguimiento se realizó', bin: 'c8', why: 'Capítulo 8.5.6: el registro de los cambios en la producción o prestación del servicio identifica quién los autorizó y el seguimiento realizado.' },
+            { t: 'Definir objetivos para cada auditoría, además de sus criterios y alcance', bin: 'c9', why: 'Capítulo 9.2.2: el programa de auditoría debe definir objetivos para cada auditoría, junto con criterios y alcance.' },
+            { t: 'Revisar cambios en expectativas de partes interesadas y eficacia de acciones', bin: 'c9', why: 'Capítulo 9.3: la revisión por la dirección incluye cambios relevantes en las necesidades y expectativas de partes interesadas, y distingue la eficacia de las acciones sobre riesgos y oportunidades.' },
+            { t: 'La mejora continua se reubica y desaparece el apartado que antes la contenía', bin: 'c10', why: 'Capítulo 10: la mejora continua pasa a 10.1 y el antiguo 10.3 se elimina.' },
+            { t: 'Usar datos de seguimiento, análisis y revisión por la dirección para impulsar mejoras', bin: 'c10', why: 'Capítulo 10.1: las oportunidades de mejora se alimentan de los resultados de seguimiento, análisis y revisión por la dirección.' }
+          ],
+          lesson: 'La edición 2026 conserva la estructura general, pero hace más explícitos la cultura de calidad y el comportamiento ético; separa la gestión de riesgos y oportunidades; fortalece la planificación del cambio; y renumera la mejora continua como 10.1, eliminando el antiguo 10.3. El cambio climático ya se había incluido en la enmienda de 2024. Este resumen es educativo y no sustituye la norma oficial.'
         }
       ]
     },
