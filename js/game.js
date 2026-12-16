@@ -436,9 +436,9 @@ function playAudit(L, u) {
         <div class="audit-hud-line"><strong>Caso ${n + 1} de ${cases.length}</strong><span class="audit-hearts" role="img" aria-label="${lives} vidas restantes de ${maxLives}">${'♥'.repeat(lives)}<span class="lost">${'♡'.repeat(maxLives - lives)}</span></span></div>
         <progress max="${cases.length}" value="${n + 1}" aria-label="Progreso de la auditoría"></progress></div>` : ''}
         <div class="case ${dealE ? 'deal' : ''}"><h3>Caso ${n + 1} de ${cases.length}: ${C.place}</h3>
-        <p class="meta">${phase === 'find' ? 'Toca la evidencia que muestra un incumplimiento.' : 'Bien visto. Ahora elige el requisito incumplido.'}</p></div>
+        <p class="meta">${phase === 'find' ? (L.findPrompt || 'Toca la evidencia que muestra un incumplimiento.') : (L.choicePrompt || 'Bien visto. Ahora elige el requisito incumplido.')}</p></div>
         <div class="evs">${ev.map((e, i) => `<button class="ev ${state['e' + i] || ''} ${dealE ? 'deal' : ''}" style="--d:${120 + i * 110}ms" data-e="${i}" ${phase !== 'find' || (maxLives && state['e' + i] === 'bad') ? 'disabled' : ''}><b>Evidencia ${'ABCD'[i]}</b>${e.t}</button>`).join('')}</div>
-        ${phase !== 'find' ? `<p class="q">¿Qué requisito se incumple?</p><div class="opts">${C.options.map((o, j) => `<button class="opt ${state['o' + j] || ''} ${dealO ? 'deal' : ''}" style="--d:${j * 90}ms" data-o="${j}" ${state['o' + j] || phase === 'done' ? 'disabled' : ''}><code>${o.c}</code><span>${o.t}</span></button>`).join('')}</div>` : ''}`;
+        ${phase !== 'find' ? `<p class="q">${L.auditQuestion || '¿Qué requisito se incumple?'}</p><div class="opts">${C.options.map((o, j) => `<button class="opt ${state['o' + j] || ''} ${dealO ? 'deal' : ''}" style="--d:${j * 90}ms" data-o="${j}" ${state['o' + j] || phase === 'done' ? 'disabled' : ''}><code>${o.c}</code><span>${o.t}</span></button>`).join('')}</div>` : ''}`;
       dealE = false;
       if (phase !== 'find') dealO = false;
     };
@@ -452,7 +452,7 @@ function playAudit(L, u) {
       const b = e.target.closest('button'); if (!b || b.disabled) return;
       if (b.dataset.e != null) {
         const x = ev[+b.dataset.e];
-        if (x.nc) { state['e' + x.i] = 'hit'; phase = 'clause'; sfx('good'); u.say('¡Ahí está! Un hallazgo siempre debe apoyarse en un requisito concreto: ¿cuál?', 'ok'); }
+        if (x.nc) { state['e' + x.i] = 'hit'; phase = 'clause'; sfx('good'); u.say(L.hitMessage || '¡Ahí está! Un hallazgo siempre debe apoyarse en un requisito concreto: ¿cuál?', 'ok'); }
         else {
           state['e' + x.i] = maxLives ? 'bad' : 'good';
           const ended = loseLife();
@@ -460,7 +460,7 @@ function playAudit(L, u) {
           if (ended) return;
         }
         draw();
-        fx(`[data-e="${x.i}"]`, x.nc ? 'stamp' : 'wobble', x.nc ? '¡Hallazgo!' : '');
+        fx(`[data-e="${x.i}"]`, x.nc ? 'stamp' : 'wobble', x.nc ? (L.hitLabel || '¡Hallazgo!') : '');
       } else if (b.dataset.o != null) {
         const j = +b.dataset.o, o = C.options[j];
         if (o.ok) {
