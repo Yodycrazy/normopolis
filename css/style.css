@@ -109,9 +109,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .study-edition{display:inline-block;margin-left:8px;padding:5px 10px;border-radius:99px;background:var(--panel2);color:var(--soft);font-size:13px;font-weight:800}
 .study-guide-header h1{margin:12px 0}
 .study-guide-header>p{max-width:75ch;margin:0;color:var(--soft);font-size:18px}
-.study-highlights,.study-practice{padding:20px;border-radius:20px;background:var(--panel);box-shadow:0 4px 0 var(--deep)}
-.study-highlights h2,.study-chapters>h2,.study-practice h2{font-size:clamp(23px,3vw,30px)}
+.study-highlights,.study-example,.study-practice{padding:20px;border-radius:20px;background:var(--panel);box-shadow:0 4px 0 var(--deep)}
+.study-highlights h2,.study-example h2,.study-chapters>h2,.study-practice h2{font-size:clamp(23px,3vw,30px)}
 .study-highlights ul{display:grid;gap:8px;margin:12px 0 0;padding-left:22px}
+.study-example{border-left:6px solid var(--c)}
+.study-example p{margin:10px 0;color:var(--ink);font-weight:700;line-height:1.55}
+.study-example small{color:var(--soft);font-weight:700}
 .study-chapters{display:grid;gap:10px}
 .study-chapters>h2{margin-bottom:4px;color:#fff}
 .study-chapter{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;padding:17px;border-radius:17px;background:var(--panel);box-shadow:0 3px 0 var(--deep)}
@@ -119,6 +122,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .study-chapter h2{margin:2px 0 7px;font-size:20px}
 .study-chapter p{margin:0;color:var(--soft)}
 .study-chapter .study-application{margin-top:8px;padding:9px 11px;border-radius:10px;background:var(--panel2)}
+.study-chapter .study-question{margin-top:8px;padding-left:11px;border-left:3px solid var(--c);color:var(--ink)}
+.study-chapter .study-question strong{color:var(--c)}
 .study-practice>p{color:var(--soft);font-weight:700}
 .study-level-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
 .study-level-links .lvbtn{min-width:0;text-decoration:none;color:var(--ink)}
@@ -371,7 +376,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 }
 @media(max-width:560px){
   .study-index,.study-guide{padding-top:18px}
-  .study-guide-header,.study-highlights,.study-practice{padding:17px}
+  .study-guide-header,.study-highlights,.study-example,.study-practice{padding:17px}
   .study-edition{display:block;width:fit-content;margin:10px 0 0}
   .study-chapter{grid-template-columns:38px minmax(0,1fr);gap:10px;padding:13px}
   .study-chapter-number{width:36px;height:36px;font-size:19px}

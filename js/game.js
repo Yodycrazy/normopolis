@@ -188,12 +188,14 @@ function viewStudyGuide(i) {
   const sections = guide.topics
     ? guide.topics.map((topic, k) => `<article class="study-chapter">
         <span class="study-chapter-number">${k + 1}</span>
-        <div><h2>${topic.title}</h2><p>${topic.summary}</p></div>
+        <div><h2>${topic.title}</h2><p>${topic.summary}</p>
+          <p class="study-question"><strong>Pregunta para repasar:</strong> ${topic.question}</p></div>
       </article>`).join('')
     : studyGuideChapters.map(chapter => `<article class="study-chapter">
         <span class="study-chapter-number">${chapter.number}</span>
-        <div><h2>${chapter.title}</h2><p>${chapter.summary}</p>
-          <p class="study-application"><strong>En ${i.code}:</strong> ${guide.focus[chapter.number]}</p></div>
+        <div><h2>${chapter.title}</h2><p class="study-chapter-summary">${chapter.summary}</p>
+          <p class="study-application"><strong>En ${i.code}:</strong> ${guide.focus[chapter.number]}</p>
+          <p class="study-question"><strong>Pregunta para repasar:</strong> ${chapter.question}</p></div>
       </article>`).join('');
   app.innerHTML = `<section class="study-guide" style="--c:${i.color}">
     <div class="study-guide-nav"><a class="back" href="#estudio">← Todas las guías</a><a class="back" href="#isla-${i.id}">Volver a ${i.name} →</a></div>
@@ -202,6 +204,9 @@ function viewStudyGuide(i) {
     <section class="study-highlights" aria-label="Conceptos importantes">
       <h2>Qué conviene recordar</h2><ul>${guide.keyIdeas.map(idea => `<li>${idea}</li>`).join('')}</ul>
     </section>
+    <aside class="study-example"><h2>Ejemplo para aterrizarlo</h2><p>${guide.example}</p>
+      <small>Es una situación ilustrativa; analiza cada caso según su contexto y evidencia.</small>
+    </aside>
     <section class="study-chapters" aria-labelledby="study-chapters-title">
       <h2 id="study-chapters-title">${guide.topics ? 'Temas de estudio' : 'Recorrido por los capítulos 4–10'}</h2>
       ${sections}
