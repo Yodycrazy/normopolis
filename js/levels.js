@@ -372,13 +372,13 @@ window.WORLD = {
           brief: 'La sexta edición mantiene la estructura de capítulos, pero refuerza temas como cultura de calidad, riesgos y gestión del cambio. Identifica dónde se ubica cada novedad.',
           goal: 'Clasifica cada cambio en el capítulo correspondiente. Las tarjetas no muestran el número para que puedas poner a prueba lo aprendido.',
           bins: [
-            { id: 'c4', label: '4 · Contexto', hint: 'Entorno y partes interesadas' },
-            { id: 'c5', label: '5 · Liderazgo', hint: 'Dirección y política' },
-            { id: 'c6', label: '6 · Planificación', hint: 'Riesgos y cambios' },
-            { id: 'c7', label: '7 · Apoyo', hint: 'Personas y conocimiento' },
-            { id: 'c8', label: '8 · Operación', hint: 'Clientes y producción' },
-            { id: 'c9', label: '9 · Evaluación', hint: 'Seguimiento y auditorías' },
-            { id: 'c10', label: '10 · Mejora', hint: 'Mejora continua' }
+            { id: 'c4', label: '4 · Contexto', hint: 'Entorno y partes interesadas', tooltip: 'Capítulo 4: ¿Quiénes somos, para quién trabajamos y qué contexto afecta al sistema de calidad?' },
+            { id: 'c5', label: '5 · Liderazgo', hint: 'Dirección y política', tooltip: 'Capítulo 5: ¿Quién dirige, aprueba la política y asigna responsabilidades de calidad?' },
+            { id: 'c6', label: '6 · Planificación', hint: 'Riesgos y cambios', tooltip: 'Capítulo 6: ¿Qué riesgos y oportunidades existen y qué objetivos o cambios se planifican?' },
+            { id: 'c7', label: '7 · Apoyo', hint: 'Personas y conocimiento', tooltip: 'Capítulo 7: ¿Qué recursos, competencia, comunicación y conocimiento necesita el sistema?' },
+            { id: 'c8', label: '8 · Operación', hint: 'Clientes y producción', tooltip: 'Capítulo 8: ¿Cómo se atienden requisitos, se controla la producción y se prestan los servicios?' },
+            { id: 'c9', label: '9 · Evaluación', hint: 'Seguimiento y auditorías', tooltip: 'Capítulo 9: ¿Cómo se mide, audita y revisa el desempeño del sistema de calidad?' },
+            { id: 'c10', label: '10 · Mejora', hint: 'Mejora continua', tooltip: 'Capítulo 10: ¿Cómo se corrigen no conformidades y se mejora continuamente la calidad?' }
           ],
           cards: [
             { t: 'Valorar si el cambio climático es pertinente para el sistema de calidad', bin: 'c4', why: 'Capítulo 4.1: la edición 2026 integra el tema en el texto principal. La consideración ya se había incorporado mediante la enmienda climática de 2024.' },
@@ -517,14 +517,24 @@ window.WORLD = {
           brief: 'Compara la edición 2022 con la de 2013 y ubica qué cambió en el sistema y en el Anexo A.',
           goal: 'Clasifica cada cambio en el tema o capítulo correspondiente.',
           bins: [
-            { id: 'risk', label: 'Riesgos y planificación', hint: '6.1–6.3' },
-            { id: 'ops', label: 'Operación', hint: '8.1–8.3' },
-            { id: 'org', label: 'Anexo A · organizacional', hint: 'A.5' },
-            { id: 'people', label: 'Anexo A · personas', hint: 'A.6' },
-            { id: 'physical', label: 'Anexo A · físico', hint: 'A.7' },
-            { id: 'tech', label: 'Anexo A · tecnológico', hint: 'A.8' }
+            { id: 'context', label: 'Contexto', hint: '4 · Organización y alcance', tooltip: 'Capítulo 4: ¿Qué contexto, partes interesadas y límites definen el SGSI?' },
+            { id: 'leadership', label: 'Liderazgo', hint: '5 · Política y compromiso', tooltip: 'Capítulo 5: ¿Quién dirige el SGSI y comunica la política y las responsabilidades?' },
+            { id: 'risk', label: 'Riesgos y planificación', hint: '6.1–6.3', tooltip: 'Capítulo 6: ¿Qué riesgos existen, cómo se tratan y qué objetivos o cambios se planifican?' },
+            { id: 'support', label: 'Apoyo', hint: '7 · Recursos y comunicación', tooltip: 'Capítulo 7: ¿Con qué recursos, competencia, comunicación e información cuenta el SGSI?' },
+            { id: 'ops', label: 'Operación', hint: '8.1–8.3', tooltip: 'Capítulo 8: ¿Cómo se ejecutan y controlan las acciones y riesgos planificados?' },
+            { id: 'evaluation', label: 'Evaluación', hint: '9 · Medición y revisión', tooltip: 'Capítulo 9: ¿Cómo se mide, audita y revisa el desempeño del SGSI?' },
+            { id: 'improvement', label: 'Mejora', hint: '10 · Corrección y mejora', tooltip: 'Capítulo 10: ¿Cómo se corrigen fallas y se mejora continuamente el SGSI?' },
+            { id: 'org', label: 'Anexo A · organizacional', hint: 'A.5', tooltip: 'Anexo A.5: Controles organizacionales de políticas, procesos, proveedores y gestión de incidentes.' },
+            { id: 'people', label: 'Anexo A · personas', hint: 'A.6', tooltip: 'Anexo A.6: Controles sobre selección, responsabilidades, concienciación y trabajo remoto.' },
+            { id: 'physical', label: 'Anexo A · físico', hint: 'A.7', tooltip: 'Anexo A.7: Controles de instalaciones, zonas físicas, equipos y medios.' },
+            { id: 'tech', label: 'Anexo A · tecnológico', hint: 'A.8', tooltip: 'Anexo A.8: Controles tecnológicos de sistemas, datos, redes, desarrollo y registros.' }
           ],
           cards: [
+            { t: 'Se determina el contexto, las partes interesadas y los límites del SGSI', bin: 'context', why: 'El capítulo 4 organiza la comprensión del contexto y el alcance del sistema.' },
+            { t: 'El contexto debe considerar asuntos pertinentes, incluido el cambio climático', bin: 'context', why: 'La enmienda de 2024 aclara que el cambio climático se considera cuando sea pertinente para el SGSI.' },
+            { t: 'La dirección aprueba la política y asigna responsabilidades de seguridad', bin: 'leadership', why: 'El liderazgo del capítulo 5 establece compromiso, política y responsabilidades.' },
+            { t: 'La planificación incluye riesgos, objetivos y cambios del SGSI', bin: 'risk', why: 'El capítulo 6 reúne la evaluación y el tratamiento de riesgos, los objetivos y la planificación de cambios.' },
+            { t: 'Se determinan recursos, competencias, comunicación e información documentada', bin: 'support', why: 'El capítulo 7 proporciona los recursos y el apoyo necesarios para operar el SGSI.' },
             { t: 'Los 114 controles anteriores se reorganizan en 93 controles', bin: 'org', why: 'La edición 2022 consolidó y actualizó el catálogo del Anexo A.' },
             { t: 'Se agrupan controles en temas organizacional, personas, físico y tecnológico', bin: 'org', why: 'El Anexo A ahora presenta cuatro temas y permite filtrar por atributos.' },
             { t: 'Aparecen controles explícitos sobre inteligencia de amenazas', bin: 'org', why: 'La inteligencia de amenazas se incorporó como control organizacional A.5.7.' },
@@ -538,9 +548,14 @@ window.WORLD = {
             { t: 'La evaluación de riesgos puede realizarse cuando se propongan o ocurran cambios', bin: 'risk', why: 'La edición 2022 fortaleció la atención a cambios relevantes en el SGSI.' },
             { t: 'Los cambios planificados del sistema se controlan dentro de la planificación', bin: 'risk', why: 'La cláusula 6.3 aborda la planificación de cambios del SGSI.' },
             { t: 'El tratamiento del riesgo debe mantener coherencia entre evaluación, controles y SoA', bin: 'risk', why: 'La Declaración de Aplicabilidad sigue justificando controles incluidos y excluidos.' },
-            { t: 'Se conservan los requisitos de medición, auditoría y revisión por la dirección', bin: 'ops', why: 'La edición 2022 mantiene el ciclo del sistema y la operación controlada.' }
+            { t: 'Se controlan los servicios de terceros y se evalúan los cambios de proveedores', bin: 'ops', why: 'La operación del SGSI incluye controlar las actividades externalizadas y mantener la seguridad durante cambios.' },
+            { t: 'Se conserva el seguimiento, la medición y la evaluación del desempeño', bin: 'evaluation', why: 'El capítulo 9 exige comprobar cómo funciona el SGSI y obtener datos verificables.' },
+            { t: 'Las auditorías internas siguen evaluando objetividad e independencia', bin: 'evaluation', why: 'El capítulo 9.2 mantiene el programa de auditoría interna basado en criterios e imparcialidad.' },
+            { t: 'La dirección revisa periódicamente resultados, cambios y oportunidades', bin: 'evaluation', why: 'La revisión por la dirección corresponde al capítulo 9.3 del SGSI.' },
+            { t: 'Las no conformidades deben corregirse y resolverse de forma documentada', bin: 'improvement', why: 'El capítulo 10.1 incluye actuación ante no conformidades y acciones correctivas.' },
+            { t: 'La organización mantiene la mejora continua del SGSI', bin: 'improvement', why: 'El capítulo 10.2 exige determinar oportunidades y mejorar la eficacia del sistema.' }
           ],
-          lesson: 'La edición 2022 renovó el Anexo A y aclaró la planificación de cambios del SGSI; no se trata de adoptar todos los controles sin evaluar riesgos. La enmienda climática de 2024 aplica a la edición vigente.'
+          lesson: 'La edición 2022 renovó el Anexo A y aclaró la planificación de cambios del SGSI; no se trata de adoptar todos los controles sin evaluar riesgos. El SGSI completo usa la estructura 4 Contexto, 5 Liderazgo, 6 Planificación, 7 Apoyo, 8 Operación, 9 Evaluación y 10 Mejora. La enmienda climática de 2024 aplica a la edición vigente.'
         }
       ]
     },
@@ -630,13 +645,13 @@ window.WORLD = {
           brief: 'Relaciona temas destacados de la revisión ambiental con los capítulos del sistema. Para implementar requisitos, consulta la edición oficial.',
           goal: 'Clasifica cada tema por el capítulo donde se gestiona.',
           bins: [
-            { id: 'c4', label: '4 · Contexto', hint: 'Entorno y partes interesadas' },
-            { id: 'c5', label: '5 · Liderazgo', hint: 'Dirección y política' },
-            { id: 'c6', label: '6 · Planificación', hint: 'Aspectos, riesgos y objetivos' },
-            { id: 'c7', label: '7 · Apoyo', hint: 'Competencia y comunicación' },
-            { id: 'c8', label: '8 · Operación', hint: 'Control y ciclo de vida' },
-            { id: 'c9', label: '9 · Evaluación', hint: 'Seguimiento y revisión' },
-            { id: 'c10', label: '10 · Mejora', hint: 'No conformidades y mejora' }
+            { id: 'c4', label: '4 · Contexto', hint: 'Entorno y partes interesadas', tooltip: 'Capítulo 4: ¿Qué asuntos ambientales internos y externos y qué partes interesadas afectan al sistema?' },
+            { id: 'c5', label: '5 · Liderazgo', hint: 'Dirección y política', tooltip: 'Capítulo 5: ¿Qué compromiso, política y responsabilidades demuestra la dirección?' },
+            { id: 'c6', label: '6 · Planificación', hint: 'Aspectos, riesgos y objetivos', tooltip: 'Capítulo 6: ¿Qué aspectos, obligaciones, riesgos y objetivos ambientales se planifican?' },
+            { id: 'c7', label: '7 · Apoyo', hint: 'Competencia y comunicación', tooltip: 'Capítulo 7: ¿Qué competencia, recursos, comunicación e información documentada necesita el sistema?' },
+            { id: 'c8', label: '8 · Operación', hint: 'Control y ciclo de vida', tooltip: 'Capítulo 8: ¿Cómo se controlan procesos, proveedores, cambios y emergencias ambientales?' },
+            { id: 'c9', label: '9 · Evaluación', hint: 'Seguimiento y revisión', tooltip: 'Capítulo 9: ¿Cómo se mide el desempeño, se evalúa el cumplimiento y se audita el sistema?' },
+            { id: 'c10', label: '10 · Mejora', hint: 'No conformidades y mejora', tooltip: 'Capítulo 10: ¿Cómo se corrigen no conformidades y se mejora el desempeño ambiental?' }
           ],
           cards: [
             { t: 'Considerar condiciones ambientales cambiantes, incluido el clima y la biodiversidad, en el contexto', bin: 'c4', why: 'El análisis del contexto debe atender condiciones ambientales relevantes para la organización.' },
@@ -743,13 +758,13 @@ window.WORLD = {
           brief: 'La edición 2018 estableció un sistema basado en riesgos y participación. La enmienda de 2024 añadió una consideración climática al contexto.',
           goal: 'Ubica cada aprendizaje en el capítulo correspondiente.',
           bins: [
-            { id: 'c4', label: '4 · Contexto', hint: 'Condiciones y partes interesadas' },
-            { id: 'c5', label: '5 · Liderazgo', hint: 'Dirección y participación' },
-            { id: 'c6', label: '6 · Planificación', hint: 'Peligros, riesgos y objetivos' },
-            { id: 'c7', label: '7 · Apoyo', hint: 'Competencia y comunicación' },
-            { id: 'c8', label: '8 · Operación', hint: 'Controles y emergencias' },
-            { id: 'c9', label: '9 · Evaluación', hint: 'Medición y auditoría' },
-            { id: 'c10', label: '10 · Mejora', hint: 'Incidentes y corrección' }
+            { id: 'c4', label: '4 · Contexto', hint: 'Condiciones y partes interesadas', tooltip: 'Capítulo 4: ¿Qué contexto, necesidades y límites afectan la seguridad y salud en el trabajo?' },
+            { id: 'c5', label: '5 · Liderazgo', hint: 'Dirección y participación', tooltip: 'Capítulo 5: ¿Quién lidera, asigna responsabilidades y facilita la participación de los trabajadores?' },
+            { id: 'c6', label: '6 · Planificación', hint: 'Peligros, riesgos y objetivos', tooltip: 'Capítulo 6: ¿Qué peligros y oportunidades existen y qué objetivos se planifican?' },
+            { id: 'c7', label: '7 · Apoyo', hint: 'Competencia y comunicación', tooltip: 'Capítulo 7: ¿Qué recursos, competencia, conciencia y comunicación necesita el sistema SST?' },
+            { id: 'c8', label: '8 · Operación', hint: 'Controles y emergencias', tooltip: 'Capítulo 8: ¿Cómo se aplican controles, jerarquía de riesgos, contratistas y emergencias?' },
+            { id: 'c9', label: '9 · Evaluación', hint: 'Medición y auditoría', tooltip: 'Capítulo 9: ¿Cómo se mide el desempeño, se evalúa el cumplimiento y se audita el sistema?' },
+            { id: 'c10', label: '10 · Mejora', hint: 'Incidentes y corrección', tooltip: 'Capítulo 10: ¿Cómo se investigan incidentes, corrigen causas y mejora el sistema SST?' }
           ],
           cards: [
             { t: 'Determinar si el cambio climático es un asunto pertinente para el contexto', bin: 'c4', why: 'La enmienda climática de 2024 modifica la consideración del contexto organizacional.' },
@@ -938,13 +953,13 @@ window.WORLD = {
           brief: 'La edición 2019 sustituyó a la 2012 y alineó la continuidad del negocio con la estructura común de sistemas de gestión.',
           goal: 'Ubica los cambios y prácticas clave en los capítulos 4 al 10.',
           bins: [
-            { id: 'c4', label: '4 · Contexto', hint: 'Entorno y alcance' },
-            { id: 'c5', label: '5 · Liderazgo', hint: 'Compromiso y política' },
-            { id: 'c6', label: '6 · Planificación', hint: 'Riesgos y objetivos' },
-            { id: 'c7', label: '7 · Apoyo', hint: 'Recursos y competencia' },
-            { id: 'c8', label: '8 · Operación', hint: 'Análisis y recuperación' },
-            { id: 'c9', label: '9 · Evaluación', hint: 'Medición y auditoría' },
-            { id: 'c10', label: '10 · Mejora', hint: 'Acción correctiva' }
+            { id: 'c4', label: '4 · Contexto', hint: 'Entorno y alcance', tooltip: 'Capítulo 4: ¿Qué contexto, partes interesadas y alcance definen el sistema de continuidad?' },
+            { id: 'c5', label: '5 · Liderazgo', hint: 'Compromiso y política', tooltip: 'Capítulo 5: ¿Quién impulsa la política, asigna responsabilidades y demuestra compromiso?' },
+            { id: 'c6', label: '6 · Planificación', hint: 'Riesgos y objetivos', tooltip: 'Capítulo 6: ¿Qué riesgos afectan la continuidad y qué objetivos se establecen?' },
+            { id: 'c7', label: '7 · Apoyo', hint: 'Recursos y competencia', tooltip: 'Capítulo 7: ¿Qué recursos, personas, comunicación e información necesita el plan?' },
+            { id: 'c8', label: '8 · Operación', hint: 'Análisis y recuperación', tooltip: 'Capítulo 8: ¿Cómo se analizan impactos, se eligen estrategias y se ejecutan planes de continuidad?' },
+            { id: 'c9', label: '9 · Evaluación', hint: 'Medición y auditoría', tooltip: 'Capítulo 9: ¿Cómo se mide el desempeño, se hacen ejercicios y se audita el sistema?' },
+            { id: 'c10', label: '10 · Mejora', hint: 'Acción correctiva', tooltip: 'Capítulo 10: ¿Cómo se corrigen fallas y se mejora la capacidad de continuidad?' }
           ],
           cards: [
             { t: 'Alinear la continuidad del negocio con la estructura común de sistemas de gestión', bin: 'c4', why: 'La edición 2019 adoptó la estructura armonizada y el enfoque de contexto.' },
@@ -1026,13 +1041,13 @@ window.WORLD = {
           brief: 'Esta primera edición crea un sistema de gestión de IA con requisitos para riesgos, impactos y ciclo de vida.',
           goal: 'Ubica cada práctica en el capítulo correspondiente.',
           bins: [
-            { id: 'c4', label: '4 · Contexto', hint: 'Uso y partes interesadas' },
-            { id: 'c5', label: '5 · Liderazgo', hint: 'Política y responsabilidades' },
-            { id: 'c6', label: '6 · Planificación', hint: 'Riesgos e impactos' },
-            { id: 'c7', label: '7 · Apoyo', hint: 'Personas y documentación' },
-            { id: 'c8', label: '8 · Operación', hint: 'Ciclo de vida de IA' },
-            { id: 'c9', label: '9 · Evaluación', hint: 'Seguimiento y auditoría' },
-            { id: 'c10', label: '10 · Mejora', hint: 'Incidentes y corrección' }
+            { id: 'c4', label: '4 · Contexto', hint: 'Uso y partes interesadas', tooltip: 'Capítulo 4: ¿Qué usos de IA, asuntos organizacionales y partes interesadas forman el sistema?' },
+            { id: 'c5', label: '5 · Liderazgo', hint: 'Política y responsabilidades', tooltip: 'Capítulo 5: ¿Quién fija la política, autoridad y responsabilidades de la gestión de IA?' },
+            { id: 'c6', label: '6 · Planificación', hint: 'Riesgos e impactos', tooltip: 'Capítulo 6: ¿Qué riesgos e impactos de IA se identifican y cómo se planifica su tratamiento?' },
+            { id: 'c7', label: '7 · Apoyo', hint: 'Personas y documentación', tooltip: 'Capítulo 7: ¿Qué competencia, comunicación y documentación respaldan el sistema de IA?' },
+            { id: 'c8', label: '8 · Operación', hint: 'Ciclo de vida de IA', tooltip: 'Capítulo 8: ¿Cómo se controlan datos, desarrollo, cambios y uso a lo largo del ciclo de vida de IA?' },
+            { id: 'c9', label: '9 · Evaluación', hint: 'Seguimiento y auditoría', tooltip: 'Capítulo 9: ¿Cómo se monitorean riesgos e impactos y se audita el sistema de IA?' },
+            { id: 'c10', label: '10 · Mejora', hint: 'Incidentes y corrección', tooltip: 'Capítulo 10: ¿Cómo se investigan incidentes, corrigen fallas y mejora el sistema de IA?' }
           ],
           cards: [
             { t: 'Identificar usos de IA, contexto organizacional y partes interesadas', bin: 'c4', why: 'El sistema se define a partir del contexto y alcance de la organización.' },
@@ -1113,13 +1128,13 @@ window.WORLD = {
           brief: 'La edición 2018 reemplazó la de 2011 y precisó cómo planificar, medir y mejorar el desempeño energético.',
           goal: 'Clasifica las prácticas en el capítulo correspondiente.',
           bins: [
-            { id: 'c4', label: '4 · Contexto', hint: 'Organización y alcance' },
-            { id: 'c5', label: '5 · Liderazgo', hint: 'Política y responsabilidades' },
-            { id: 'c6', label: '6 · Planificación', hint: 'Revisión, indicadores y línea base' },
-            { id: 'c7', label: '7 · Apoyo', hint: 'Competencia y datos' },
-            { id: 'c8', label: '8 · Operación', hint: 'Diseño y adquisiciones' },
-            { id: 'c9', label: '9 · Evaluación', hint: 'Resultados y auditoría' },
-            { id: 'c10', label: '10 · Mejora', hint: 'Acciones y mejora continua' }
+            { id: 'c4', label: '4 · Contexto', hint: 'Organización y alcance', tooltip: 'Capítulo 4: ¿Qué contexto, partes interesadas y alcance definen el sistema de gestión energética?' },
+            { id: 'c5', label: '5 · Liderazgo', hint: 'Política y responsabilidades', tooltip: 'Capítulo 5: ¿Quién aprueba la política energética y asigna responsabilidades y autoridad?' },
+            { id: 'c6', label: '6 · Planificación', hint: 'Revisión, indicadores y línea base', tooltip: 'Capítulo 6: ¿Cómo se revisan usos, consumos, indicadores, líneas base y objetivos energéticos?' },
+            { id: 'c7', label: '7 · Apoyo', hint: 'Competencia y datos', tooltip: 'Capítulo 7: ¿Qué competencia, comunicación y datos confiables necesita el sistema energético?' },
+            { id: 'c8', label: '8 · Operación', hint: 'Diseño y adquisiciones', tooltip: 'Capítulo 8: ¿Cómo se controlan operaciones, diseño, compra y uso de equipos con energía?' },
+            { id: 'c9', label: '9 · Evaluación', hint: 'Resultados y auditoría', tooltip: 'Capítulo 9: ¿Cómo se evalúan indicadores, cumplimiento, auditorías y revisión directiva?' },
+            { id: 'c10', label: '10 · Mejora', hint: 'Acciones y mejora continua', tooltip: 'Capítulo 10: ¿Cómo se corrigen desviaciones y mejora continuamente el desempeño energético?' }
           ],
           cards: [
             { t: 'Adoptar la estructura armonizada para facilitar integración con otros sistemas', bin: 'c4', why: 'La edición 2018 siguió la estructura común de normas de sistemas de gestión.' },
@@ -1201,13 +1216,13 @@ window.WORLD = {
           brief: 'La segunda edición actualiza el sistema antisoborno y hace más explícitos riesgos, responsabilidades y controles en las relaciones de negocio.',
           goal: 'Ubica cada práctica en el capítulo correspondiente.',
           bins: [
-            { id: 'c4', label: '4 · Contexto', hint: 'Entorno y alcance' },
-            { id: 'c5', label: '5 · Liderazgo', hint: 'Política y cumplimiento' },
-            { id: 'c6', label: '6 · Planificación', hint: 'Riesgos y objetivos' },
-            { id: 'c7', label: '7 · Apoyo', hint: 'Competencia y comunicación' },
-            { id: 'c8', label: '8 · Operación', hint: 'Diligencia y controles' },
-            { id: 'c9', label: '9 · Evaluación', hint: 'Seguimiento y auditoría' },
-            { id: 'c10', label: '10 · Mejora', hint: 'Corrección y mejora' }
+            { id: 'c4', label: '4 · Contexto', hint: 'Entorno y alcance', tooltip: 'Capítulo 4: ¿Qué contexto, partes interesadas y relaciones definen el sistema antisoborno?' },
+            { id: 'c5', label: '5 · Liderazgo', hint: 'Política y cumplimiento', tooltip: 'Capítulo 5: ¿Quién lidera la cultura antisoborno y asigna autoridad a la función de cumplimiento?' },
+            { id: 'c6', label: '6 · Planificación', hint: 'Riesgos y objetivos', tooltip: 'Capítulo 6: ¿Qué riesgos de soborno existen y qué objetivos y controles se planifican?' },
+            { id: 'c7', label: '7 · Apoyo', hint: 'Competencia y comunicación', tooltip: 'Capítulo 7: ¿Qué formación, comunicación y recursos apoyan el sistema antisoborno?' },
+            { id: 'c8', label: '8 · Operación', hint: 'Diligencia y controles', tooltip: 'Capítulo 8: ¿Cómo se realizan diligencia, controles financieros, reportes e investigaciones?' },
+            { id: 'c9', label: '9 · Evaluación', hint: 'Seguimiento y auditoría', tooltip: 'Capítulo 9: ¿Cómo se mide la eficacia y se audita y revisa el sistema antisoborno?' },
+            { id: 'c10', label: '10 · Mejora', hint: 'Corrección y mejora', tooltip: 'Capítulo 10: ¿Cómo se corrigen incidentes de soborno y mejora continuamente el sistema?' }
           ],
           cards: [
             { t: 'Revisar cómo cambios de mercado modifican exposición a soborno', bin: 'c4', why: 'El contexto y las partes interesadas orientan el sistema.' },

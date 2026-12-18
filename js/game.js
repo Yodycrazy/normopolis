@@ -13,6 +13,16 @@ const isl = id => W.islands.find(i => i.id === id);
 const levelKey = (i, k) => i.levels[k].progressKey || `${i.id}-${k}`;
 const playable = W.islands.filter(i => !i.soon);
 const typeName = { sort: 'Clasificar', order: 'Ordenar', audit: 'Auditar' };
+const escapeTip = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function currentIsland() {
+  if (S.currentIsland && isl(S.currentIsland)) return isl(S.currentIsland);
+  let latest = null;
+  playable.forEach(i => i.levels.forEach((l, k) => {
+    const started = S.started?.[levelKey(i, k)] || 0;
+    if (started > (latest?.started || 0)) latest = { island: i, started };
+  }));
+  return latest?.island || isl('base');
+}
 
 function score() {
   let got = 0, max = 0;
@@ -39,47 +49,103 @@ const B = {
 function islandSvg(i) {
   const s = i.soon ? .7 : 1;
   const done = i.soon ? 0 : i.levels.reduce((a, l, k) => a + (S.done[levelKey(i, k)] ? 1 : 0), 0);
-  const label = i.soon ? 'Próximamente' : `${done}/${i.levels.length} niveles`;
+  const progress = i.soon ? 'Próximamente' : `${done}/${i.levels.length} niveles`;
+  const delay = -(W.islands.indexOf(i) % 6) * .55;
+  const current = currentIsland();
+  const marker = current?.id === i.id ? `<g class="player-marker" transform="translate(-125 -77)" aria-label="Tu personaje está aquí">
+    <ellipse cx="22" cy="58" rx="18" ry="3" fill="rgba(0,0,0,.2)"/>
+    ${mascotSvg('map-mascot')}
+    <rect x="5" y="58" width="34" height="14" rx="7" fill="#ffd84a" stroke="#fff" stroke-width="2"/>
+    <text x="22" y="68" text-anchor="middle" font-family="Nunito,sans-serif" font-size="9" font-weight="800" fill="#14213d">TÚ</text>
+  </g>` : '';
   return `<g class="isl${i.soon ? ' soon' : ''}" data-id="${i.id}" tabindex="0" role="button" aria-label="${i.code} ${i.name}" transform="translate(${i.x} ${i.y}) scale(${s})">
+    <g class="island-float" style="--float-delay:${delay}s">
     <ellipse cx="6" cy="12" rx="118" ry="44" fill="var(--deep)" opacity=".55"/>
     <ellipse cx="0" cy="0" rx="112" ry="44" fill="var(--sand)"/>
     <ellipse cx="0" cy="6" rx="112" ry="38" fill="var(--sand2)" opacity=".6"/>
     <ellipse cx="-4" cy="-6" rx="88" ry="30" fill="${i.soon ? '#8fa4c0' : 'var(--grass)'}"/>
     <g transform="translate(0 0)">${B[i.soon ? 'soon' : i.kind](i.color)}</g>
-    <rect class="plate" x="-92" y="26" width="184" height="62" rx="14" fill="var(--panel)" stroke="${i.soon ? '#8fa4c0' : i.color}" stroke-width="3"/>
-    <text x="0" y="56" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="26" fill="var(--ink)">${i.code}</text>
-    <text x="0" y="78" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="16" fill="var(--soft)">${label}</text>
+    <rect class="plate" x="-99" y="26" width="198" height="68" rx="14" fill="var(--panel)" stroke="${i.soon ? '#8fa4c0' : i.color}" stroke-width="3"/>
+    <text x="0" y="49" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="21" fill="var(--ink)">${i.code}</text>
+    <text x="0" y="69" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="14" fill="var(--soft)">${i.name}</text>
+    <text x="0" y="87" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="12" fill="var(--soft)">${progress}</text>
+    </g>${marker}
   </g>`;
 }
 
+function mascotSvg(className) {
+  return mentorSvg
+    .replace('class="ines"', `class="ines ${className}"`)
+    .replace('width="72" height="90"', 'width="44" height="55"');
+}
+
+function viewProgress() {
+  const levels = playable.flatMap(i => i.levels.map((l, k) => ({
+    island: i, level: l, index: k, key: levelKey(i, k),
+    stars: S.done[levelKey(i, k)] || 0,
+    started: S.started?.[levelKey(i, k)] || 0
+  })));
+  const completed = levels.filter(l => l.stars > 0).length;
+  const inProgress = levels.filter(l => l.started && !l.stars).length;
+  const notStarted = levels.length - completed - inProgress;
+  const recent = levels.filter(l => l.started).sort((a, b) => b.started - a.started).slice(0, 5);
+  const current = currentIsland();
+  const recentHtml = recent.length
+    ? recent.map(l => `<button class="history-item" data-history-island="${l.island.id}" data-history-level="${l.index}">
+        <span class="history-mark" style="--c:${l.island.color}"></span>
+        <span class="history-copy"><b>${l.level.title}</b><small>${l.island.code} · ${l.island.name}</small></span>
+        <span class="history-state">${l.stars ? `Superado · ${starStr(l.stars)}` : 'Empezado · abrir'}</span>
+      </button>`).join('')
+    : '<p class="history-empty">Aún no has empezado ningún nivel. Elige una isla del mapa para comenzar.</p>';
+  return `<section class="progress-panel" aria-labelledby="progress-title">
+    <div class="progress-heading"><div><h2 id="progress-title">Tu recorrido</h2><p>Niveles que empezaste y superaste recientemente.</p></div>
+      <div class="progress-traveler">${mascotSvg('journey-mascot')}<span><b>Vas por ${current.name}</b><small>Tu personaje avanza contigo.</small></span></div>
+    </div>
+    <div class="progress-stats">
+      <div><strong>${completed}</strong><span>Superados</span></div>
+      <div><strong>${inProgress}</strong><span>Empezados</span></div>
+      <div><strong>${notStarted}</strong><span>Pendientes</span></div>
+    </div>
+    <div class="history"><h3>Actividad reciente</h3>${recentHtml}</div>
+  </section>`;
+}
+
 function viewMap() {
-  const rows = [...new Set(playable.map(i => Math.round(i.y / 200)))].sort((a, b) => a - b);
-  const route = rows.flatMap((row, n) => playable
-    .filter(i => Math.round(i.y / 200) === row)
-    .sort((a, b) => n % 2 ? b.x - a.x : a.x - b.x))
-    .map(i => `${i.x},${i.y}`).join(' ');
+  const routeOrder = ['base', '45001', '37001', '50001', '14001', '27001', '9001', '42001', '19011', 'tools', '22301'];
+  const route = routeOrder.map(id => isl(id)).filter(i => i && !i.soon).map(i => `${i.x},${i.y}`).join(' ');
   const waves = Array.from({ length: 18 }, (_, k) => {
     const x = (k * 157) % 980 + 10, y = (k * 97) % 600 + 30;
-    return `<path d="M${x} ${y} q8 -8 16 0 q8 8 16 0" stroke="#fff" stroke-width="3" fill="none" opacity=".35"/>`;
+    return `<path class="water-wave" style="--wave-delay:${-(k % 7) * .3}s" d="M${x} ${y} q8 -8 16 0 q8 8 16 0" stroke="#fff" stroke-width="3" fill="none" opacity=".35"/>`;
   }).join('');
   app.innerHTML = `<section class="map">
     <div class="intro"><div><h1>Aprende las normas ISO jugando</h1>
       <p>Explora las islas de normas y el Taller de Calidad. Clasifica, ordena, audita y practica herramientas como la tortuga, los 5 porqués, Ishikawa, Pareto y 5W2H.</p></div></div>
-    <svg class="mapsvg" viewBox="0 0 1000 660" role="img" aria-label="Mapa del archipiélago de normas">
+    <svg class="mapsvg" viewBox="0 0 1000 680" role="img" aria-label="Mapa del archipiélago de normas">
       ${waves}
       <polyline points="${route}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" opacity=".8"/>
       ${W.islands.map(islandSvg).join('')}
     </svg>
-    <div class="legend">${W.islands.map(i => `<button data-id="${i.id}" style="--c:${i.soon ? '#8fa4c0' : i.color}"><i></i>${i.code} <small>${i.soon ? 'próximamente' : i.name}</small></button>`).join('')}</div>
+    ${viewProgress()}
   </section>`;
-  const go = id => { const i = isl(id); if (i.soon) toast(`${i.code} (${i.name}) está en construcción`); else location.hash = 'isla-' + id; };
+  const go = id => {
+    const i = isl(id);
+    if (i.soon) toast(`${i.code} (${i.name}) está en construcción`);
+    else { playIslandSound(i.id); location.hash = 'isla-' + id; }
+  };
   app.querySelectorAll('[data-id]').forEach(el => {
     el.addEventListener('click', () => go(el.dataset.id));
     el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(el.dataset.id); } });
   });
+  app.querySelectorAll('[data-history-island]').forEach(el => {
+    el.addEventListener('click', () => {
+      location.hash = `nivel-${el.dataset.historyIsland}-${el.dataset.historyLevel}`;
+    });
+  });
 }
 
 function viewIsland(i) {
+  S.currentIsland = i.id;
+  save();
   app.innerHTML = `<section class="island" style="--c:${i.color}">
     <div><a class="back" href="#mapa">← Volver al mapa</a>
       <div class="card0"><span class="tag">${i.code}</span><h1>${i.name}</h1><p>${i.what}</p>
@@ -107,6 +173,10 @@ const mentorSvg = `<svg class="ines" viewBox="0 0 72 90" width="72" height="90" 
 function viewLevel(i, k) {
   const L = i.levels[k];
   const g = { errors: 0 };
+  if (!S.started || typeof S.started !== 'object') S.started = {};
+  S.started[levelKey(i, k)] = Date.now();
+  S.currentIsland = i.id;
+  save();
   app.innerHTML = `<section class="lvl" style="--c:${i.color}">
     <aside class="brief">
       <a class="back" href="#isla-${i.id}" style="color:var(--soft)">← ${i.code} · nivel ${k + 1} de ${i.levels.length}</a>
@@ -156,6 +226,40 @@ function viewLevel(i, k) {
 /* ---------- Efectos: sonido, partículas, movimiento ---------- */
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let ac = null;
+function playIslandSound(id) {
+  if (S.mute) return;
+  const tunes = {
+    base: { notes: [392, 523, 392], wave: 'sine' },
+    '9001': { notes: [523, 659, 784], wave: 'triangle' },
+    '27001': { notes: [196, 392, 294], wave: 'sine' },
+    '14001': { notes: [392, 494, 392], wave: 'triangle' },
+    '45001': { notes: [294, 294, 440], wave: 'square' },
+    '19011': { notes: [587, 440, 659], wave: 'sine' },
+    '22301': { notes: [330, 523, 392], wave: 'triangle' },
+    '42001': { notes: [440, 660, 554], wave: 'sine' },
+    '50001': { notes: [262, 392, 523], wave: 'triangle' },
+    '37001': { notes: [392, 349, 523], wave: 'sine' },
+    tools: { notes: [523, 392, 784], wave: 'square' }
+  };
+  const tune = tunes[id];
+  if (!tune) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    let t = ac.currentTime;
+    for (const f of tune.notes) {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = tune.wave;
+      o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t);
+      g.gain.exponentialRampToValueAtTime(.055, t + .015);
+      g.gain.exponentialRampToValueAtTime(.0001, t + .14);
+      o.connect(g).connect(ac.destination);
+      o.start(t); o.stop(t + .16);
+      t += .12;
+    }
+  } catch (e) {}
+}
 // Sonidos sintetizados (sin archivos). p = multiplicador de tono.
 function sfx(kind, p = 1) {
   if (S.mute) return;
@@ -314,6 +418,48 @@ function land(root, i, sel) {
   setTimeout(() => { anim(box, 'gulp'); burst(c, 'var(--accent)', 8); }, still.matches ? 0 : 300);
 }
 
+let chapterTip = null;
+function showChapterTip(el) {
+  if (!el?.dataset.tip) return;
+  if (!chapterTip) {
+    chapterTip = document.createElement('div');
+    chapterTip.className = 'chapter-tip';
+    chapterTip.setAttribute('role', 'tooltip');
+    document.body.appendChild(chapterTip);
+  }
+  chapterTip.textContent = el.dataset.tip;
+  chapterTip.hidden = false;
+  const r = el.getBoundingClientRect();
+  const tipRect = chapterTip.getBoundingClientRect();
+  let left = r.left + r.width / 2 - tipRect.width / 2;
+  left = Math.max(12, Math.min(left, innerWidth - tipRect.width - 12));
+  let top = r.bottom + 8;
+  if (top + tipRect.height > innerHeight - 12) top = r.top - tipRect.height - 8;
+  top = Math.max(12, top);
+  chapterTip.style.left = `${left}px`;
+  chapterTip.style.top = `${top}px`;
+}
+function hideChapterTip() {
+  if (chapterTip) chapterTip.hidden = true;
+}
+function bindChapterTips(root) {
+  root.querySelectorAll('[data-tip]').forEach(el => {
+    el.addEventListener('pointerenter', () => showChapterTip(el));
+    el.addEventListener('pointerleave', hideChapterTip);
+    el.addEventListener('focus', () => showChapterTip(el));
+    el.addEventListener('blur', hideChapterTip);
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      showChapterTip(el);
+    });
+  });
+}
+window.addEventListener('resize', hideChapterTip);
+window.addEventListener('scroll', hideChapterTip, { passive: true });
+document.addEventListener('pointerdown', e => {
+  if (!e.target.closest('[data-tip]')) hideChapterTip();
+});
+
 function playSort(L, u) {
   const cards = shuffle(L.cards.map((c, i) => ({ ...c, i })));
   const place = {}, mark = {};
@@ -330,7 +476,7 @@ function playSort(L, u) {
     const left = cards.filter(c => place[c.i] == null);
     const focus = L.focus && !turtle && !fishbone ? `<div class="tool-focus"><strong>${L.focusTitle || 'Escenario'}</strong><span>${L.focus}</span></div>` : '';
     u.board.innerHTML = `${focus}<div class="pool" data-drop data-bin="">${left.map(card).join('') || '<p class="empty">Todo colocado. Pulsa Comprobar.</p>'}</div>
-      <div class="bins${layout}">${L.bins.map(b => `<div class="bin ${sel != null ? 'hot' : ''}" data-drop data-bin="${b.id}"${cycle || turtle ? ` style="grid-area:${b.id}"` : ''}><h3${b.tooltip ? ` title="${b.tooltip}"` : ''}>${b.label}</h3><small>${b.hint || ''}</small>
+      <div class="bins${layout}">${L.bins.map(b => `<div class="bin ${sel != null ? 'hot' : ''}" data-drop data-bin="${b.id}"${cycle || turtle ? ` style="grid-area:${b.id}"` : ''}><h3${b.tooltip ? ` data-tip="${escapeTip(b.tooltip)}" tabindex="0"` : ''}>${b.label}</h3><small>${b.hint || ''}</small>
       <div class="drop">${cards.filter(c => place[c.i] === b.id).map(card).join('')}</div></div>`).join('')}
       ${fishbone ? `<svg class="fishbone-flow" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
         <path class="fish-tail" d="M75 250 28 208l13 42-13 42Z"/>
@@ -365,6 +511,7 @@ function playSort(L, u) {
         </svg>
         <strong>Proceso</strong><small>${L.focus}</small></span></div>` : ''}</div>`;
     first = false;
+    bindChapterTips(u.board);
   };
   const put = (i, bin, from) => {
     if (bin) place[i] = bin; else delete place[i];
@@ -472,7 +619,19 @@ function playAudit(L, u) {
   };
   const run = () => {
     const C = cases[n];
-    const ev = C.evidence.map((e, i) => ({ ...e, i }));
+    const shuffleAway = (items, goodIndex) => {
+      if (goodIndex < 0) return shuffle(items);
+      const shuffled = shuffle(items);
+      const good = items[goodIndex];
+      const shuffledGood = shuffled.indexOf(good);
+      if (shuffledGood === goodIndex) {
+        const other = (goodIndex + 1) % shuffled.length;
+        [shuffled[shuffledGood], shuffled[other]] = [shuffled[other], shuffled[shuffledGood]];
+      }
+      return shuffled;
+    };
+    const ev = shuffleAway(C.evidence, C.evidence.findIndex(e => e.nc));
+    const options = shuffleAway(C.options, C.options.findIndex(o => o.ok));
     const state = {}; let phase = 'find', dealE = true, dealO = true;
     const draw = () => {
       u.board.innerHTML = `${maxLives ? `<div class="audit-hud" role="status" aria-live="polite">
@@ -481,7 +640,7 @@ function playAudit(L, u) {
         <div class="case ${dealE ? 'deal' : ''}"><h3>Caso ${n + 1} de ${cases.length}: ${C.place}</h3>
         <p class="meta">${phase === 'find' ? (L.findPrompt || 'Toca la evidencia que muestra un incumplimiento.') : (L.choicePrompt || 'Bien visto. Ahora elige el requisito incumplido.')}</p></div>
         <div class="evs">${ev.map((e, i) => `<button class="ev ${state['e' + i] || ''} ${dealE ? 'deal' : ''}" style="--d:${120 + i * 110}ms" data-e="${i}" ${phase !== 'find' || (maxLives && state['e' + i] === 'bad') ? 'disabled' : ''}><b>Evidencia ${'ABCD'[i]}</b>${e.t}</button>`).join('')}</div>
-        ${phase !== 'find' ? `<p class="q">${L.auditQuestion || '¿Qué requisito se incumple?'}</p><div class="opts">${C.options.map((o, j) => `<button class="opt ${state['o' + j] || ''} ${dealO ? 'deal' : ''}" style="--d:${j * 90}ms" data-o="${j}" ${state['o' + j] || phase === 'done' ? 'disabled' : ''}><code>${o.c}</code><span>${o.t}</span></button>`).join('')}</div>` : ''}`;
+        ${phase !== 'find' ? `<p class="q">${L.auditQuestion || '¿Qué requisito se incumple?'}</p><div class="opts">${options.map((o, j) => `<button class="opt ${state['o' + j] || ''} ${dealO ? 'deal' : ''}" style="--d:${j * 90}ms" data-o="${j}" ${state['o' + j] || phase === 'done' ? 'disabled' : ''}><code>${o.c}</code><span>${o.t}</span></button>`).join('')}</div>` : ''}`;
       dealE = false;
       if (phase !== 'find') dealO = false;
     };
@@ -494,18 +653,19 @@ function playAudit(L, u) {
       if (gameOver) return;
       const b = e.target.closest('button'); if (!b || b.disabled) return;
       if (b.dataset.e != null) {
-        const x = ev[+b.dataset.e];
-        if (x.nc) { state['e' + x.i] = 'hit'; phase = 'clause'; sfx('good'); u.say(L.hitMessage || '¡Ahí está! Un hallazgo siempre debe apoyarse en un requisito concreto: ¿cuál?', 'ok'); }
+        const i = +b.dataset.e;
+        const x = ev[i];
+        if (x.nc) { state['e' + i] = 'hit'; phase = 'clause'; sfx('good'); u.say(L.hitMessage || '¡Ahí está! Un hallazgo siempre debe apoyarse en un requisito concreto: ¿cuál?', 'ok'); }
         else {
-          state['e' + x.i] = maxLives ? 'bad' : 'good';
+          state['e' + i] = maxLives ? 'bad' : 'good';
           const ended = loseLife();
           sfx('bad'); u.say(`No es un hallazgo. ${x.why}`, 'bad');
           if (ended) return;
         }
         draw();
-        fx(`[data-e="${x.i}"]`, x.nc ? 'stamp' : 'wobble', x.nc ? (L.hitLabel || '¡Hallazgo!') : '');
+        fx(`[data-e="${i}"]`, x.nc ? 'stamp' : 'wobble', x.nc ? (L.hitLabel || '¡Hallazgo!') : '');
       } else if (b.dataset.o != null) {
-        const j = +b.dataset.o, o = C.options[j];
+        const j = +b.dataset.o, o = options[j];
         if (o.ok) {
           state['o' + j] = 'good'; phase = 'done'; sfx('good', 1.2);
           const last = n + 1 >= cases.length;
