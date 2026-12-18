@@ -14,6 +14,8 @@ const levelKey = (i, k) => i.levels[k].progressKey || `${i.id}-${k}`;
 const playable = W.islands.filter(i => !i.soon);
 const typeName = { sort: 'Clasificar', order: 'Ordenar', audit: 'Auditar', fishbone: 'Crear diagrama' };
 const escapeTip = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const studyGuides = window.STUDY_GUIDES;
+const studyGuideChapters = window.STUDY_GUIDE_CHAPTERS;
 function currentIsland() {
   if (S.currentIsland && isl(S.currentIsland)) return isl(S.currentIsland);
   let latest = null;
@@ -155,12 +157,62 @@ function viewIsland(i) {
   app.innerHTML = `<section class="island" style="--c:${i.color}">
     <div><a class="back" href="#mapa">← Volver al mapa</a>
       <div class="card0"><span class="tag">${i.code}</span><h1>${i.name}</h1><p>${i.what}</p>
-      <ul>${i.facts.map(f => `<li>${f}</li>`).join('')}</ul></div></div>
+      <ul>${i.facts.map(f => `<li>${f}</li>`).join('')}</ul>
+      ${studyGuides[i.id] ? `<a class="btn study-island-link" href="#estudio-${i.id}">Guía de estudio</a>` : ''}</div></div>
     <div class="lvls" style="padding-top:30px">${i.levels.map((l, k) => `<button class="lvbtn" data-k="${k}">
       <span class="n">${k + 1}</span><span><b>${l.title}</b><small>${typeName[l.type]}</small></span>
       <span class="st">${starStr(S.done[levelKey(i, k)] || 0)}</span></button>`).join('')}</div>
   </section>`;
   app.querySelectorAll('.lvbtn').forEach(b => b.addEventListener('click', () => location.hash = `nivel-${i.id}-${b.dataset.k}`));
+}
+
+function viewStudyIndex() {
+  const islands = Object.keys(studyGuides).map(id => isl(id)).filter(Boolean);
+  app.innerHTML = `<section class="study-index">
+    <a class="back" href="#mapa">← Volver al mapa</a>
+    <header class="study-intro"><h1>Guías de estudio</h1>
+      <p>Repasa el propósito y los temas principales de cada norma antes de practicar en sus islas.</p>
+      <p class="study-disclaimer">Son resúmenes educativos en palabras propias. No sustituyen la norma oficial ni una asesoría de certificación; confirma siempre la edición vigente.</p>
+    </header>
+    <div class="study-cards">${islands.map(i => `<a class="study-card" style="--c:${i.color}" href="#estudio-${i.id}">
+      <span class="tag">${i.code}</span><h2>${i.name}</h2><p>${i.what}</p>
+      <small>${studyGuides[i.id].edition}</small><strong>Estudiar guía →</strong>
+    </a>`).join('')}</div>
+    <p class="study-source">Consulta la publicación oficial en <a href="https://www.iso.org/standards.html" target="_blank" rel="noopener noreferrer">el catálogo de ISO</a>.</p>
+  </section>`;
+}
+
+function viewStudyGuide(i) {
+  const guide = studyGuides[i.id];
+  if (!guide) return viewStudyIndex();
+  const sections = guide.topics
+    ? guide.topics.map((topic, k) => `<article class="study-chapter">
+        <span class="study-chapter-number">${k + 1}</span>
+        <div><h2>${topic.title}</h2><p>${topic.summary}</p></div>
+      </article>`).join('')
+    : studyGuideChapters.map(chapter => `<article class="study-chapter">
+        <span class="study-chapter-number">${chapter.number}</span>
+        <div><h2>${chapter.title}</h2><p>${chapter.summary}</p>
+          <p class="study-application"><strong>En ${i.code}:</strong> ${guide.focus[chapter.number]}</p></div>
+      </article>`).join('');
+  app.innerHTML = `<section class="study-guide" style="--c:${i.color}">
+    <div class="study-guide-nav"><a class="back" href="#estudio">← Todas las guías</a><a class="back" href="#isla-${i.id}">Volver a ${i.name} →</a></div>
+    <header class="study-guide-header"><span class="tag">${i.code}</span><span class="study-edition">${guide.edition}</span>
+      <h1>${i.name}</h1><p>${guide.intro}</p></header>
+    <section class="study-highlights" aria-label="Conceptos importantes">
+      <h2>Qué conviene recordar</h2><ul>${guide.keyIdeas.map(idea => `<li>${idea}</li>`).join('')}</ul>
+    </section>
+    <section class="study-chapters" aria-labelledby="study-chapters-title">
+      <h2 id="study-chapters-title">${guide.topics ? 'Temas de estudio' : 'Recorrido por los capítulos 4–10'}</h2>
+      ${sections}
+    </section>
+    <aside class="study-practice"><h2>Llévalo a la práctica</h2><p>${guide.practice}</p>
+      <div class="study-level-links">${i.levels.map((level, k) => `<a class="lvbtn" href="#nivel-${i.id}-${k}">
+        <span class="n">${k + 1}</span><span><b>${level.title}</b><small>${typeName[level.type]}</small></span><span aria-hidden="true">→</span>
+      </a>`).join('')}</div>
+    </aside>
+    <p class="study-disclaimer">Resumen educativo redactado en palabras propias; no reproduce el texto de la norma. Para aplicar o auditar requisitos, consulta la edición oficial y las fuentes pertinentes. <a href="https://www.iso.org/standards.html" target="_blank" rel="noopener noreferrer">Catálogo de ISO</a>.</p>
+  </section>`;
 }
 
 /* ---------- Nivel ---------- */
@@ -791,6 +843,11 @@ function route() {
   let m;
   if ((m = h.match(/^isla-(\w+)$/)) && isl(m[1]) && !isl(m[1]).soon) viewIsland(isl(m[1]));
   else if ((m = h.match(/^nivel-(\w+)-(\d+)$/)) && isl(m[1]) && isl(m[1]).levels && isl(m[1]).levels[+m[2]]) viewLevel(isl(m[1]), +m[2]);
+  else if ((m = h.match(/^estudio(?:-(\w+))?$/))) {
+    const i = m[1] && isl(m[1]);
+    if (i && studyGuides[i.id]) viewStudyGuide(i);
+    else viewStudyIndex();
+  }
   else viewMap();
   window.scrollTo(0, 0);
 }
