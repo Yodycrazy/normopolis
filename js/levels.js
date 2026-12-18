@@ -1,5 +1,5 @@
 // Contenido del juego. Para añadir una norma nueva: agrega un objeto a `islands`.
-// Tipos de nivel: 'sort' (clasificar en cajas), 'order' (ordenar pasos), 'audit' (encontrar la no conformidad y citar el requisito).
+// Tipos de nivel: 'sort' (clasificar), 'order' (ordenar), 'audit' (analizar hallazgos) y 'fishbone' (crear un Ishikawa).
 // Los textos son paráfrasis educativas, no reproducen el texto oficial de las normas.
 const auditCase = (place, finding, clause, requirement, why, goodEvidence, distractors) => ({
   place,
@@ -17,7 +17,7 @@ const auditCase = (place, finding, clause, requirement, why, goodEvidence, distr
 window.WORLD = {
   islands: [
     {
-      id: 'base', code: 'Annex SL', name: 'Puerto Estructura', color: '#ff6b4a', kind: 'lighthouse', x: 130, y: 560,
+      id: 'base', code: 'Annex SL', name: 'Puerto Estructura', color: '#ff6b4a', kind: 'lighthouse', x: 160, y: 160,
       what: 'Muchas normas de sistemas de gestión (9001, 14001, 27001, 45001, 22301, 42001, 50001 y 37001) comparten el mismo esqueleto de capítulos. Si aprendes uno, ya conoces la mitad de todas.',
       facts: ['Se llama Estructura Armonizada (antes Annex SL).', 'Los capítulos 1 a 3 son alcance, referencias y términos; los requisitos empiezan en el 4.', '“Debe” es un requisito auditable; “debería” es una recomendación.'],
       levels: [
@@ -63,7 +63,7 @@ window.WORLD = {
       ]
     },
     {
-      id: '9001', code: 'ISO 9001:2026', name: 'Isla Calidad', color: '#7b5cff', kind: 'factory', x: 200, y: 355,
+      id: '9001', code: 'ISO 9001:2026', name: 'Isla Calidad', color: '#7b5cff', kind: 'factory', x: 160, y: 600,
       what: 'Sistema de gestión de la calidad: que la organización entregue de forma consistente lo que el cliente espera y mejore con el tiempo.',
       facts: ['Versión vigente: ISO 9001:2026, sexta edición, publicada el 16 de septiembre de 2026.', 'Conserva el ciclo PHVA y el enfoque a procesos.', 'El nivel nuevo resume, con paráfrasis educativas, cambios seleccionados frente a la edición 2015.'],
       levels: [
@@ -401,7 +401,7 @@ window.WORLD = {
       ]
     },
     {
-      id: '27001', code: 'ISO 27001', name: 'Fortaleza Segura', color: '#2c3a55', kind: 'castle', x: 500, y: 355,
+      id: '27001', code: 'ISO 27001', name: 'Fortaleza Segura', color: '#2c3a55', kind: 'castle', x: 500, y: 600,
       what: 'Sistema de gestión de seguridad de la información (SGSI): proteger confidencialidad, integridad y disponibilidad gestionando riesgos.',
       facts: ['Edición vigente: ISO/IEC 27001:2022, con la enmienda climática de 2024.', 'El Anexo A agrupa 93 controles en cuatro temas; la edición 2022 los reorganizó y añadió controles.', 'La Declaración de Aplicabilidad justifica qué controles aplican y cuáles no.'],
       levels: [
@@ -560,7 +560,7 @@ window.WORLD = {
       ]
     },
     {
-      id: '14001', code: 'ISO 14001', name: 'Bosque Verde', color: '#2e9e5b', kind: 'turbine', x: 800, y: 355,
+      id: '14001', code: 'ISO 14001', name: 'Bosque Verde', color: '#2e9e5b', kind: 'turbine', x: 840, y: 600,
       what: 'Sistema de gestión ambiental: controlar cómo tus actividades afectan al ambiente y cumplir las obligaciones legales.',
       facts: ['Edición vigente: ISO 14001:2026, publicada en abril de 2026; sustituye a la edición 2015.', 'Entre los temas destacados de la revisión están el enfoque de ciclo de vida, el contexto ambiental y la gestión de cambios.', 'Las obligaciones de cumplimiento incluyen leyes y compromisos voluntarios.'],
       levels: [
@@ -674,7 +674,7 @@ window.WORLD = {
       ]
     },
     {
-      id: '45001', code: 'ISO 45001', name: 'Torre Segura', color: '#f2a900', kind: 'helmet', x: 380, y: 560,
+      id: '45001', code: 'ISO 45001', name: 'Torre Segura', color: '#f2a900', kind: 'helmet', x: 160, y: 400,
       what: 'Sistema de gestión de seguridad y salud en el trabajo: prevenir lesiones y deterioro de la salud y dar lugares de trabajo seguros.',
       facts: ['Edición publicada vigente: ISO 45001:2018, con la enmienda climática de 2024; sustituyó a OHSAS 18001.', 'El proyecto ISO/DIS 45001 de 2026 sigue siendo un borrador y no reemplaza los requisitos publicados.', 'Exige consulta y participación de los trabajadores y aplica una jerarquía de controles.'],
       levels: [
@@ -787,7 +787,7 @@ window.WORLD = {
       ]
     },
     {
-      id: '19011', code: 'ISO 19011', name: 'Faro del Auditor', color: '#e2457a', kind: 'lens', x: 380, y: 150,
+      id: '19011', code: 'ISO 19011', name: 'Faro del Auditor', color: '#e2457a', kind: 'lens', x: 500, y: 800,
       what: 'Directrices para auditar cualquier sistema de gestión. Es la “norma de cómo auditar las otras normas”.',
       facts: ['Edición vigente: ISO 19011:2026, cuarta edición, publicada en mayo de 2026.', 'No es certificable: ofrece directrices para auditar sistemas de gestión.', 'La revisión amplía la guía sobre auditorías remotas e híbridas, análisis de riesgos, competencia y desarrollo profesional continuo.'],
       levels: [
@@ -895,7 +895,7 @@ window.WORLD = {
       ]
     },
     {
-      id: '22301', code: 'ISO 22301', name: 'Isla Continuidad', color: '#3478c8', kind: 'lighthouse', x: 880, y: 150,
+      id: '22301', code: 'ISO 22301', name: 'Isla Continuidad', color: '#3478c8', kind: 'lighthouse', x: 840, y: 800,
       what: 'Sistema de gestión de continuidad del negocio: prepararse para interrupciones y mantener o recuperar actividades prioritarias.',
       facts: ['Edición publicada vigente: ISO 22301:2019, con la enmienda climática de 2024.', 'La tercera edición está en desarrollo; un borrador no reemplaza la edición publicada.', 'La organización determina prioridades mediante análisis de impacto y riesgos.'],
       levels: [
@@ -982,7 +982,7 @@ window.WORLD = {
       ]
     },
     {
-      id: '42001', code: 'ISO/IEC 42001', name: 'Isla IA Responsable', color: '#5366d8', kind: 'castle', x: 130, y: 150,
+      id: '42001', code: 'ISO/IEC 42001', name: 'Isla IA Responsable', color: '#5366d8', kind: 'castle', x: 160, y: 800,
       what: 'Sistema de gestión de inteligencia artificial: gobernar el desarrollo y uso de sistemas de IA considerando riesgos e impactos.',
       facts: ['ISO/IEC 42001:2023 es la primera edición del estándar para sistemas de gestión de IA.', 'La ficha consultada no registra una edición posterior publicada a la fecha de esta revisión.', 'La norma puede aplicarse a organizaciones que desarrollan o usan IA.'],
       levels: [
@@ -1070,7 +1070,7 @@ window.WORLD = {
       ]
     },
     {
-      id: '50001', code: 'ISO 50001', name: 'Isla Energía', color: '#ddaa24', kind: 'turbine', x: 880, y: 560,
+      id: '50001', code: 'ISO 50001', name: 'Isla Energía', color: '#ddaa24', kind: 'turbine', x: 840, y: 400,
       what: 'Sistema de gestión de energía: mejorar de forma sistemática el desempeño energético, la eficiencia y el consumo de la organización.',
       facts: ['Edición vigente: ISO 50001:2018, con la enmienda climática de 2024.', 'La edición 2018 alineó la estructura con otras normas de sistemas de gestión y aclaró indicadores, líneas base y datos energéticos.', 'La mejora del desempeño energético se apoya en información y medición.'],
       levels: [
@@ -1158,7 +1158,7 @@ window.WORLD = {
       ]
     },
     {
-      id: '37001', code: 'ISO 37001', name: 'Isla Integridad', color: '#b84b65', kind: 'lighthouse', x: 630, y: 560,
+      id: '37001', code: 'ISO 37001', name: 'Isla Integridad', color: '#b84b65', kind: 'lighthouse', x: 500, y: 400,
       what: 'Sistema de gestión antisoborno: prevenir, detectar y responder a riesgos de soborno en las actividades y relaciones de la organización.',
       facts: ['Edición vigente: ISO 37001:2025, segunda edición; sustituyó a la edición 2016.', 'La revisión hace explícitos temas como cambio climático, cultura de cumplimiento y conflictos de interés, y adopta la estructura armonizada actual.', 'Es una norma de requisitos certificable; no sustituye las leyes aplicables.'],
       levels: [
@@ -1248,7 +1248,28 @@ window.WORLD = {
       ]
     },
     {
-      id: 'tools', code: 'Herramientas', name: 'Taller de Calidad', color: '#d56835', kind: 'toolbox', x: 630, y: 150,
+      id: 'lab', code: 'Laboratorio', name: 'Nube de Práctica', color: '#167d9a', kind: 'fishbone', x: 500, y: 160,
+      what: 'Construye un diagrama de Ishikawa propio y practica cómo organizar hipótesis antes de contrastarlas con evidencia.',
+      facts: ['Describe primero el efecto que observas.', 'Usa las ramas como guía, no como una lista obligatoria.', 'Un diagrama ordena hipótesis; no demuestra por sí solo la causa raíz ni el cumplimiento de una norma.'],
+      levels: [
+        {
+          type: 'fishbone', title: 'Diseña tu Ishikawa',
+          brief: 'Crea un borrador de causa y efecto con un problema propio o de ejemplo.',
+          goal: 'Describe el efecto y agrega causas posibles en las ramas que apliquen.',
+          branches: [
+            { id: 'people', label: 'Personas', hint: 'Competencia, comunicación y roles' },
+            { id: 'machine', label: 'Equipos', hint: 'Máquinas, herramientas e infraestructura' },
+            { id: 'method', label: 'Métodos', hint: 'Procesos, instrucciones y controles' },
+            { id: 'material', label: 'Materiales', hint: 'Insumos, componentes y proveedores' },
+            { id: 'measurement', label: 'Medición', hint: 'Datos, indicadores y seguimiento' },
+            { id: 'environment', label: 'Entorno', hint: 'Condiciones internas y externas' }
+          ],
+          lesson: 'Ishikawa organiza hipótesis de causa y efecto; no prueba que una causa sea verdadera ni determina por sí solo conformidad con ISO. Contrasta las causas prioritarias con datos, observación y requisitos aplicables. Las 6M son una guía y no todas las ramas deben usarse.'
+        }
+      ]
+    },
+    {
+      id: 'tools', code: 'Herramientas', name: 'Taller de Calidad', color: '#d56835', kind: 'toolbox', x: 840, y: 160,
       what: 'Un espacio para practicar herramientas que ayudan a comprender procesos, investigar causas y priorizar mejoras.',
       facts: ['Las herramientas apoyan el análisis; no sustituyen los requisitos de una norma ni la evidencia.', 'Empieza por describir el proceso, luego explora causas y prioriza acciones.', 'Adapta cada herramienta al contexto: no todo problema necesita la misma técnica.'],
       levels: [

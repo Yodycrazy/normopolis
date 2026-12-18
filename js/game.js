@@ -12,7 +12,7 @@ const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
 const isl = id => W.islands.find(i => i.id === id);
 const levelKey = (i, k) => i.levels[k].progressKey || `${i.id}-${k}`;
 const playable = W.islands.filter(i => !i.soon);
-const typeName = { sort: 'Clasificar', order: 'Ordenar', audit: 'Auditar' };
+const typeName = { sort: 'Clasificar', order: 'Ordenar', audit: 'Auditar', fishbone: 'Crear diagrama' };
 const escapeTip = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 function currentIsland() {
   if (S.currentIsland && isl(S.currentIsland)) return isl(S.currentIsland);
@@ -43,6 +43,7 @@ const B = {
   helmet: c => `<rect x="-30" y="-70" width="60" height="66" fill="#fff"/><path d="M-30 -58 L30 -58" stroke="${c}" stroke-width="6"/><path d="M-30 -40 L30 -40" stroke="${c}" stroke-width="6" stroke-dasharray="10 8"/><path d="M-40 -70 a40 34 0 0 1 80 0Z" fill="${c}"/><rect x="-46" y="-74" width="92" height="8" rx="4" fill="${c}"/><rect x="-6" y="-104" width="12" height="18" rx="4" fill="${c}"/>`,
   lens: c => `<rect x="-14" y="-60" width="28" height="56" fill="#fff"/><circle cx="0" cy="-78" r="26" fill="#cfe8ff" stroke="${c}" stroke-width="9"/><path d="M-8 -86 a12 12 0 0 1 12 -6" stroke="#fff" stroke-width="4" fill="none"/><rect x="16" y="-60" width="10" height="34" rx="4" fill="${c}" transform="rotate(-40 16 -60)"/>`,
   toolbox: c => `<rect x="-42" y="-42" width="84" height="48" rx="8" fill="${c}"/><path d="M-18 -42v-12h36v12" fill="none" stroke="#fff" stroke-width="6"/><path d="M-42 -24h84M-8 -27v6h16v-6" fill="none" stroke="#fff" stroke-width="4"/><circle cx="26" cy="-2" r="4" fill="#ffd84a"/>`,
+  fishbone: c => `<path d="M-48 -24H36M-34 -24l-14 -20M-14 -24L-28 -4M6 -24L-8 -44M26 -24L12 -4" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M36 -24l20 -15v30Z" fill="${c}"/><circle cx="-34" cy="-24" r="4" fill="#ffd84a"/>`,
   soon: () => `<rect x="-24" y="-46" width="48" height="40" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="6 5"/><path d="M-24 -46 L24 -6 M24 -46 L-24 -6" stroke="#fff" stroke-width="3" opacity=".6"/>`
 };
 
@@ -51,6 +52,7 @@ function islandSvg(i) {
   const done = i.soon ? 0 : i.levels.reduce((a, l, k) => a + (S.done[levelKey(i, k)] ? 1 : 0), 0);
   const progress = i.soon ? 'Próximamente' : `${done}/${i.levels.length} niveles`;
   const delay = -(W.islands.indexOf(i) % 6) * .55;
+  const cloud = i.id === 'base' || i.id === 'tools' || i.id === 'lab';
   const current = currentIsland();
   const marker = current?.id === i.id ? `<g class="player-marker" transform="translate(-125 -77)" aria-label="Tu personaje está aquí">
     <ellipse cx="22" cy="58" rx="18" ry="3" fill="rgba(0,0,0,.2)"/>
@@ -60,10 +62,13 @@ function islandSvg(i) {
   </g>` : '';
   return `<g class="isl${i.soon ? ' soon' : ''}" data-id="${i.id}" tabindex="0" role="button" aria-label="${i.code} ${i.name}" transform="translate(${i.x} ${i.y}) scale(${s})">
     <g class="island-float" style="--float-delay:${delay}s">
+    ${cloud ? `<ellipse cx="5" cy="17" rx="108" ry="30" fill="var(--deep)" opacity=".35"/>
+    <path class="cloud-platform" d="M-96 15 C-118 12 -116 -16 -96 -23 C-94 -48 -61 -59 -42 -40 C-25 -70 15 -72 32 -43 C56 -56 83 -40 83 -17 C106 -17 115 10 95 24 L-82 24Z"/>
+    <path d="M-74 -25 C-70 -41 -54 -48 -40 -37 M-20 -50 C-8 -64 12 -61 22 -47 M48 -37 C64 -39 75 -29 76 -16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".65"/>` : `
     <ellipse cx="6" cy="12" rx="118" ry="44" fill="var(--deep)" opacity=".55"/>
     <ellipse cx="0" cy="0" rx="112" ry="44" fill="var(--sand)"/>
     <ellipse cx="0" cy="6" rx="112" ry="38" fill="var(--sand2)" opacity=".6"/>
-    <ellipse cx="-4" cy="-6" rx="88" ry="30" fill="${i.soon ? '#8fa4c0' : 'var(--grass)'}"/>
+    <ellipse cx="-4" cy="-6" rx="88" ry="30" fill="${i.soon ? '#8fa4c0' : 'var(--grass)'}"/>`}
     <g transform="translate(0 0)">${B[i.soon ? 'soon' : i.kind](i.color)}</g>
     <rect class="plate" x="-99" y="26" width="198" height="68" rx="14" fill="var(--panel)" stroke="${i.soon ? '#8fa4c0' : i.color}" stroke-width="3"/>
     <text x="0" y="49" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="21" fill="var(--ink)">${i.code}</text>
@@ -111,17 +116,18 @@ function viewProgress() {
 }
 
 function viewMap() {
-  const routeOrder = ['base', '45001', '37001', '50001', '14001', '27001', '9001', '42001', '19011', 'tools', '22301'];
+  const routeOrder = ['base', '45001', '37001', '50001', '14001', '27001', '9001', '42001', '19011', '22301', 'lab', 'tools'];
   const route = routeOrder.map(id => isl(id)).filter(i => i && !i.soon).map(i => `${i.x},${i.y}`).join(' ');
-  const waves = Array.from({ length: 18 }, (_, k) => {
-    const x = (k * 157) % 980 + 10, y = (k * 97) % 600 + 30;
-    return `<path class="water-wave" style="--wave-delay:${-(k % 7) * .3}s" d="M${x} ${y} q8 -8 16 0 q8 8 16 0" stroke="#fff" stroke-width="3" fill="none" opacity=".35"/>`;
-  }).join('');
+  const skyClouds = [[45, 16, .42], [220, 30, .34], [390, 20, .46], [560, 38, .36], [730, 14, .4],
+    [890, 32, .42], [995, 20, .3], [120, 45, .27], [470, 50, .28], [810, 42, .3]]
+    .map(([x, y, s], k) => `<g transform="translate(${x} ${y})"><g class="sky-cloud" style="--cloud-delay:${-(k % 5) * 1.7}s" transform="scale(${s})">
+      <path d="M-100 22 C-120 18 -117 -9 -96 -15 C-93 -43 -58 -52 -39 -31 C-20 -63 19 -60 34 -32 C58 -47 87 -31 84 -8 C108 -8 117 20 94 32 L-82 32Z"/>
+    </g></g>`).join('');
   app.innerHTML = `<section class="map">
     <div class="intro"><div><h1>Aprende las normas ISO jugando</h1>
-      <p>Explora las islas de normas y el Taller de Calidad. Clasifica, ordena, audita y practica herramientas como la tortuga, los 5 porqués, Ishikawa, Pareto y 5W2H.</p></div></div>
-    <svg class="mapsvg" viewBox="0 0 1000 680" role="img" aria-label="Mapa del archipiélago de normas">
-      ${waves}
+      <p>Explora las islas de normas, practica en el Taller y crea tus propios análisis en el Laboratorio de Calidad.</p></div></div>
+    <svg class="mapsvg" viewBox="0 0 1000 920" role="img" aria-label="Mapa del archipiélago de normas">
+      ${skyClouds}
       <polyline points="${route}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" opacity=".8"/>
       ${W.islands.map(islandSvg).join('')}
     </svg>
@@ -183,7 +189,7 @@ function viewLevel(i, k) {
       <h2>${L.title}</h2>
       <div class="mentor">${mentorSvg}<div class="say" id="say"></div></div>
       <p class="goal">${L.goal}</p>
-      <p class="meta" id="errs">Errores: 0</p>
+      <p class="meta" id="errs" ${L.type === 'fishbone' ? 'hidden' : ''}>Errores: 0</p>
       <div class="actions" id="acts"></div>
     </aside>
     <div class="board" id="board"></div>
@@ -208,7 +214,7 @@ function viewLevel(i, k) {
       <div class="win" role="dialog" aria-modal="true" aria-labelledby="wint">
       <h2 id="wint">¡Nivel superado!</h2><div class="big" aria-label="${st} de 3 estrellas">${[0, 1, 2].map(n =>
         `<span class="${n < st ? 'on' : ''}" style="animation-delay:${.35 + n * .35}s">${n < st ? '★' : '☆'}</span>`).join('')}</div>
-      <p class="meta">${g.errors === 0 ? 'Sin errores. Auditoría impecable.' : `Terminaste con ${g.errors} error${g.errors > 1 ? 'es' : ''}.`}</p>
+      <p class="meta">${L.type === 'fishbone' ? 'Diagrama revisado con la rúbrica de práctica.' : g.errors === 0 ? 'Sin errores. Auditoría impecable.' : `Terminaste con ${g.errors} error${g.errors > 1 ? 'es' : ''}.`}</p>
       <div class="take"><h3>Lo que te llevas</h3><p style="margin:0">${L.lesson}</p></div>
       <div class="actions"><button class="btn ghost" id="mRetry">Repetir</button>
       <button class="btn" id="mNext">${next ? 'Siguiente nivel' : 'Volver al mapa'}</button></div></div>`;
@@ -220,7 +226,9 @@ function viewLevel(i, k) {
     document.getElementById('mNext').onclick = () => { modal.hidden = true; location.hash = next ? `nivel-${i.id}-${k + 1}` : 'mapa'; };
   };
   say(L.brief);
-  ({ sort: playSort, order: playOrder, audit: playAudit })[L.type](L, { board, acts, say, miss, win, restart: () => viewLevel(i, k) });
+  ({ sort: playSort, order: playOrder, audit: playAudit, fishbone: playFishbone })[L.type](L, {
+    board, acts, say, miss, win, key: levelKey(i, k), restart: () => viewLevel(i, k)
+  });
 }
 
 /* ---------- Efectos: sonido, partículas, movimiento ---------- */
@@ -239,7 +247,8 @@ function playIslandSound(id) {
     '42001': { notes: [440, 660, 554], wave: 'sine' },
     '50001': { notes: [262, 392, 523], wave: 'triangle' },
     '37001': { notes: [392, 349, 523], wave: 'sine' },
-    tools: { notes: [523, 392, 784], wave: 'square' }
+    tools: { notes: [523, 392, 784], wave: 'square' },
+    lab: { notes: [523, 659, 587], wave: 'triangle' }
   };
   const tune = tunes[id];
   if (!tune) return;
@@ -687,6 +696,92 @@ function playAudit(L, u) {
     draw();
   };
   run();
+}
+
+function playFishbone(L, u) {
+  if (!S.drafts || typeof S.drafts !== 'object') S.drafts = {};
+  u.board.innerHTML = `<section class="fishbone-workspace" aria-labelledby="fishbone-title">
+    <div class="fishbone-effect-field">
+      <label for="fishbone-effect"><strong id="fishbone-title">Problema o efecto que quieres investigar</strong>
+        <small>Descríbelo de forma concreta, sin adelantar una causa ni una solución.</small>
+      </label>
+      <textarea id="fishbone-effect" maxlength="180" rows="2" placeholder="Ej.: Los pedidos de la planta norte llegan tarde al cliente"></textarea>
+    </div>
+    <div class="fishbone-branches" role="group" aria-label="Ramas para proponer causas">
+      ${L.branches.map(b => `<label class="fishbone-branch" for="cause-${b.id}">
+        <strong>${b.label}</strong><small>${b.hint}</small>
+        <textarea id="cause-${b.id}" class="fishbone-causes" maxlength="800" rows="3" placeholder="Una causa posible por línea"></textarea>
+      </label>`).join('')}
+    </div>
+    <p class="fishbone-note">Las 6M son una guía: no todas las ramas tienen que aplicar. La puntuación revisa la estructura del borrador; no confirma causas ni certifica cumplimiento ISO. Contrasta las hipótesis con evidencia y con los requisitos aplicables. El borrador se guarda en este dispositivo.</p>
+    <div class="fishbone-actions"><button class="btn" id="reviewFishbone">Revisar diagrama</button><button class="btn secondary-fishbone" id="clearFishbone">Limpiar</button></div>
+    <section class="fishbone-review" id="fishbone-review" role="status" aria-live="polite" hidden></section>
+  </section>`;
+  u.acts.innerHTML = '';
+
+  const saved = S.drafts[u.key];
+  if (saved && typeof saved === 'object') {
+    document.getElementById('fishbone-effect').value = typeof saved.effect === 'string' ? saved.effect : '';
+    L.branches.forEach(branch => {
+      const value = saved.branches?.[branch.id];
+      document.getElementById(`cause-${branch.id}`).value = typeof value === 'string' ? value : '';
+    });
+  }
+  const saveDraft = () => {
+    const branches = {};
+    L.branches.forEach(branch => { branches[branch.id] = document.getElementById(`cause-${branch.id}`).value; });
+    S.drafts[u.key] = { effect: document.getElementById('fishbone-effect').value, branches };
+    save();
+  };
+  u.board.addEventListener('input', saveDraft);
+
+  const review = document.getElementById('fishbone-review');
+  document.getElementById('reviewFishbone').onclick = () => {
+    const effect = document.getElementById('fishbone-effect').value.trim();
+    const effectWords = effect ? effect.split(/\s+/).length : 0;
+    const branchCauses = L.branches.map(branch => ({
+      branch,
+      causes: document.getElementById(`cause-${branch.id}`).value.split(/\r?\n/).map(cause => cause.trim()).filter(Boolean)
+    }));
+    const causes = branchCauses.flatMap(branch => branch.causes);
+    const filledBranches = branchCauses.filter(branch => branch.causes.length).length;
+    const normalized = causes.map(cause => cause.toLocaleLowerCase().replace(/[.,;:!?¿¡]/g, '').replace(/\s+/g, ' ').trim());
+    const duplicates = normalized.length - new Set(normalized).size;
+    const clearEffect = effectWords >= 3 && effect.length >= 12;
+    const enoughCauses = causes.length >= 4;
+    const variedBranches = filledBranches >= 3;
+    const noDuplicates = duplicates === 0;
+    const score = Math.round(
+      (clearEffect ? 25 : effect ? 10 : 0) +
+      Math.min(causes.length / 4, 1) * 25 +
+      Math.min(filledBranches / 3, 1) * 25 +
+      (causes.length ? Math.max(0, 25 - duplicates * 10) : 0)
+    );
+    const checks = [
+      [clearEffect, 'El efecto está descrito de forma concreta.'],
+      [enoughCauses, 'Hay al menos cuatro causas posibles.'],
+      [variedBranches, 'Las hipótesis están distribuidas en tres o más ramas.'],
+      [noDuplicates, 'No hay causas repetidas.']
+    ];
+    const ready = checks.every(([ok]) => ok);
+    const suggestions = checks.filter(([ok]) => !ok).map(([, text]) => text);
+    review.hidden = false;
+    review.innerHTML = `<div class="fishbone-review-heading"><strong>Revisión del borrador</strong><b>${score}/100</b></div>
+      <progress max="100" value="${score}" aria-label="Puntuación de estructura"></progress>
+      <ul>${checks.map(([ok, text]) => `<li class="${ok ? 'passed' : ''}">${ok ? '✓' : '○'} ${text}</li>`).join('')}</ul>
+      <p>${ready ? 'La estructura está lista para seguir investigando. Ahora valida las causas con datos y evidencia.' : `Sugerencias para mejorar: ${suggestions.join(' ')}`}</p>`;
+    u.say(ready
+      ? '¡Buen borrador! La espina organiza las hipótesis; ahora contrástalas con evidencia.'
+      : 'Este es un borrador, no una respuesta incorrecta. Usa la revisión para fortalecer el análisis.');
+    if (ready) { sfx('good'); u.win(); }
+  };
+  document.getElementById('clearFishbone').onclick = () => {
+    u.board.querySelectorAll('textarea').forEach(field => { field.value = ''; });
+    saveDraft();
+    review.hidden = true;
+    review.innerHTML = '';
+    u.say('Listo. Describe el efecto y agrega las causas posibles en las ramas que apliquen.');
+  };
 }
 
 /* ---------- Rutas ---------- */
